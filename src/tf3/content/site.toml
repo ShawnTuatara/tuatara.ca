@@ -92,6 +92,16 @@ pins = [
 ]
 
 [[window.view]]
+tab = "Vehicle Order"
+shot = "line-enhancements/LE-20"
+alt = "The Line Manager with a bus line of 12 vehicles selected: the vehicle list starts with the vehicle loading at stop 1, then two on the way to stop 2 and three on the way to stop 3"
+caption = "A bus line with twelve vehicles: the list runs round the line from its first stop."
+pins = [
+  { n = 1, x = 70, y = 37.7, mod = "line-enhancements", feature = "vehicleOrder", text = "The vehicle at stop 1 is first." },
+  { n = 2, x = 70, y = 45, mod = "line-enhancements", feature = "vehicleOrder", text = "Then those on the way to stop 2, then to stop 3 and so on round the line; the ones heading back to stop 1 come last." },
+]
+
+[[window.view]]
 tab = "Stop Window"
 shot = "line-enhancements/LE-04a"
 alt = "The window of the first stop of a fish delivery line: the Load card with Fish at 100 % and the Distribute Delivery button."
@@ -156,6 +166,15 @@ pins = [
   { n = 4, x = 34.6, y = 76.8, mod = "line-enhancements", anchor = "line-timing", text = "Timing card: the normal loop against the loop now, and what slows the line." },
   { n = 5, x = 40, y = 88.6, mod = "line-enhancements", anchor = "line-cost-cards", text = "Costs & Value card: income against every cost, and what removing the line would change." },
   { n = 6, x = 42.6, y = 96.8, mod = "line-enhancements", anchor = "manage-line-buttons", text = "Line Manager icon at the bottom left: opens the Line Manager on this line." },
+]
+
+[[window.view]]
+tab = "Vehicles Card"
+shot = "line-enhancements/LE-20b"
+alt = "The line window's Vehicles card with a narrow # column first, numbering the vehicles 1 to 6 in the order they run round the line: loading at stop 1, then on the way to stop 2 and to stop 3."
+caption = "The Vehicles card of a bus line, in the order the vehicles run round the line."
+pins = [
+  { n = 1, x = 2.8, y = 52, mod = "line-enhancements", feature = "vehicleOrder", text = "# column: each vehicle's place round the line from the first stop; click its header to sort by position again." },
 ]
 
 [[window.view]]
@@ -524,6 +543,17 @@ caption = "An open offer (left) and a fulfilled subsidy whose reward is running 
 pins = [
   { n = 1, x = 42.7, y = 97, mod = "subsidy-enhancements", anchor = "offer-countdown", text = "Bar under Decline and Accept: the time left to accept the offer; the date above it is the time to fulfil it once accepted." },
   { n = 2, x = 91.6, y = 59.2, mod = "subsidy-enhancements", anchor = "reward-countdown", text = "Bar under the reward text: how long the reward effect has left, here 2x income on the supplying lines." },
+]
+
+[[window.view]]
+tab = "Suppliers Card"
+shot = "subsidy-enhancements/SU-04b-card"
+alt = "A Supply Town subsidy's Task card and, under it, the Suppliers card: 4/18 and 5.0 km, a slider with its handle a quarter of the way along, and a tick for each supplier above it, the ones beyond the handle grey."
+caption = "A Supply Town subsidy's window: the Task card and the Suppliers card under it, with the slider at 5 km."
+pins = [
+  { n = 1, x = 23.5, y = 70.5, mod = "subsidy-enhancements", feature = "supplierDistance", text = "How many suppliers are within the distance, of all; the map keeps only their arrows." },
+  { n = 2, x = 48, y = 87.5, mod = "subsidy-enhancements", feature = "supplierDistance", text = "The slider: 500 m to 50 km, then All." },
+  { n = 3, x = 62, y = 70, mod = "subsidy-enhancements", feature = "supplierDistance", text = "A tick per supplier at its distance, grey beyond the one you picked." },
 ]
 
 [[window]]

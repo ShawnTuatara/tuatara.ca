@@ -4,22 +4,28 @@ order = 8
 status = "soon"
 publish = true
 version = "1.0"
-card = "How long an offer stays open, how long a reward runs, and a countdown ring on every subsidy notice."
+card = "Countdowns and rings on every subsidy notice, and a slider that narrows the suppliers a subsidy shows."
 card_image = "SU-03c"
-lead = "A subsidy offer is withdrawn after about six months, and a fulfilled subsidy's reward runs for years, but the game shows neither time left, and only a subsidy in progress has a ring in the notification list. This mod adds both countdowns and gives every subsidy notice a countdown ring, coloured by phase."
-description = "Subsidy Enhancements for Transport Fever 3: shows how long a subsidy offer stays open and how long a fulfilled subsidy's reward runs, and gives every subsidy notification a countdown ring, coloured by phase."
+lead = "A subsidy offer is withdrawn after about six months, and a fulfilled subsidy's reward runs for years, but the game shows neither time left, and only a subsidy in progress has a ring in the notification list. A Supply Industry or Supply Town subsidy also draws an arrow to every supplier of the cargo, however far. This mod adds both countdowns, gives every subsidy notice a countdown ring, coloured by phase, and adds a slider that hides the arrows of faraway suppliers."
+description = "Subsidy Enhancements for Transport Fever 3: shows how long a subsidy offer stays open and how long a fulfilled subsidy's reward runs, gives every subsidy notification a countdown ring, coloured by phase, and adds a distance slider that hides the map arrows of faraway suppliers."
 intro = """
 A subsidy goes through three phases: an offer, which you accept or decline; in progress, once accepted, with the game's countdown to fulfil it; and, once fulfilled, a reward that runs for a set time. The game shows a countdown only while it is in progress.
+
+Supply Industry and Supply Town subsidies ask you to bring a cargo to one place; while you read the subsidy, the game marks every supplier of that cargo on the map.
 """
-compat = "Works with any map and any other mod. Only the display changes: subsidies, their timing and their rewards stay as the game sets them. The mod saves nothing with your game, so it can be removed at any time."
+compat = "Works with any map and any other mod. Only the display changes: subsidies, their timing and their rewards stay as the game sets them. It shares the subsidy window's cards with [Line Enhancements](mod:line-enhancements), and the two work in either load order. The mod saves nothing with your game, so it can be removed at any time."
 
 # The offer bars, the reward bars and the rings are one setting, Countdowns (countdowns); each part
 # keeps its own block, with setting = "countdowns" and its own title.
-features = ["offerCountdown", "rewardCountdown", "countdownRings"]
+features = ["offerCountdown", "rewardCountdown", "countdownRings", "supplierDistance"]
 
 [[section]]
 title = "Countdowns"
 features = ["offerCountdown", "rewardCountdown", "countdownRings"]
+
+[[section]]
+title = "Subsidy window"
+features = ["supplierDistance"]
 
 [feature.offerCountdown]
 setting = "countdowns"
@@ -115,4 +121,63 @@ caption = "Hovering an in-progress subsidy's tile."
 pins = [
   { n = 1, x = 40, y = 8, text = "The yellow ring: this subsidy is in progress." },
   { n = 2, x = 63, y = 55, text = "The game's card: Subsidy in Progress, 7 months left to fulfil it." },
+]
+
+[feature.supplierDistance]
+where = ["subsidies"]
+why = """
+A Supply Industry or Supply Town subsidy draws an arrow on the map from every supplier of the cargo, at any distance. In a large world that is a fan of dozens of lines running off the screen, and nothing tells you which suppliers are close enough to be worth a line.
+"""
+what = """
+A Suppliers card under the subsidy window's Task card counts the suppliers within a distance you pick, out of all of them, and has a slider from 500 m to 50 km, then All. Each supplier is a tick above the slider at its distance: white within the distance, grey beyond. The map keeps the arrows of the suppliers within the distance and hides the others.
+"""
+how = [
+  "Open a Supply Industry or Supply Town subsidy's window, from its notification.",
+  "Drag the slider: the count, the ticks and the arrows on the map follow.",
+  "Point at a tick for that supplier's distance, or at the count for how far the nearest supplier is.",
+]
+good = [
+  "The slider starts at All, so nothing is hidden until you move it, and it stays where you leave it for every subsidy window until you quit the game.",
+  "It only hides arrows on the map: the subsidy's task and rewards stay as the game sets them.",
+  "Transport Workers and Connect Towns subsidies get no Suppliers card.",
+]
+
+[[feature.supplierDistance.figure]]
+caption = "A Supply Town subsidy for Broughton, 65 fish, in a large world: the slider at All, then at 5 km."
+before_label = "Slider at All"
+after_label = "Slider at 5 km"
+[feature.supplierDistance.figure.before]
+shot = "SU-04a"
+alt = "The map around Broughton with a dense fan of arrows from every fish supplier, and the subsidy window at the right with a Suppliers card reading 18/18 and All."
+pins = [
+  { n = 1, x = 80.5, y = 28.5, text = "The Suppliers card: all 18 suppliers counted, no limit." },
+  { n = 2, x = 12, y = 52, text = "An arrow from every supplier, near or far." },
+]
+[feature.supplierDistance.figure.after]
+shot = "SU-04b"
+alt = "The same map with arrows from only four suppliers, and the Suppliers card reading 4/18 and 5.0 km."
+pins = [
+  { n = 1, x = 80.5, y = 28.5, text = "The card counts 4 of 18 suppliers within 5 km." },
+  { n = 2, x = 68, y = 63, text = "Only the arrows of those four suppliers are left." },
+]
+
+[[feature.supplierDistance.figure]]
+caption = "The Suppliers card under the Task card."
+before_label = "Slider at All"
+after_label = "Slider at 5 km"
+[feature.supplierDistance.figure.before]
+shot = "SU-04a-card"
+alt = "The Task card of the subsidy, and under it the Suppliers card: 18/18 and All above a slider at its right end, with a tick for each supplier above the slider."
+pins = [
+  { n = 1, x = 23.5, y = 70.5, text = "How many suppliers are within the distance, of all." },
+  { n = 2, x = 48, y = 87.5, text = "The slider: 500 m to 50 km, then All." },
+  { n = 3, x = 59, y = 70, text = "One tick per supplier at its distance, white within the distance." },
+]
+[feature.supplierDistance.figure.after]
+shot = "SU-04b-card"
+alt = "The Suppliers card with 4/18 and 5.0 km, the slider handle a quarter of the way along, and the ticks beyond the handle grey."
+pins = [
+  { n = 1, x = 23.5, y = 70.5, text = "4 of the 18 suppliers are within 5 km." },
+  { n = 2, x = 72, y = 70.5, text = "The distance you picked." },
+  { n = 3, x = 62, y = 70, text = "Suppliers beyond it turn grey." },
 ]

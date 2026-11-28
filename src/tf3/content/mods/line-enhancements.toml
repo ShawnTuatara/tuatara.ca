@@ -27,7 +27,7 @@ features = ["distributeDelivery", "stopWaiting", "passengerToggle", "cargoRemova
 
 [[section]]
 title = "Line Manager: vehicles"
-features = ["vehicleStatus", "vehiclesNeeded", "selectedCount", "sendToLineFilter"]
+features = ["vehicleStatus", "vehiclesNeeded", "selectedCount", "vehicleOrder", "sendToLineFilter"]
 
 [[section]]
 title = "Line Manager: names"
@@ -258,6 +258,49 @@ pins = [
 where = ["line-manager"]
 why = "With a long vehicle list, the select-all box doesn't say how many vehicles you are about to send to a depot, sell or replace."
 what = "The Line Manager's vehicle list shows how many of its vehicles are selected, as a number between the select-all box and the Reverse button; the tooltip adds how many are listed."
+
+[feature.vehicleOrder]
+where = ["line-manager", "line-window"]
+why = "The Line Manager lists a line's vehicles by name, and the line window's Vehicles card in no useful order. Neither says which vehicle is ahead of which, so spotting a bunch of vehicles running nose to tail, or a long gap, means reading every status."
+what = "The Line Manager's vehicle list and the line window's Vehicles card list a line's vehicles in the order they run round the line from its first stop: those at stop 1 first, then those on the way to stop 2 (the one further along lower), at stop 2, and so on, with the ones on the way back to stop 1 last. A vehicle going to a depot comes after its line's running vehicles. The card also gets a narrow # column with each vehicle's place, and its header sorts by position again after you have sorted by something else."
+how = [
+  "Select a line in the Line Manager: its vehicle list runs round the line from the first stop.",
+  "Open the line window: the Vehicles card has the same order, with each vehicle's place in the # column.",
+]
+good = [
+  "With Vehicle Load and Status on, the status column reads in order: Loading (1), En route → 2, En route → 3, then the vehicles heading back to stop 1.",
+  "With several lines selected, each line's vehicles stay together, the lines in name order.",
+  "A vehicle's place is read about once a second.",
+]
+
+[[feature.vehicleOrder.figure]]
+caption = "A bus line with 12 vehicles in the Line Manager: sorted by name, then by position."
+before_label = "Sorted by name"
+after_label = "Sorted by position"
+[feature.vehicleOrder.figure.before]
+shot = "LE-20-off"
+alt = "The Line Manager's vehicle list for the same line with the option off: the statuses run in no order, En route to stop 1 twice, then At stop 3, En route to stop 1, 2 and 3."
+pins = [
+  { n = 1, x = 70, y = 37.7, text = "By name: the statuses jump about, so you can't tell which vehicle follows which." },
+]
+[feature.vehicleOrder.figure.after]
+shot = "LE-20"
+alt = "The Line Manager's vehicle list for the same line: a vehicle loading at stop 1 first, then two on the way to stop 2, then three on the way to stop 3."
+pins = [
+  { n = 1, x = 70, y = 37.7, text = "The vehicle at stop 1 comes first." },
+  { n = 2, x = 70, y = 41.9, text = "Then those on the way to stop 2, the one further along lower down." },
+  { n = 3, x = 70, y = 48.9, text = "Then those on the way to stop 3, and so on round the line." },
+]
+
+[[feature.vehicleOrder.figure]]
+shot = "LE-20b"
+alt = "The line window's Vehicles card with a narrow # column first: 1 to 6, loading at stop 1, then en route to stop 2 and to stop 3."
+caption = "The same line's window: the Vehicles card in the same order."
+pins = [
+  { n = 1, x = 2.8, y = 52, text = "# shows each vehicle's place round the line." },
+  { n = 2, x = 78, y = 57, text = "The same order as the Line Manager: stop 1, then stop 2, then stop 3." },
+  { n = 3, x = 18, y = 14, text = "Click # to sort by position again." },
+]
 
 [feature.sendToLineFilter]
 where = ["line-manager", "vehicle-window"]
