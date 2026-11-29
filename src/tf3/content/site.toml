@@ -768,6 +768,7 @@ after = "Until it's fixed, leave that feature Off, or the mod off for that save.
 [[troubleshooting.section]]
 title = "What to tell me"
 id = "what-to-tell"
+text = "**On the mod's mod.io page, open Discussion and describe the problem.** Tell me:"
 points = [
   "PC (Steam) or console.",
   "What you clicked or did just before it happened.",
@@ -775,6 +776,20 @@ points = [
   "Your mod list, so I can test the same setup: a [screenshot](#screenshot) of the save's Mods list is fine.",
   "A [screenshot](#screenshot) or photo of the screen, if the game showed an error.",
 ]
+
+[[troubleshooting.section]]
+title = "Send files"
+id = "send"
+steps = [
+  "Open the [crash file form](https://tally.so/r/rDP17X). No account needed.",
+  "Choose or drag in your files: `stdout.txt`, and the crash files if the game crashed ([which ones?](#crash-files)). The form takes up to 4 files of 10 MB each.",
+  "Press **Submit**.",
+]
+after = """A file over 10 MB? [Zip the files together](#zip) and send the zip. Still over 10 MB? Send just `stdout.txt` and the `.dmp` file, and say so in your Discussion post.
+
+Prefer not to use the form? Upload the files to Google Drive, Dropbox or OneDrive and post a share link instead. Or paste `stdout.txt` into [pastebin.com](https://pastebin.com) and post that link.
+
+**Privacy:** the form is on tally.so, run by Tally BV in Belgium, which stores the files in the EU. This site sets no cookies and tracks nothing; the form page is Tally's, and [Tally's notices](https://tally.so/help/terms-and-privacy) apply to it. Only I can open the files. I use them only to find the cause of crashes, I don't share or sell them, and I delete them after 5 days. They show your Windows user name and Steam ID in file paths, and a minidump holds part of the game's memory. If that bothers you, don't send them. To have yours deleted, message me on mod.io with the date you sent them. Files you post by share link or pastebin are as private as that link."""
 
 [[troubleshooting.section]]
 title = "Taking a screenshot (Windows)"
@@ -796,8 +811,7 @@ steps = [
   "Open the folder `Steam\\userdata\\<your Steam ID number>\\3493540\\local\\crash_dump\\` (3493540 is Transport Fever 3). [Can't find it?](#find-the-folder)",
   "Sort the files by date: click the **Date modified** column header until the newest are at the top. (No columns? Choose **View → Details** in File Explorer's toolbar.)",
   "Select the files to send: click `stdout.txt` (the game log), then hold **Ctrl** and click each of the newest crash files. After a crash, these are the few at the top that share one long name and end in `.txt`, `.json` and `.dmp`.",
-  "Right-click one of the selected files and choose **Compress to → ZIP File** (on some Windows versions it reads **Compress to ZIP file**). Not there? Choose **Show more options → Send to → Compressed (zipped) folder**, or on Windows 10 **Send to → Compressed (zipped) folder**.",
-  "A zip file appears in the same folder. That zip is what you send.",
+  "Send them with the [form](#send). A file over 10 MB? [Zip the files](#zip) first.",
 ]
 after = "No crash, just something wrong? `stdout.txt` alone is enough."
 figure_side = "right"
@@ -819,11 +833,11 @@ steps = [
 after = "Is the game in a second Steam library on another drive? Then going up leads to that library, which has no `userdata`. It's in the folder Steam itself is installed in, by default `C:\\Program Files (x86)\\Steam`. Pasting `%ProgramFiles(x86)%\\Steam\\userdata` into File Explorer's address bar goes straight there."
 
 [[troubleshooting.section]]
-title = "Send it"
-id = "send"
+title = "Zipping large files"
+id = "zip"
+text = "Only needed when a file is over 10 MB. Zipping packs the files into one smaller file."
 steps = [
-  "On the mod's mod.io page, open **Discussion** and describe the problem: what you found above.",
-  "Upload the zip with the [crash file form](https://tally.so/r/rDP17X). No account needed. The form takes files up to 10 MB each: if your zip is bigger, send `stdout.txt` and the `.dmp` file on their own and say so in your Discussion post.",
-  "Prefer not to use the form? Upload the zip to Google Drive, Dropbox or OneDrive and post a share link instead. Or paste `stdout.txt` into [pastebin.com](https://pastebin.com) and post that link.",
+  "Select the files to send, as in [Crash files and the game log](#crash-files).",
+  "Right-click one of the selected files and choose **Compress to → ZIP File** (on some Windows versions it reads **Compress to ZIP file**). Not there? Choose **Show more options → Send to → Compressed (zipped) folder**, or on Windows 10 **Send to → Compressed (zipped) folder**.",
+  "A zip file appears in the same folder. Send that zip with the [form](#send).",
 ]
-after = "**Privacy:** the form is on tally.so, run by Tally BV in Belgium, which stores the files in the EU. This site sets no cookies and tracks nothing; the form page is Tally's, and [Tally's notices](https://tally.so/help/terms-and-privacy) apply to it. Only I can open the files. I use them only to find the cause of crashes, I don't share or sell them, and I delete them after 5 days. They show your Windows user name and Steam ID in file paths, and a minidump holds part of the game's memory. If that bothers you, don't send them. To have yours deleted, message me on mod.io with the date you sent them. Files you post by share link or pastebin are as private as that link."
