@@ -758,12 +758,12 @@ lead = "A mod crashes the game, shows an error or doesn't do what it should? The
 [[troubleshooting.section]]
 title = "Check first"
 id = "check-first"
+text = "If the problem started after you added one of my mods, that mod is the place to look. Two quick checks show which part of it:"
 points = [
-  "**Turn the feature off.** In the save's Mods list, click the gear next to the mod and set that feature Off. If the problem goes away, that feature is the cause.",
-  "**Turn the mod off.** Switch the whole mod off for the save. If the problem stays, the cause is another mod or the game.",
-  "**Try fewer mods.** Mods can clash. If it only happens with another mod on, note which one.",
+  "**Turn one feature off.** In the save's Mods list, click the gear next to the mod and set a feature Off: start with the one you were using when it happened. If the problem goes away, that feature is the cause.",
+  "**Turn the whole mod off.** Switch the mod off for the save. If the problem goes away, the mod is the cause, even if no single feature stands out.",
 ]
-after = "Until it's fixed, leave that feature Off, or the mod off for that save."
+after = "Until it's fixed, leave that feature Off, or the mod off for that save. Your other mods can stay as they are."
 
 [[troubleshooting.section]]
 title = "What to tell me"
@@ -772,22 +772,41 @@ points = [
   "PC (Steam) or console.",
   "What you clicked or did just before it happened.",
   "Whether it still happens with the feature, or the whole mod, turned off.",
-  "Your other mods: a screenshot of the save's Mods list is fine.",
-  "A screenshot or photo of the screen, if the game showed an error.",
+  "Your mod list, so I can test the same setup: a [screenshot](#screenshot) of the save's Mods list is fine.",
+  "A [screenshot](#screenshot) or photo of the screen, if the game showed an error.",
 ]
+
+[[troubleshooting.section]]
+title = "Taking a screenshot (Windows)"
+id = "screenshot"
+points = [
+  "**The whole screen:** press **Windows key + Print Screen**. The screen dims for a moment, and the picture is saved in your **Pictures → Screenshots** folder.",
+  "**Part of the screen:** press **Windows key + Shift + S** and drag a box around the part you want. Click the notice that pops up in the corner of the screen, then save the picture with **Ctrl + S**.",
+  "**In the game:** Steam's **F12** key also takes a screenshot. In Steam, **View → Screenshots** shows it.",
+]
+after = "On a laptop, Print Screen may share a key with something else: hold **Fn** as well."
 
 [[troubleshooting.section]]
 title = "Crash files and the game log (Steam on Windows)"
 id = "crash-files"
 text = "The game writes a log while it runs, and a few more files when it crashes. Consoles don't give access to them, so on console send what's listed above."
 steps = [
-  "For more detail (optional): in the save's Mods list, click the gear next to the mod and turn its **Logging** setting on.",
+  "For more detail (optional): in the save's Mods list, click the gear next to the mod and set its **Logging** setting **On** (pictured).",
   "Make the problem happen once more. Then **don't start the game again yet**: every start overwrites the log.",
   "Open the folder `Steam\\userdata\\<your Steam ID number>\\3493540\\local\\crash_dump\\` (3493540 is Transport Fever 3). [Can't find it?](#find-the-folder)",
-  "Copy `stdout.txt`, the game log. After a crash, also copy the newest crash files: sort by Date modified; the newest few share one long name and end in `.txt`, `.json` and `.dmp`.",
-  "Put them in one zip file.",
+  "Sort the files by date: click the **Date modified** column header until the newest are at the top. (No columns? Choose **View → Details** in File Explorer's toolbar.)",
+  "Select the files to send: click `stdout.txt` (the game log), then hold **Ctrl** and click each of the newest crash files. After a crash, these are the few at the top that share one long name and end in `.txt`, `.json` and `.dmp`.",
+  "Right-click one of the selected files and choose **Compress to → ZIP File** (on some Windows versions it reads **Compress to ZIP file**). Not there? Choose **Show more options → Send to → Compressed (zipped) folder**, or on Windows 10 **Send to → Compressed (zipped) folder**.",
+  "A zip file appears in the same folder. That zip is what you send.",
 ]
 after = "No crash, just something wrong? `stdout.txt` alone is enough."
+figure_side = "right"
+[troubleshooting.section.figure]
+shot = "troubleshooting-logging"
+alt = "The last rows of a mod's Settings: Logging, the last setting, set to Off"
+caption = "Logging is the last setting of every mod, Off by default: click **On**."
+dim = true
+boxes = [{ x = 2.7, y = 58.5, w = 39.5, h = 31.0 }]
 
 [[troubleshooting.section]]
 title = "Finding the folder"

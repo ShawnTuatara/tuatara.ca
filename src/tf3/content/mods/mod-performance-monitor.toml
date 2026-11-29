@@ -12,7 +12,7 @@ description = "Mod Performance Monitor for Transport Fever 3: shows how much fra
 compat = "Works with any map, and is meant to work with any mod, including other authors': it times their scripts without changing what they do."
 features = ["monitor", "gameScripts", "hitchLog"]
 issues = [
-  "**Crashes with some other mods (1.0, being fixed):** players report the game crashing on opening the rail build menu, other mods' buttons, or this mod's own button. Until a fix is out, set **Monitor** Off for that save. Crash files help: see [Troubleshooting](page:troubleshooting/#crash-files).",
+  "**Crashes on some setups (1.0, being fixed):** players report the game crashing when they open the rail build menu, some other buttons, or this mod's own button. Until a fix is out, set **Monitor** Off for that save. Crash files help: see [Troubleshooting](page:troubleshooting/#crash-files).",
   "A mod that wraps a function of the game's own scripts can be charged for the game's code that runs inside it, so a single large call may look heavier than the mod's own share. For example, opening a subsidy window counts the game's own window building against the mod that wraps it.",
 ]
 

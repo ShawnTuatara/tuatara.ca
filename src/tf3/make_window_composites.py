@@ -63,6 +63,8 @@ CROPS = [
     ("where-town-supplies", SHOTS / "cargo-enhancements" / "CE-05b-machines.png", 580, 1150, 2826, 14),
     # the game bar's counters, no tooltip over them (user, 2026-11-26)
     ("where-game-bar-counters", OUT / "GEN-03.png", 1130, 107, 100, 0),
+    # the troubleshooting page's Crash files section: the last three Settings rows, Logging last (2026-11-29)
+    ("troubleshooting-logging", OUT / "GEN-01.png", 440, 142, 0, 718),
 ]
 for name, master, w, h, x, y in CROPS:
     run([master], f"[0]crop={w}:{h}:{x}:{y}[out]", OUT / f"{name}.png")

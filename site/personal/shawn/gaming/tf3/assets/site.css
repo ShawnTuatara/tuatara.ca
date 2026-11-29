@@ -193,6 +193,10 @@ a.badge.live:hover { background: #5fd62a; color: var(--base-very-dark); }
 .prose .window p, .prose .window li { color: var(--text-2); max-width: 75ch; }
 .prose .window ol, .prose .window ul { padding-left: 1.3em; }
 .prose .window { scroll-margin-top: 72px; }
+/* a prose section with its figure beside the text (troubleshooting's Logging crop) */
+.side-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 28px; align-items: start; }
+.side-fig { padding-top: 4px; }
+@media (max-width: 860px) { .side-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; } .side-fig { order: -1; padding: 0 0 8px; } }
 .prose .window li { margin-bottom: .35em; }
 .link-list { margin: 0; padding-left: 1.2em; font-size: 1.1rem; }
 .pair-caption { margin: 0; font-size: .9rem; color: var(--muted); }

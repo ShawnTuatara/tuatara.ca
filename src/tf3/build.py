@@ -758,14 +758,23 @@ def where_name(key: str) -> str:
 def prose_page(site: dict, key: str, built: str) -> str:
     """A page of sections from site.toml's [<key>], built at <key>/: install/, troubleshooting/.
     A section has a title and any of text, points (a list), steps (a numbered list), after (muted) and
-    figure; its anchor is its id, else its slugified title."""
+    figure; its anchor is its id, else its slugified title. `figure_side = "right"` puts the figure beside
+    the text (under it on narrow screens)."""
     Ctx.prefix = "../"
     pg = site[key]
-    secs = "".join(f'<section class="window" id="{esc(s.get("id") or slugify(s["title"]))}"><h2>{esc(s["title"])}</h2>'
-                   f'{paras(s.get("text", ""))}{items(s["points"]) if s.get("points") else ""}'
-                   f'{items(s["steps"], ordered=True) if s.get("steps") else ""}{paras(s.get("after", ""), "muted")}'
-                   f'{figure(s["figure"], "site", False, key + " " + s["title"]) if s.get("figure") else ""}</section>'
-                   for s in pg["section"])
+
+    def section(s: dict) -> str:
+        text = (f'{paras(s.get("text", ""))}{items(s["points"]) if s.get("points") else ""}'
+                f'{items(s["steps"], ordered=True) if s.get("steps") else ""}{paras(s.get("after", ""), "muted")}')
+        fig = figure(s["figure"], "site", False, key + " " + s["title"]) if s.get("figure") else ""
+        if fig and s.get("figure_side") == "right":
+            text = f'<div class="side-grid"><div>{text}</div><div class="side-fig">{fig}</div></div>'
+        else:
+            text += fig
+        return (f'<section class="window" id="{esc(s.get("id") or slugify(s["title"]))}">'
+                f'<h2>{esc(s["title"])}</h2>{text}</section>')
+
+    secs = "".join(section(s) for s in pg["section"])
     body = (f'<div class="wrap"><section class="mod-head"><h1>{esc(pg["title"])}</h1>{paras(pg["lead"], "lead")}</section>'
             f'<div class="prose">{secs}</div></div>')
     return page(title=f"{pg['title']} · TF3 mods by tuatara", description=clean(pg["lead"]),
