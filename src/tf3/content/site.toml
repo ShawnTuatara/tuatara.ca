@@ -780,9 +780,9 @@ points = [
 title = "Taking a screenshot (Windows)"
 id = "screenshot"
 points = [
+  "**In the game (easiest):** press Steam's **F12** key while the game is running. In Steam, **View → Screenshots** shows the pictures you took.",
   "**The whole screen:** press **Windows key + Print Screen**. The screen dims for a moment, and the picture is saved in your **Pictures → Screenshots** folder.",
   "**Part of the screen:** press **Windows key + Shift + S** and drag a box around the part you want. Click the notice that pops up in the corner of the screen, then save the picture with **Ctrl + S**.",
-  "**In the game:** Steam's **F12** key also takes a screenshot. In Steam, **View → Screenshots** shows it.",
 ]
 after = "On a laptop, Print Screen may share a key with something else: hold **Fn** as well."
 
