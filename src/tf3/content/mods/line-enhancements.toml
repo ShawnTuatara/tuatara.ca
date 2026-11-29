@@ -1,8 +1,9 @@
 modid = "tuatara_line_enhancements"
 group = "enhancements"
 order = 1
-status = "soon"
+status = "live"
 publish = true
+modio = "https://mod.io/g/transportfever3/m/line-enhancements"
 version = "1.0"
 card = "Terminals, deliveries, stop figures, fleet sizing, line timing and line costs."
 card_image = "site/card-line-enhancements.webp"
@@ -619,3 +620,7 @@ pins = [
   { n = 3, x = 74.5, y = 86.6, text = "Under-built: 176.8 m of road slower than the line's vehicles, costing 9 s a round trip." },
   { n = 4, x = 87.5, y = 15.8, text = "Shared: the length other lines use too, and how many lines (+2)." },
 ]
+
+[[change]]
+version = "1.0"
+text = "First release."

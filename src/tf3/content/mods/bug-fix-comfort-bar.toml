@@ -4,7 +4,7 @@ order = 4
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/bug-fix-comfort-bar"
-version = "1.0"
+version = "1.1"
 card = "A train's Comfort bar no longer counts the locomotive as zero comfort."
 lead = "The vehicle window shows false wear on a locomotive-hauled train's Comfort bar, even on a new train. This mod counts only the parts with seats."
 hero = "BF-CB-00"
@@ -45,3 +45,11 @@ pins = [
   { n = 1, x = 38.5, y = 71.5, text = "Noise and pollution keep their small red parts: that is real wear." },
   { n = 2, x = 76.5, y = 93, text = "Comfort: full, no red part, rated Very Good." },
 ]
+
+[[change]]
+version = "1.1"
+text = "A shorter description with a link to this page; the fix itself is unchanged."
+
+[[change]]
+version = "1.0"
+text = "First release."

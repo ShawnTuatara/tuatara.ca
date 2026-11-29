@@ -1,8 +1,9 @@
 modid = "tuatara_industry_enhancements"
 group = "enhancements"
 order = 3
-status = "soon"
+status = "live"
 publish = true
+modio = "https://mod.io/g/transportfever3/m/industry-enhancements"
 version = "1.0"
 card = "Correct figures for industries with two recipes, every worker, what they are doing and where they come from, plot growth, and columns for comparing industries."
 card_image = "site/card-industry-enhancements"
@@ -162,3 +163,7 @@ pins = [
   { n = 4, x = 82.5, y = 52.1, text = "Shipment: an icon and an amount per cargo, coloured by the share of last year's production shipped: green from 67 %, yellow from 33 %, red below." },
   { n = 5, x = 92.5, y = 3.4, text = "Boosters: how much faster each cargo booster makes production, green while it is on. Workplaces adds the worker boost after the worker count." },
 ]
+
+[[change]]
+version = "1.0"
+text = "First release."

@@ -1,8 +1,9 @@
 modid = "tuatara_warehouse_enhancements"
 group = "enhancements"
 order = 5
-status = "soon"
+status = "live"
 publish = true
+modio = "https://mod.io/g/transportfever3/m/warehouse-enhancements"
 version = "1.0"
 card = "What each warehouse slot really holds, and which cargo fills up next."
 card_image = "site/card-warehouse-enhancements.webp"
@@ -100,3 +101,7 @@ pins = [
   { n = 2, x = 4.4, y = 50.6, text = "A slot's bar is green while a line unloads its cargo here, grey when none does, red once it is full." },
   { n = 3, x = 88, y = 78.2, text = "The lines that unload here (arrow down) or load here (arrow up). Click one to open it." },
 ]
+
+[[change]]
+version = "1.0"
+text = "First release."

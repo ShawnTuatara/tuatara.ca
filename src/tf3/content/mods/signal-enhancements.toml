@@ -1,8 +1,9 @@
 modid = "tuatara_signal_enhancements"
 group = "enhancements"
 order = 6
-status = "soon"
+status = "live"
 publish = true
+modio = "https://mod.io/g/transportfever3/m/signal-enhancements"
 version = "1.0"
 card = "Repeat one-way signals at a set spacing; Shift + bulldoze removes a whole stretch."
 card_image = "site/card-signal-enhancements.webp"
@@ -86,3 +87,7 @@ pins = [
   { n = 2, x = 61.5, y = 54.3, text = "The label counts the signals that go: 8 here." },
   { n = 3, x = 87.3, y = 89.8, text = "The game's Shift hint lights up while Shift is held." },
 ]
+
+[[change]]
+version = "1.0"
+text = "First release."

@@ -1,8 +1,9 @@
 modid = "tuatara_company_enhancements"
 group = "enhancements"
 order = 9
-status = "soon"
+status = "live"
 publish = true
+modio = "https://mod.io/g/transportfever3/m/company-enhancements"
 version = "1.0"
 card = "Population reached and needed for the next rank, and its change over 30 days."
 card_image = "site/card-company-enhancements.webp"
@@ -71,3 +72,7 @@ pins = [
   { n = 4, x = 61, y = 89.3, text = "Last week's value, which the arrow compares with." },
   { n = 5, x = 72.5, y = 96.3, text = "When the figure changes next." },
 ]
+
+[[change]]
+version = "1.0"
+text = "First release."

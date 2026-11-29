@@ -1,8 +1,9 @@
 modid = "tuatara_subsidy_enhancements"
 group = "enhancements"
 order = 8
-status = "soon"
+status = "live"
 publish = true
+modio = "https://mod.io/g/transportfever3/m/subsidy-enhancements"
 version = "1.0"
 card = "Countdowns and rings on every subsidy notice, and a slider that narrows the suppliers a subsidy shows."
 card_image = "SU-03c"
@@ -181,3 +182,7 @@ pins = [
   { n = 2, x = 72, y = 70.5, text = "The distance you picked." },
   { n = 3, x = 62, y = 70, text = "Suppliers beyond it turn grey." },
 ]
+
+[[change]]
+version = "1.0"
+text = "First release."

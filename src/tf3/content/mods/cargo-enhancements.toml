@@ -1,8 +1,9 @@
 modid = "tuatara_cargo_enhancements"
 group = "enhancements"
 order = 2
-status = "soon"
+status = "live"
 publish = true
+modio = "https://mod.io/g/transportfever3/m/cargo-enhancements"
 version = "1.0"
 card = "Cargo flow filters for industries, towns and warehouses, and a supply chain planner."
 card_image = "site/card-cargo-enhancements.webp"
@@ -256,3 +257,7 @@ pins = [
   { n = 4, x = 83.2, y = 38.5, text = "Who takes the meat: the town of Frodsham, 2.1 km away, is picked and already served by your line." },
   { n = 5, x = 79.6, y = 73, text = "The planned legs with distance, lines and balance, and a summary of what holds the chain back." },
 ]
+
+[[change]]
+version = "1.0"
+text = "First release."
