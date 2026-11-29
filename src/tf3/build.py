@@ -409,6 +409,12 @@ class Mod:
             err(f"{self.slug}: unknown status {self.status!r}")
             self.status = "soon"
         self.publish = bool(d.get("publish"))
+        # version and Changes come from the mod's changelog through sync_mods.py (one source)
+        self.releases = self.snap.get("releases", [])
+        for key in ("version", "change"):
+            if key in d:
+                err(f"{self.slug}: remove `{key}`: versions and changes come from the mod's changelog "
+                    "(knowledge/mods/changelogs/<modid>.md in the game folder) through sync_mods.py")
         self.lead = d.get("lead") or self.snap.get("summary", "")
         self.card = d.get("card") or self.lead
         self.params = {p["key"]: p for p in self.snap.get("params", [])}
@@ -669,6 +675,21 @@ def feature_section(m: Mod, f: Feature, drafts: bool) -> str:
             f"{inner}</section>")
 
 
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def release_html(r: dict) -> str:
+    """One released version from the changelog: '1.1 · 29 Nov 2026' and its items, each tagged New / Changed / …"""
+    y, mo, day = (int(x) for x in r["date"].split("-"))
+    lis = []
+    for i in r["items"]:
+        tag = f'<span class="chg chg-{esc(i["tag"].lower())}">{esc(i["tag"])}</span> ' if i["tag"] else ""
+        lis.append(f"<li>{tag}{md(i['text'])}</li>")
+    lis = "".join(lis)
+    return (f'<p class="release"><b>{esc(r["version"])}</b> <span class="muted">· {day} {MONTHS[mo - 1]} {y}</span></p>'
+            f'<ul class="changes">{lis}</ul>')
+
+
 def mod_page(m: Mod, drafts: bool, built: str) -> str:
     Ctx.prefix = "../../"
     d = m.data
@@ -681,8 +702,10 @@ def mod_page(m: Mod, drafts: bool, built: str) -> str:
                          f'alt="{esc(d.get("hero_alt", ""))}"></div>')
         else:
             (warn if drafts else err)(f"{m.slug}: hero {d['hero']} is missing")
-    facts = [badge(m.status, d.get("modio", "")), f'<span class="fact">Version <b>{esc(d.get("version", "?"))}</b></span>',
-             f'<span class="fact">Game build <b>{esc(d.get("build", SITE["build"]))}</b></span>']
+    facts = [badge(m.status, d.get("modio", ""))]
+    if m.releases:
+        facts.append(f'<span class="fact">Version <b>{esc(m.releases[0]["version"])}</b></span>')
+    facts.append(f'<span class="fact">Game build <b>{esc(d.get("build", SITE["build"]))}</b></span>')
     if len(m.features) > 1:
         facts.append(f'<span class="fact"><b>{len(m.features)}</b> features</span>')
     if m.status == "live" and d.get("modio"):
@@ -730,12 +753,11 @@ def mod_page(m: Mod, drafts: bool, built: str) -> str:
     more.append('<h3 class="decor">Problems</h3>' + paras(
         "Crash, error or something not working? [Troubleshooting](page:troubleshooting/) lists what to check first "
         "and what to send.", "muted"))
-    changes = d.get("change", [])
-    if changes:
-        first, rest = changes[0], changes[1:]
-        lis = "".join(f"<li><b>{esc(c['version'])}</b>: {md(c['text'])}</li>" for c in rest)
-        more.append(f'<h3 class="decor">Changes</h3><p><b>{esc(first["version"])}</b>: {md(first["text"])}</p>'
-                    + (f'<details class="tf-card"><summary>Earlier versions</summary><div class="tf-card-body"><ul class="muted">{lis}</ul></div></details>' if rest else ""))
+    if m.releases:
+        first, rest = m.releases[0], m.releases[1:]
+        earlier = "".join(release_html(r) for r in rest)
+        more.append(f'<h3 class="decor">Changes</h3>{release_html(first)}'
+                    + (f'<details class="tf-card"><summary>Earlier versions</summary><div class="tf-card-body muted">{earlier}</div></details>' if rest else ""))
     if more:
         body.append(f'<section class="window" id="more"><h2>More</h2>{"".join(more)}</section>')
 

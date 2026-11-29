@@ -8,7 +8,7 @@ Models: `bug-fix-crosswalk-queue.toml` (a live page, finished) and `industry-enh
 
 | Field | |
 |---|---|
-| `modid`, `group`, `order`, `status`, `version`, `modio` | Keep as they are. `status` is `live` only once the mod is on mod.io. |
+| `modid`, `group`, `order`, `status`, `modio` | Keep as they are. `status` is `live` only once the mod is on mod.io. |
 | `publish` | `true` builds the page on the public site. |
 | `card` | One line for the landing page card (what the mod gives you). |
 | `card_image` | Optional `site/<file>` for the card. |
@@ -20,7 +20,8 @@ Models: `bug-fix-crosswalk-queue.toml` (a live page, finished) and `industry-enh
 | `issues` | Optional list of known issues. |
 | `features` | Optional order of feature keys; default: the settings in `mods/<slug>.json` minus `logging`. Every key is a setting key there (or has its own `title`). |
 | `[[section]]` | Optional groups: `title`, `features = [...]`; together they must list every feature once. |
-| `[[change]]` | Optional `version`, `text`, newest first. |
+
+**No `version` or `[[change]]` here** (`build.py` refuses them): the page's version and Changes section come from the mod's changelog in the game folder (`knowledge/mods/changelogs/<modid>.md`, rules in `knowledge/mods/conventions.md` §8b) through `sync_mods.py`. A full sync also copies the mod folder's settings, which may include features not released yet: run it when the page is updated for a release; `sync_mods.py --releases-only` refreshes only the version and Changes.
 
 ## A feature: `[feature.<key>]`
 

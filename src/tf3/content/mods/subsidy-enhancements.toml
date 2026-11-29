@@ -4,7 +4,6 @@ order = 8
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/subsidy-enhancements"
-version = "1.0"
 card = "Countdowns and rings on every subsidy notice, and a slider that narrows the suppliers a subsidy shows."
 card_image = "SU-03c"
 lead = "A subsidy offer is withdrawn after about six months, and a fulfilled subsidy's reward runs for years, but the game shows neither time left, and only a subsidy in progress has a ring in the notification list. A Supply Industry or Supply Town subsidy also draws an arrow to every supplier of the cargo, however far. This mod adds both countdowns, gives every subsidy notice a countdown ring, coloured by phase, and adds a slider that hides the arrows of faraway suppliers."
@@ -182,7 +181,3 @@ pins = [
   { n = 2, x = 72, y = 70.5, text = "The distance you picked." },
   { n = 3, x = 62, y = 70, text = "Suppliers beyond it turn grey." },
 ]
-
-[[change]]
-version = "1.0"
-text = "First release."

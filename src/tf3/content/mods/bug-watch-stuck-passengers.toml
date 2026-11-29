@@ -4,7 +4,6 @@ order = 3
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/bug-watch-stuck-passengers"
-version = "1.1"
 card = "Passengers left behind with seats free: a red icon lists the stops."
 lead = "Passengers who queue at an overcrowded stop can stop boarding altogether. This mod watches every departure and lists the stops where it happens."
 description = "Bug Watch - Stuck Passengers for Transport Fever 3: finds stops where vehicles leave with free seats while the same passengers keep waiting, and lists them."
@@ -52,11 +51,3 @@ pins = [
   { n = 4, x = 73, y = 77, text = "The stop where they are stuck." },
   { n = 5, x = 92, y = 77, text = "Passengers waiting there." },
 ]
-
-[[change]]
-version = "1.1"
-text = "A shorter description with a link to this page; the watch itself is unchanged."
-
-[[change]]
-version = "1.0"
-text = "First release."

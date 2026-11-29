@@ -54,5 +54,17 @@
       ],
       "default": "Off"
     }
+  ],
+  "releases": [
+    {
+      "version": "1.0",
+      "date": "2026-11-28",
+      "items": [
+        {
+          "tag": "",
+          "text": "First release."
+        }
+      ]
+    }
   ]
 }

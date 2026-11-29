@@ -4,7 +4,6 @@ order = 2
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/mod-performance-monitor"
-version = "1.0"
 card = "What each mod's UI and game scripts cost, their peaks and the hitches they cause."
 card_image = "PM-01"
 lead = "When the game stutters or runs slowly, it is hard to tell which mod is to blame. This mod times the interface scripts and game scripts of every mod, credits each piece to the mod it belongs to, and shows the result in one window, with the last hitches and the mods that took the most of them."
@@ -97,7 +96,3 @@ Writes each hitch to the game log (stdout.txt) with the mods that took the most 
 good = [
   "Off by default.",
 ]
-
-[[change]]
-version = "1.0"
-text = "First release."

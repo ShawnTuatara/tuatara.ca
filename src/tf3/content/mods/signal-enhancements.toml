@@ -4,7 +4,6 @@ order = 6
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/signal-enhancements"
-version = "1.0"
 card = "Repeat one-way signals at a set spacing; Shift + bulldoze removes a whole stretch."
 card_image = "site/card-signal-enhancements.webp"
 lead = "Signalling a long one-direction stretch means placing one signal after another and judging the gaps by eye, and clearing it again means bulldozing them one by one. This mod repeats a one-way signal at a spacing you pick, out to the next switch, and removes a whole stretch's signals with one Shift + bulldoze."
@@ -87,7 +86,3 @@ pins = [
   { n = 2, x = 61.5, y = 54.3, text = "The label counts the signals that go: 8 here." },
   { n = 3, x = 87.3, y = 89.8, text = "The game's Shift hint lights up while Shift is held." },
 ]
-
-[[change]]
-version = "1.0"
-text = "First release."

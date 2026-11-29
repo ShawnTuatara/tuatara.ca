@@ -4,7 +4,6 @@ order = 9
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/company-enhancements"
-version = "1.0"
 card = "Population reached and needed for the next rank, and its change over 30 days."
 card_image = "site/card-company-enhancements.webp"
 lead = "Your company's ranks are earned by population, but the game bar never shows how close you are to the next one, or whether your towns are growing. This mod adds two counters beside Transported Passengers and Cargo: the population reached against the next rank's, and how much it changed over the last 30 days."
@@ -72,7 +71,3 @@ pins = [
   { n = 4, x = 61, y = 89.3, text = "Last week's value, which the arrow compares with." },
   { n = 5, x = 72.5, y = 96.3, text = "When the figure changes next." },
 ]
-
-[[change]]
-version = "1.0"
-text = "First release."

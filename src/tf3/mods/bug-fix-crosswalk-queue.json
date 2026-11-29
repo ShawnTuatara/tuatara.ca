@@ -24,5 +24,41 @@
       ],
       "default": "Off"
     }
+  ],
+  "releases": [
+    {
+      "version": "1.2",
+      "date": "2026-11-28",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Nudges a light only once a walker has stood there 30 days, so far fewer nudges and less load on game speed."
+        },
+        {
+          "tag": "Changed",
+          "text": "A shorter description with a link to the mod's web page."
+        }
+      ]
+    },
+    {
+      "version": "1.1",
+      "date": "2026-11-18",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Nudges only crossings where a walker has waited longer than a full light cycle, so busy crossings with nobody stuck are left alone."
+        }
+      ]
+    },
+    {
+      "version": "1.0",
+      "date": "2026-11-17",
+      "items": [
+        {
+          "tag": "",
+          "text": "First release."
+        }
+      ]
+    }
   ]
 }

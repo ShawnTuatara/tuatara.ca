@@ -377,3 +377,13 @@ table.settings td:first-child { white-space: nowrap; }
   .pin { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; line-height: 18px; }
   .hero { padding: 32px 0 24px; }
 }
+
+/* Changes: released versions from the mod's changelog, each item tagged */
+.release { margin: 12px 0 4px; }
+ul.changes { margin: 0 0 12px; padding-left: 20px; }
+ul.changes li { margin: 2px 0; }
+.chg { display: inline-block; min-width: 4.6em; padding: 0 6px; border-radius: var(--radius-btn);
+  font-size: .8em; font-weight: 700; line-height: 1.6; text-align: center; background: var(--base-light); color: var(--text); }
+.chg-new { background: var(--accent-dark); }
+.chg-fixed { background: #2f5a1f; }
+.chg-removed { background: #5c2a2d; }

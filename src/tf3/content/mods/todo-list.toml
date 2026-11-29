@@ -4,7 +4,6 @@ order = 10
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/to-do-list"
-version = "1.0"
 card = "A to-do list per save, with tasks linked to towns, industries, lines and more."
 card_image = "TD-01"
 lead = "A to-do list saved with each game, to keep track of what you want to build, fix or check next. Tasks can link to towns, industries, stations, lines and warehouses, whose windows then show the tasks about them."
@@ -94,7 +93,3 @@ pins = [
   { n = 2, x = 94.8, y = 87.5, text = "The chain, white now. It works while the To-Do window is open with a task picked, and is greyed otherwise." },
   { n = 3, x = 67, y = 71.5, text = "Open tasks about this town: none yet, as the picked task has no links." },
 ]
-
-[[change]]
-version = "1.0"
-text = "First release."

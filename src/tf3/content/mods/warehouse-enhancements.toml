@@ -4,7 +4,6 @@ order = 5
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/warehouse-enhancements"
-version = "1.0"
 card = "What each warehouse slot really holds, and which cargo fills up next."
 card_image = "site/card-warehouse-enhancements.webp"
 lead = "A warehouse stores cargo in slots of 500, one cargo per slot, but the game adds them all together: a warehouse can read 40 % while one cargo is full and can't be unloaded. This mod shows each slot, which cargo your lines bring, and which cargo needs action first."
@@ -101,7 +100,3 @@ pins = [
   { n = 2, x = 4.4, y = 50.6, text = "A slot's bar is green while a line unloads its cargo here, grey when none does, red once it is full." },
   { n = 3, x = 88, y = 78.2, text = "The lines that unload here (arrow down) or load here (arrow up). Click one to open it." },
 ]
-
-[[change]]
-version = "1.0"
-text = "First release."

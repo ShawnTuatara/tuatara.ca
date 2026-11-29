@@ -1,14 +1,22 @@
-"""Snapshot each mod's name, texts and settings into src/tf3/mods/<slug>.json.
+"""Snapshot each mod's name, texts, settings and released versions into src/tf3/mods/<slug>.json.
 
-The site's settings tables and feature fallbacks come from these snapshots, so the
-build needs only this repo. Run it after a mod's options or texts change:
+The site's settings tables, feature fallbacks, version and Changes section come from these
+snapshots, so the build needs only this repo. Run it after a mod's options, texts or
+changelog change (a release):
 
-    python src/tf3/sync_mods.py [--mods DIR]
+    python src/tf3/sync_mods.py [--mods DIR] [--workspace DIR] [--releases-only]
+
+A full sync copies the mod folder's settings, which may include features not released
+yet: run it when the page is updated for a release. --releases-only refreshes only the
+version and Changes.
 
 DIR defaults to the game's local mods folder. Each content file
-(content/mods/<slug>.toml) names its mod with `modid`.
+(content/mods/<slug>.toml) names its mod with `modid`. Released versions come from the
+mod's changelog in the game workspace (knowledge/mods/changelogs/<modid>.md), read by
+its knowledge/tools/scripts/changelog.py; never write them in the content file.
 """
 import argparse
+import importlib.util
 import json
 import pathlib
 import sys
@@ -16,12 +24,29 @@ import tomllib
 
 HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_MODS = pathlib.Path(r"C:\Games\Steam\userdata\57981291\3493540\local\mods")
+DEFAULT_WORKSPACE = pathlib.Path(r"C:\Games\Steam\steamapps\common\Transport Fever 3")
+
+
+def load_changelog_tool(workspace: pathlib.Path):
+    path = workspace / "knowledge" / "tools" / "scripts" / "changelog.py"
+    if not path.exists():
+        sys.exit(f"no changelog tool at {path}")
+    spec = importlib.util.spec_from_file_location("tf3_changelog", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--mods", type=pathlib.Path, default=DEFAULT_MODS, help="folder holding the mod folders")
+    ap.add_argument("--workspace", type=pathlib.Path, default=DEFAULT_WORKSPACE,
+                    help="the game folder holding knowledge/mods/changelogs")
+    ap.add_argument("--releases-only", action="store_true",
+                    help="update only each snapshot's released versions; settings and texts stay as last synced "
+                         "(the mod folder may hold settings not released yet)")
     args = ap.parse_args()
+    changelog = load_changelog_tool(args.workspace)
 
     out_dir = HERE / "mods"
     out_dir.mkdir(exist_ok=True)
@@ -29,6 +54,20 @@ def main() -> int:
     for content in sorted((HERE / "content" / "mods").glob("*.toml")):
         slug = content.stem
         modid = tomllib.loads(content.read_text(encoding="utf-8"))["modid"]
+        path = out_dir / f"{slug}.json"
+        if args.releases_only:
+            log = changelog.parse(modid)
+            if log.errors or not path.exists():
+                print(f"{slug}: " + ("; ".join(log.errors) or "no snapshot yet: run a full sync"), file=sys.stderr)
+                failed += 1
+                continue
+            snap = json.loads(path.read_text(encoding="utf-8"))
+            changed = snap.get("releases") != changelog.site_releases(modid)
+            snap["releases"] = changelog.site_releases(modid)
+            path.write_text(json.dumps(snap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+            latest = snap["releases"][0]["version"] if snap["releases"] else "unreleased"
+            print(f"{slug}: {latest}{' (changed)' if changed else ''}")
+            continue
         folder = args.mods / modid
         try:
             mod = json.loads((folder / "mod.json").read_text(encoding="utf-8"))
@@ -47,18 +86,24 @@ def main() -> int:
                 "values": values,
                 "default": values[p.get("defaultIndex", 0)] if values else "",
             })
+        log = changelog.parse(modid)
+        if log.errors:
+            print(f"{slug}: changelog: " + "; ".join(log.errors), file=sys.stderr)
+            failed += 1
+            continue
         snap = {
             "modid": modid,
             "name": info.get("name", ""),
             "summary": info.get("summary", ""),
             "description": info.get("description", ""),
             "params": params,
+            "releases": changelog.site_releases(modid),
         }
-        path = out_dir / f"{slug}.json"
         text = json.dumps(snap, ensure_ascii=False, indent=2) + "\n"
         changed = not path.exists() or path.read_text(encoding="utf-8") != text
         path.write_text(text, encoding="utf-8", newline="\n")
-        print(f"{slug}: {len(params)} settings{' (changed)' if changed else ''}")
+        latest = snap["releases"][0]["version"] if snap["releases"] else "unreleased"
+        print(f"{slug}: {len(params)} settings, {latest}{' (changed)' if changed else ''}")
     return 1 if failed else 0
 
 

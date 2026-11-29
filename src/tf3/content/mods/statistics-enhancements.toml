@@ -4,7 +4,6 @@ order = 4
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/statistics-enhancements"
-version = "1.0"
 card = "Rank, sort and a cargo filter in every table; town, vehicle and station columns; industry totals and problem marks; red problem buttons."
 lead = "The statistics window sums up what you need in detail: a town's cargo as one figure, a station as one figure, a vehicle's balance without what it earned and cost. This mod adds a Rank column and largest-first sorting to every table, filters towns and industries by cargo, shows towns per cargo, vehicles with their income and running costs and stations terminal by terminal, counts each industry's cargo once per recipe, marks industries that can't expand or destroy cargo, and turns a statistics button in the game bar red when its table has something to look at."
 description = "Statistics Enhancements for Transport Fever 3: a Rank column and largest-first sorting in every statistics table, a cargo filter for towns and industries, town supply and demand per cargo, vehicle income and running costs, stations terminal by terminal, industry totals counted once per cargo, industry problem marks, and statistics buttons that turn red on a problem."
@@ -150,7 +149,6 @@ pins = [
   { n = 1, x = 2.3, y = 48.9, text = "Rank counts only the towns the filter leaves." },
   { n = 2, x = 86, y = 48.9, text = "Every town left wants fish." },
 ]
-
 
 [feature.industryCargoFilter]
 setting = "townCargoFilter"
@@ -483,7 +481,3 @@ pins = [
   { n = 1, x = 80, y = 9.7, text = "Cargo Destroyed: industries whose output stock is full and throws cargo away although some is shipped." },
   { n = 2, x = 96.5, y = 24, text = "Haverhill Saw Mill shipped 390 planks last year and destroyed 254 more, 39 % of what it made." },
 ]
-
-[[change]]
-version = "1.0"
-text = "First release."

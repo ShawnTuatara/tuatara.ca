@@ -4,7 +4,6 @@ order = 2
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/bug-fix-helicopter-pad-freeze"
-version = "1.2"
 card = "Frees helicopters frozen on a one-pad helipad, with a pop-up."
 lead = "A helicopter that waits for a busy one-pad helipad can settle on it without ever arriving, blocking it for good. This mod sends it around to land again."
 description = "Bug Fix - Helicopter Pad Freeze for Transport Fever 3: frees helicopters frozen on a one-pad helipad, such as an oil platform's, and tells you with a pop-up."
@@ -39,11 +38,3 @@ pins = [
   { n = 1, x = 64, y = 44, text = "Sitting on the pad, yet the game still counts it as flying there: it never unloads or boards." },
   { n = 2, x = 76, y = 89, text = "0 km/h. Without help it stays like this, and every other helicopter for this platform circles." },
 ]
-
-[[change]]
-version = "1.2"
-text = "Sends the first reverse order again if it doesn't take (up to 3 times), does nothing while switched off, and has a shorter description with a link to this page."
-
-[[change]]
-version = "1.1"
-text = "First release."

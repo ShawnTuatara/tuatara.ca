@@ -4,7 +4,6 @@ order = 1
 status = "live"
 publish = true
 modio = "https://mod.io/g/transportfever3/m/bug-fix-crosswalk-queue"
-version = "1.2"
 card = "Pedestrians stuck at traffic lights for months: nudges the light so they cross."
 lead = "Pedestrians stuck at traffic lights for months, while the light never shows its walk phase: this mod finds such crossings and nudges the light so they cross."
 description = "Bug Fix - Crosswalk Queue for Transport Fever 3: finds traffic lights whose walk phase never comes on while pedestrians wait, and nudges them so the crowd crosses."
@@ -50,15 +49,3 @@ alt = "After the nudge, the crowd walks over the crosswalk."
 pins = [
   { n = 1, x = 9.5, y = 13, text = "After the nudge, the crowd crosses." },
 ]
-
-[[change]]
-version = "1.2"
-text = "Nudges a light only once a walker has stood there 30 days, so far fewer nudges and less load on game speed; a shorter description with a link to this page."
-
-[[change]]
-version = "1.1"
-text = "Nudges only crossings where a walker has waited longer than a full light cycle, so busy crossings with nobody stuck are left alone."
-
-[[change]]
-version = "1.0"
-text = "First release."
