@@ -823,6 +823,7 @@ title = "Send it"
 id = "send"
 steps = [
   "On the mod's mod.io page, open **Discussion** and describe the problem: what you found above.",
-  "Upload the zip to Google Drive, Dropbox or OneDrive and post a share link. Or paste `stdout.txt` into [pastebin.com](https://pastebin.com) and post that link.",
+  "Upload the zip with the [crash file form](https://tally.so/r/rDP17X). No account needed. The form takes files up to 10 MB each: if your zip is bigger, send `stdout.txt` and the `.dmp` file on their own and say so in your Discussion post.",
+  "Prefer not to use the form? Upload the zip to Google Drive, Dropbox or OneDrive and post a share link instead. Or paste `stdout.txt` into [pastebin.com](https://pastebin.com) and post that link.",
 ]
-after = "The files show your Windows user name and Steam ID in file paths, so only share them if you're OK with that."
+after = "**Privacy:** the form is on tally.so, run by Tally BV in Belgium, which stores the files in the EU. This site sets no cookies and tracks nothing; the form page is Tally's, and [Tally's notices](https://tally.so/help/terms-and-privacy) apply to it. Only I can open the files. I use them only to find the cause of crashes, I don't share or sell them, and I delete them after 5 days. They show your Windows user name and Steam ID in file paths, and a minidump holds part of the game's memory. If that bothers you, don't send them. To have yours deleted, message me on mod.io with the date you sent them. Files you post by share link or pastebin are as private as that link."
