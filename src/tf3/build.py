@@ -4,7 +4,7 @@
     python src/tf3/build.py --drafts   every mod, drafts marked -> build-preview/ (local preview)
 
 Inputs (all in src/tf3/):
-    content/site.toml          landing page, research cards, "find it" windows, install page
+    content/site.toml          landing page, research cards, "find it" windows, install and troubleshooting pages
     content/mods/<slug>.toml   one page per mod (texts, figures, pins)
     mods/<slug>.json           each mod's settings, from sync_mods.py
     shots/<folder>/<id>.png    screenshot masters (converted to WebP with ffmpeg)
@@ -453,7 +453,8 @@ def page(*, title: str, description: str, crumbs: list, body: str, canonical: st
     p = Ctx.prefix
     crumb_html = " › ".join(f'<a href="{esc(h)}">{esc(t)}</a>' if h else f"<span>{esc(t)}</span>" for t, h in crumbs)
     nav = [("Find it", f"{p}#where", "where"), ("Mods", f"{p}#mods", "mods"),
-           ("Research", f"{p}#research", "research"), ("Install", f"{p}install/", "install")]
+           ("Research", f"{p}#research", "research"), ("Install", f"{p}install/", "install"),
+           ("Troubleshooting", f"{p}troubleshooting/", "troubleshooting")]
     nav_html = "".join(f'<a href="{esc(h)}"{" aria-current=" + chr(34) + "page" + chr(34) if k == current else ""}>{t}</a>'
                        for t, h, k in nav)
     og = [f'<meta property="og:title" content="{esc(title)}">',
@@ -725,6 +726,10 @@ def mod_page(m: Mod, drafts: bool, built: str) -> str:
         more.append(f'<h3 class="decor">Compatibility</h3>{paras(d["compat"], "muted")}')
     if d.get("issues"):
         more.append(f'<h3 class="decor">Known issues</h3><div class="muted">{items(d["issues"])}</div>')
+    # every mod page points to the troubleshooting page (user, 2026-11-29)
+    more.append('<h3 class="decor">Problems</h3>' + paras(
+        "Crash, error or something not working? [Troubleshooting](page:troubleshooting/) lists what to check first "
+        "and what to send.", "muted"))
     changes = d.get("change", [])
     if changes:
         first, rest = changes[0], changes[1:]
@@ -750,18 +755,22 @@ def where_name(key: str) -> str:
 
 # ---------------------------------------------------------------- other pages
 
-def install_page(site: dict, built: str) -> str:
+def prose_page(site: dict, key: str, built: str) -> str:
+    """A page of sections from site.toml's [<key>], built at <key>/: install/, troubleshooting/.
+    A section has a title and any of text, points (a list), steps (a numbered list), after (muted) and
+    figure; its anchor is its id, else its slugified title."""
     Ctx.prefix = "../"
-    inst = site["install"]
-    secs = "".join(f'<section class="window"><h2>{esc(s["title"])}</h2>{paras(s.get("text", ""))}'
+    pg = site[key]
+    secs = "".join(f'<section class="window" id="{esc(s.get("id") or slugify(s["title"]))}"><h2>{esc(s["title"])}</h2>'
+                   f'{paras(s.get("text", ""))}{items(s["points"]) if s.get("points") else ""}'
                    f'{items(s["steps"], ordered=True) if s.get("steps") else ""}{paras(s.get("after", ""), "muted")}'
-                   f'{figure(s["figure"], "site", False, "install " + s["title"]) if s.get("figure") else ""}</section>'
-                   for s in inst["section"])
-    body = (f'<div class="wrap"><section class="mod-head"><h1>{esc(inst["title"])}</h1>{paras(inst["lead"], "lead")}</section>'
+                   f'{figure(s["figure"], "site", False, key + " " + s["title"]) if s.get("figure") else ""}</section>'
+                   for s in pg["section"])
+    body = (f'<div class="wrap"><section class="mod-head"><h1>{esc(pg["title"])}</h1>{paras(pg["lead"], "lead")}</section>'
             f'<div class="prose">{secs}</div></div>')
-    return page(title=f"{inst['title']} · TF3 mods by tuatara", description=inst["lead"],
-                crumbs=[("TF3", "../"), (inst["title"], None)], body=body,
-                canonical=f"{TF3_URL}install/", current="install", built=built)
+    return page(title=f"{pg['title']} · TF3 mods by tuatara", description=clean(pg["lead"]),
+                crumbs=[("TF3", "../"), (pg["title"], None)], body=body,
+                canonical=f"{TF3_URL}{key}/", current=key, built=built)
 
 
 def crumb_page(depth_to_tf3: str, title: str, links: list, canonical: str) -> str:
@@ -803,7 +812,8 @@ def main() -> int:
     for m in mods:
         if m.slug in Ctx.visible:
             pages[f"mods/{m.slug}/index.html"] = mod_page(m, args.drafts, built)
-    pages["install/index.html"] = install_page(SITE, built)
+    for key in ("install", "troubleshooting"):
+        pages[f"{key}/index.html"] = prose_page(SITE, key, built)
 
     for w in warnings:
         print(f"warning: {w}")

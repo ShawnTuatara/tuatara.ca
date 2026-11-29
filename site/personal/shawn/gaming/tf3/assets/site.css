@@ -191,7 +191,8 @@ a.badge.live:hover { background: #5fd62a; color: var(--base-very-dark); }
 .section-title { font-weight: 700; font-size: 1.6rem; margin: 36px 0 14px; text-shadow: 0 2px 0 rgb(0 0 0 / .5), 0 4px 14px rgb(0 0 0 / .5); scroll-margin-top: 72px; }
 .draft-note { margin: 16px 0 0; background: repeating-linear-gradient(45deg, var(--base-dark), var(--base-dark) 10px, var(--base-dark-medium) 10px, var(--base-dark-medium) 20px); border: 1px solid var(--warning); border-radius: var(--radius-card); padding: 8px 14px; font-size: .88rem; color: var(--text-2); }
 .prose .window p, .prose .window li { color: var(--text-2); max-width: 75ch; }
-.prose .window ol { padding-left: 1.3em; }
+.prose .window ol, .prose .window ul { padding-left: 1.3em; }
+.prose .window { scroll-margin-top: 72px; }
 .prose .window li { margin-bottom: .35em; }
 .link-list { margin: 0; padding-left: 1.2em; font-size: 1.1rem; }
 .pair-caption { margin: 0; font-size: .9rem; color: var(--muted); }

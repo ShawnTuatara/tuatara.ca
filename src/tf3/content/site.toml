@@ -1,4 +1,4 @@
-# Landing page, "find it" windows, research cards and the install page.
+# Landing page, "find it" windows, research cards, the install page and the troubleshooting page.
 # Text fields take inline markup: `code`, **bold**, [text](url); url may be mod:<slug>#anchor or page:<path>.
 
 title = "Transport Fever 3 mods by tuatara"
@@ -745,9 +745,65 @@ pins = [
 
 [[install.section]]
 title = "Report a problem"
-steps = [
-  "Turn the mod's **Logging** setting on (it is off by default).",
-  "Play until the problem shows again, then quit the game.",
-  "Find the game log: `Steam\\userdata\\<your Steam id>\\3493540\\local\\crash_dump\\stdout.txt`.",
-  "Describe what happened in the comments on the mod's mod.io page, and mention the log.",
+text = "See [Troubleshooting](page:troubleshooting/): what to check first, what to tell me, and which files to send."
+
+# ---------------------------------------------------------------- troubleshooting page (user, 2026-11-29)
+# Sections as on the install page, plus `points` (a bulleted list) and `id` (the anchor; else the title's slug).
+# A mod.io reply can link a section: troubleshooting/#crash-files.
+
+[troubleshooting]
+title = "Troubleshooting"
+lead = "A mod crashes the game, shows an error or doesn't do what it should? These steps narrow down the cause and give me what I need to fix it."
+
+[[troubleshooting.section]]
+title = "Check first"
+id = "check-first"
+points = [
+  "**Turn the feature off.** In the save's Mods list, click the gear next to the mod and set that feature Off. If the problem goes away, that feature is the cause.",
+  "**Turn the mod off.** Switch the whole mod off for the save. If the problem stays, the cause is another mod or the game.",
+  "**Try fewer mods.** Mods can clash. If it only happens with another mod on, note which one.",
 ]
+after = "Until it's fixed, leave that feature Off, or the mod off for that save."
+
+[[troubleshooting.section]]
+title = "What to tell me"
+id = "what-to-tell"
+points = [
+  "PC (Steam) or console.",
+  "What you clicked or did just before it happened.",
+  "Whether it still happens with the feature, or the whole mod, turned off.",
+  "Your other mods: a screenshot of the save's Mods list is fine.",
+  "A screenshot or photo of the screen, if the game showed an error.",
+]
+
+[[troubleshooting.section]]
+title = "Crash files and the game log (Steam on Windows)"
+id = "crash-files"
+text = "The game writes a log while it runs, and a few more files when it crashes. Consoles don't give access to them, so on console send what's listed above."
+steps = [
+  "For more detail (optional): in the save's Mods list, click the gear next to the mod and turn its **Logging** setting on.",
+  "Make the problem happen once more. Then **don't start the game again yet**: every start overwrites the log.",
+  "Open the folder `Steam\\userdata\\<your Steam ID number>\\3493540\\local\\crash_dump\\` (3493540 is Transport Fever 3). [Can't find it?](#find-the-folder)",
+  "Copy `stdout.txt`, the game log. After a crash, also copy the newest crash files: sort by Date modified; the newest few share one long name and end in `.txt`, `.json` and `.dmp`.",
+  "Put them in one zip file.",
+]
+after = "No crash, just something wrong? `stdout.txt` alone is enough."
+
+[[troubleshooting.section]]
+title = "Finding the folder"
+id = "find-the-folder"
+steps = [
+  "In Steam's Library, select Transport Fever 3, click the **gear** to the right of the Play button, then **Manage → Browse local files**.",
+  "File Explorer opens the game's folder, `…\\steamapps\\common\\Transport Fever 3`. Go up three folders, to `Steam`.",
+  "Open `userdata`, then the folder named with your Steam ID number (if there are several, the one with a `3493540` folder inside), then `3493540\\local\\crash_dump`.",
+]
+after = "Is the game in a second Steam library on another drive? Then going up leads to that library, which has no `userdata`. It's in the folder Steam itself is installed in, by default `C:\\Program Files (x86)\\Steam`. Pasting `%ProgramFiles(x86)%\\Steam\\userdata` into File Explorer's address bar goes straight there."
+
+[[troubleshooting.section]]
+title = "Send it"
+id = "send"
+steps = [
+  "On the mod's mod.io page, open **Discussion** and describe the problem: what you found above.",
+  "Upload the zip to Google Drive, Dropbox or OneDrive and post a share link. Or paste `stdout.txt` into [pastebin.com](https://pastebin.com) and post that link.",
+]
+after = "The files show your Windows user name and Steam ID in file paths, so only share them if you're OK with that."
