@@ -220,7 +220,7 @@
   "upcoming": [
     {
       "tag": "Fixed",
-      "text": "Manage Line Buttons: no longer hides what other mods add beside a line's name, such as Line Cargo Icons' cargo icons in the Line Manager list."
+      "text": "Manage Line Buttons: no longer hides what other mods add beside a line's name, such as [Line Cargo Icons](https://mod.io/g/transportfever3/m/line-cargo-icons)' cargo icons in the Line Manager list."
     }
   ]
 }
