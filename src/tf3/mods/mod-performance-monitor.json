@@ -61,6 +61,10 @@
     {
       "tag": "New",
       "text": "Monitor: the Mod Performance button shows the game speed under its stopwatch (game time per real second), yellow or red while the game can't keep the speed you chose."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Monitor: the game no longer crashes with some other mods that add their own windows, at loading or when one opens."
     }
   ]
 }
