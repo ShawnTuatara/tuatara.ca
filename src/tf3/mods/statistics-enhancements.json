@@ -126,5 +126,15 @@
         }
       ]
     }
+  ],
+  "upcoming": [
+    {
+      "tag": "Changed",
+      "text": "Problem Buttons: click a heading in the box to sort its list; sort the Stations box by Town to see a town's stations together."
+    },
+    {
+      "tag": "Changed",
+      "text": "Problem Buttons: the Stations box shows each overcrowded station's town, with Terminal and Lines as icons."
+    }
   ]
 }

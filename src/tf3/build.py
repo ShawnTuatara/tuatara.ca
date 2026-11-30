@@ -411,6 +411,7 @@ class Mod:
         self.publish = bool(d.get("publish"))
         # version and Changes come from the mod's changelog through sync_mods.py (one source)
         self.releases = self.snap.get("releases", [])
+        self.upcoming = self.snap.get("upcoming", [])   # Unreleased lines players see
         for key in ("version", "change"):
             if key in d:
                 err(f"{self.slug}: remove `{key}`: versions and changes come from the mod's changelog "
@@ -702,16 +703,40 @@ def change_text(text: str, links: dict[str, str]) -> str:
     return md(text)
 
 
-def release_html(r: dict, links: dict[str, str]) -> str:
-    """One released version from the changelog: '1.1 · 29 Nov 2026' and its items, each tagged New / Changed / …"""
-    y, mo, day = (int(x) for x in r["date"].split("-"))
+def items_html(items: list[dict], links: dict[str, str]) -> str:
+    """A version's changelog lines, each tagged New / Changed / …"""
     lis = []
-    for i in r["items"]:
+    for i in items:
         tag = f'<span class="chg chg-{esc(i["tag"].lower())}">{esc(i["tag"])}</span> ' if i["tag"] else ""
         lis.append(f"<li>{tag}{change_text(i['text'], links)}</li>")
-    lis = "".join(lis)
-    return (f'<p class="release"><b>{esc(r["version"])}</b> <span class="muted">· {day} {MONTHS[mo - 1]} {y}</span></p>'
-            f'<ul class="changes">{lis}</ul>')
+    return f'<ul class="changes">{"".join(lis)}</ul>'
+
+
+def release_html(r: dict, links: dict[str, str], mark: str = "") -> str:
+    """One released version from the changelog: '1.1 · 29 Nov 2026' (plus `mark`, e.g. the On mod.io badge) and its items"""
+    y, mo, day = (int(x) for x in r["date"].split("-"))
+    return (f'<p class="release"><b>{esc(r["version"])}</b> <span class="muted">· {day} {MONTHS[mo - 1]} {y}</span>{mark}</p>'
+            + items_html(r["items"], links))
+
+
+def changes_html(m: Mod) -> str:
+    """Changes, the page's first section (user, 2026-11-29): Upcoming (the changelog's Unreleased lines),
+    then the version on mod.io, marked, then earlier versions folded away."""
+    links = change_links(m)
+    parts = []
+    if m.upcoming:
+        parts.append('<div class="release-block upcoming"><p class="release"><b>Upcoming</b> '
+                     '<span class="muted">· in the works, not on mod.io yet</span></p>'
+                     f'{items_html(m.upcoming, links)}</div>')
+    if m.releases:
+        first, rest = m.releases[0], m.releases[1:]
+        mark = " " + badge("live", m.data.get("modio", "")) if m.status == "live" else ""
+        parts.append(f'<div class="release-block current">{release_html(first, links, mark)}</div>')
+        if rest:
+            earlier = "".join(release_html(r, links) for r in rest)
+            parts.append(f'<details class="tf-card"><summary>Earlier versions</summary>'
+                         f'<div class="tf-card-body muted">{earlier}</div></details>')
+    return f'<section class="window changes" id="changes"><h2>Changes</h2>{"".join(parts)}</section>'
 
 
 def mod_page(m: Mod, drafts: bool, built: str) -> str:
@@ -749,14 +774,9 @@ def mod_page(m: Mod, drafts: bool, built: str) -> str:
         head += f'<section class="window intro">{paras(d["intro"])}</section>'
 
     body = [head]
-    # Changes first, so a returning player sees what's new at once (user, 2026-11-29)
-    if m.releases:
-        links = change_links(m)
-        first, rest = m.releases[0], m.releases[1:]
-        earlier = "".join(release_html(r, links) for r in rest)
-        body.append(f'<section class="window changes" id="changes"><h2>Changes</h2>{release_html(first, links)}'
-                    + (f'<details class="tf-card"><summary>Earlier versions</summary><div class="tf-card-body muted">{earlier}</div></details>' if rest else "")
-                    + "</section>")
+    # Changes first, so a returning player sees what's new and what's coming at once (user, 2026-11-29)
+    if m.releases or m.upcoming:
+        body.append(changes_html(m))
     if m.sections:
         for s in m.sections:
             body.append(f'<h2 class="section-title" id="{esc(slugify(s["title"]))}">{esc(s["title"])}</h2>')

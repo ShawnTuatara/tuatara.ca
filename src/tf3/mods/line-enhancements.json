@@ -216,5 +216,11 @@
         }
       ]
     }
+  ],
+  "upcoming": [
+    {
+      "tag": "Fixed",
+      "text": "Manage Line Buttons: no longer hides what other mods add beside a line's name, such as Line Cargo Icons' cargo icons in the Line Manager list."
+    }
   ]
 }

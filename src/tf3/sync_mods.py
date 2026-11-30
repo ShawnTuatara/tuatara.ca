@@ -1,18 +1,18 @@
-"""Snapshot each mod's name, texts, settings and released versions into src/tf3/mods/<slug>.json.
+"""Snapshot each mod's name, texts, settings, released versions and upcoming changes into src/tf3/mods/<slug>.json.
 
 The site's settings tables, feature fallbacks, version and Changes section come from these
 snapshots, so the build needs only this repo. Run it after a mod's options, texts or
-changelog change (a release):
+changelog change:
 
     python src/tf3/sync_mods.py [--mods DIR] [--workspace DIR] [--releases-only]
 
 A full sync copies the mod folder's settings, which may include features not released
 yet: run it when the page is updated for a release. --releases-only refreshes only the
-version and Changes.
+changelog parts (version, Changes and Upcoming): run it after mod changes add Unreleased lines.
 
 DIR defaults to the game's local mods folder. Each content file
-(content/mods/<slug>.toml) names its mod with `modid`. Released versions come from the
-mod's changelog in the game workspace (knowledge/mods/changelogs/<modid>.md), read by
+(content/mods/<slug>.toml) names its mod with `modid`. Released versions and Upcoming (the
+changelog's Unreleased lines players see) come from the mod's changelog in the game workspace (knowledge/mods/changelogs/<modid>.md), read by
 its knowledge/tools/scripts/changelog.py; never write them in the content file.
 """
 import argparse
@@ -43,7 +43,7 @@ def main() -> int:
     ap.add_argument("--workspace", type=pathlib.Path, default=DEFAULT_WORKSPACE,
                     help="the game folder holding knowledge/mods/changelogs")
     ap.add_argument("--releases-only", action="store_true",
-                    help="update only each snapshot's released versions; settings and texts stay as last synced "
+                    help="update only each snapshot's released versions and Upcoming; settings and texts stay as last synced "
                          "(the mod folder may hold settings not released yet)")
     args = ap.parse_args()
     changelog = load_changelog_tool(args.workspace)
@@ -62,11 +62,13 @@ def main() -> int:
                 failed += 1
                 continue
             snap = json.loads(path.read_text(encoding="utf-8"))
-            changed = snap.get("releases") != changelog.site_releases(modid)
-            snap["releases"] = changelog.site_releases(modid)
+            new = {"releases": changelog.site_releases(modid), "upcoming": changelog.site_upcoming(modid)}
+            changed = any(snap.get(k) != v for k, v in new.items())
+            snap.update(new)
             path.write_text(json.dumps(snap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
             latest = snap["releases"][0]["version"] if snap["releases"] else "unreleased"
-            print(f"{slug}: {latest}{' (changed)' if changed else ''}")
+            upcoming = f", {len(snap['upcoming'])} upcoming" if snap["upcoming"] else ""
+            print(f"{slug}: {latest}{upcoming}{' (changed)' if changed else ''}")
             continue
         folder = args.mods / modid
         try:
@@ -98,12 +100,14 @@ def main() -> int:
             "description": info.get("description", ""),
             "params": params,
             "releases": changelog.site_releases(modid),
+            "upcoming": changelog.site_upcoming(modid),
         }
         text = json.dumps(snap, ensure_ascii=False, indent=2) + "\n"
         changed = not path.exists() or path.read_text(encoding="utf-8") != text
         path.write_text(text, encoding="utf-8", newline="\n")
         latest = snap["releases"][0]["version"] if snap["releases"] else "unreleased"
-        print(f"{slug}: {len(params)} settings, {latest}{' (changed)' if changed else ''}")
+        upcoming = f", {len(snap['upcoming'])} upcoming" if snap["upcoming"] else ""
+        print(f"{slug}: {len(params)} settings, {latest}{upcoming}{' (changed)' if changed else ''}")
     return 1 if failed else 0
 
 

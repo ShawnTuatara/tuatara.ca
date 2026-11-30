@@ -76,5 +76,11 @@
         }
       ]
     }
+  ],
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "Worker Reach: open an industry's Boosters card to see a pin on its workers' entrance, blue while a passenger stop reaches it, red while none does; while nobody works there, the card names the stops nearby and why they bring no workers."
+    }
   ]
 }

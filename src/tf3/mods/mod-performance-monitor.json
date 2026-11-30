@@ -56,5 +56,11 @@
         }
       ]
     }
+  ],
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "Monitor: the Mod Performance button shows the game speed under its stopwatch (game time per real second), yellow or red while the game can't keep the speed you chose."
+    }
   ]
 }

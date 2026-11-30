@@ -378,7 +378,13 @@ table.settings td:first-child { white-space: nowrap; }
   .hero { padding: 32px 0 24px; }
 }
 
-/* Changes: released versions from the mod's changelog, each item tagged */
+/* Changes: Upcoming (dashed blue), the version on mod.io (solid green, On mod.io badge), earlier versions folded */
+.release-block { border-left: 3px solid transparent; padding: 2px 0 2px 14px; margin: 12px 0; }
+.release-block .release { margin-top: 0; }
+.release-block ul.changes { margin-bottom: 0; }
+.release-block.upcoming { border-left: 3px dashed var(--accent-medium); }
+.release-block.current { border-left-color: var(--ok); }
+.release .badge { margin-left: 6px; vertical-align: 1px; }
 .release { margin: 12px 0 4px; }
 ul.changes { margin: 0 0 12px; padding-left: 20px; }
 ul.changes li { margin: 2px 0; }
