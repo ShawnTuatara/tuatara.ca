@@ -678,13 +678,37 @@ def feature_section(m: Mod, f: Feature, drafts: bool) -> str:
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
-def release_html(r: dict) -> str:
+CHANGE_PREFIX = re.compile(r"^([^:]{1,60}?): (.+)$", re.S)
+
+
+def change_links(m: Mod) -> dict[str, str]:
+    """A changelog line starts with the setting's name (conventions §8b); name or feature title -> section anchor."""
+    links: dict[str, str] = {}
+    for f in m.features:          # a feature titled exactly as the name wins over another part of the same setting
+        links.setdefault(f.title, f.anchor)
+    for s in m.sections:          # then a section of that name (a setting split over parts, e.g. Cargo Filter)
+        links.setdefault(s["title"], slugify(s["title"]))
+    for f in m.features:
+        if f.param:
+            links.setdefault(f.param["name"], f.anchor)
+    return links
+
+
+def change_text(text: str, links: dict[str, str]) -> str:
+    """The line's setting name links to its section on the page, when the page has one."""
+    hit = CHANGE_PREFIX.match(text)
+    if hit and hit.group(1) in links:
+        return f'<a href="#{esc(links[hit.group(1)])}">{esc(hit.group(1))}</a>: {md(hit.group(2))}'
+    return md(text)
+
+
+def release_html(r: dict, links: dict[str, str]) -> str:
     """One released version from the changelog: '1.1 · 29 Nov 2026' and its items, each tagged New / Changed / …"""
     y, mo, day = (int(x) for x in r["date"].split("-"))
     lis = []
     for i in r["items"]:
         tag = f'<span class="chg chg-{esc(i["tag"].lower())}">{esc(i["tag"])}</span> ' if i["tag"] else ""
-        lis.append(f"<li>{tag}{md(i['text'])}</li>")
+        lis.append(f"<li>{tag}{change_text(i['text'], links)}</li>")
     lis = "".join(lis)
     return (f'<p class="release"><b>{esc(r["version"])}</b> <span class="muted">· {day} {MONTHS[mo - 1]} {y}</span></p>'
             f'<ul class="changes">{lis}</ul>')
@@ -725,6 +749,14 @@ def mod_page(m: Mod, drafts: bool, built: str) -> str:
         head += f'<section class="window intro">{paras(d["intro"])}</section>'
 
     body = [head]
+    # Changes first, so a returning player sees what's new at once (user, 2026-11-29)
+    if m.releases:
+        links = change_links(m)
+        first, rest = m.releases[0], m.releases[1:]
+        earlier = "".join(release_html(r, links) for r in rest)
+        body.append(f'<section class="window changes" id="changes"><h2>Changes</h2>{release_html(first, links)}'
+                    + (f'<details class="tf-card"><summary>Earlier versions</summary><div class="tf-card-body muted">{earlier}</div></details>' if rest else "")
+                    + "</section>")
     if m.sections:
         for s in m.sections:
             body.append(f'<h2 class="section-title" id="{esc(slugify(s["title"]))}">{esc(s["title"])}</h2>')
@@ -753,11 +785,6 @@ def mod_page(m: Mod, drafts: bool, built: str) -> str:
     more.append('<h3 class="decor">Problems</h3>' + paras(
         "Crash, error or something not working? [Troubleshooting](page:troubleshooting/) lists what to check first "
         "and what to send.", "muted"))
-    if m.releases:
-        first, rest = m.releases[0], m.releases[1:]
-        earlier = "".join(release_html(r) for r in rest)
-        more.append(f'<h3 class="decor">Changes</h3>{release_html(first)}'
-                    + (f'<details class="tf-card"><summary>Earlier versions</summary><div class="tf-card-body muted">{earlier}</div></details>' if rest else ""))
     if more:
         body.append(f'<section class="window" id="more"><h2>More</h2>{"".join(more)}</section>')
 
