@@ -11,7 +11,7 @@ description = "Mod Performance Monitor for Transport Fever 3: shows how much fra
 compat = "Works with any map, and is meant to work with any mod, including other authors': it times their scripts without changing what they do."
 features = ["monitor", "gameScripts", "hitchLog"]
 issues = [
-  "**Crashes on some setups (1.0, being fixed):** players report the game crashing when they open the rail build menu, some other buttons, or this mod's own button. Until a fix is out, set **Monitor** Off for that save. Crash files help: see [Troubleshooting](page:troubleshooting/#crash-files).",
+  "**Crashes with some other mods (1.0, fixed in 1.1):** 1.0 could crash the game together with mods that add their own windows, at loading or when one opens. Update to 1.1. If the game still crashes with the monitor on, set **Monitor** Off for that save and send the crash files: see [Troubleshooting](page:troubleshooting/#crash-files).",
   "A mod that wraps a function of the game's own scripts can be charged for the game's code that runs inside it, so a single large call may look heavier than the mod's own share. For example, opening a subsidy window counts the game's own window building against the mod that wraps it.",
 ]
 
@@ -21,7 +21,7 @@ why = """
 The game's own tools show how long a frame takes, but not which mod the time went to, and a stutter every few seconds hides in an average.
 """
 what = """
-A stopwatch button beside Data Layers opens the Mod Performance window. It shows frames per second, the share of each frame all mods take together, the game speed and the simulation's own timings, then a row per mod, heaviest first: time per frame with a bar, its worst frame in the last 2 seconds and calls per frame. Click a mod to see its heaviest pieces by name. Below, the last hitches name the mods that took the most of them.
+A stopwatch button beside Data Layers shows the game speed you really get under its stopwatch and opens the Mod Performance window. The window shows frames per second, the share of each frame all mods take together, the game speed and the simulation's own timings, then a row per mod, heaviest first: time per frame with a bar, its worst frame in the last 2 seconds and calls per frame. Click a mod to see its heaviest pieces by name. Below, the last hitches name the mods that took the most of them.
 """
 how = [
   "Click the stopwatch button beside Data Layers.",
@@ -33,7 +33,7 @@ good = [
   "It times the interface scripts of every mod and of the game itself: how long a window or HUD element takes to build, per-frame steps, timers, event handlers, and the game's windows and functions a mod replaces or wraps.",
   "Per frame, green is under 0.25 ms and red over 1 ms. A peak turns yellow from 4 ms and red from 16.7 ms, a whole frame at 60 fps.",
   "A hitch is a frame of 50 ms or more that stands out from the usual frame, or where interface scripts took 20 ms. One with little script time is the game's own work, such as saving.",
-  "The game lowers a chosen 2× or 4× to what its simulation can keep up with, while the speed buttons keep showing your choice. The window's game speed shows what you really get, so a slow \"fastest\" is the simulation's own cost.",
+  "The game lowers a chosen 2× or 4× to what its simulation can keep up with, while the speed buttons keep showing your choice. The figure under the stopwatch and the window's game speed show what you really get, so a slow \"fastest\" is the simulation's own cost.",
   "Work done straight from a click, a table sort or a filter isn't timed.",
   "The monitor has a small cost of its own, shown at the foot of the window. Switch it off in the mod's Settings when you aren't looking for something.",
 ]
@@ -69,6 +69,15 @@ pins = [
   { n = 1, x = 60.8, y = 17.5, text = "How long ago, the frame's length, how much of it interface scripts took, and the mods that took the most." },
   { n = 2, x = 3, y = 16, text = "A long frame with little script time is the game's own work, not a mod's." },
   { n = 3, x = 64, y = 89, text = "The monitor's own cost, and how much it times." },
+]
+
+[[feature.monitor.figure]]
+shot = "PM-04"
+alt = "The buttons beside Data Layers, the stopwatch button reading 0.2× in red under its icon, and its tooltip: Mod Performance, Game speed 0.2× (game time per real second)."
+caption = "A large world set to 4×, the pointer on the stopwatch button."
+pins = [
+  { n = 1, x = 28.4, y = 12, text = "The game speed you really get: game time per real second over the last 2 seconds. Yellow while the game can't keep 4×, red while it can't keep 2×. Shown also while the window is closed or measuring is stopped." },
+  { n = 2, x = 92, y = 62, text = "Rest the pointer on the button for the same figure in words." },
 ]
 
 [feature.gameScripts]

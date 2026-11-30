@@ -612,11 +612,11 @@ name = "HUD Buttons"
 [[window.view]]
 tab = "Buttons"
 shot = "GEN-02"
-alt = "The buttons at the top left of the screen: the game's Data Layers, then To-Do List, Mod Performance, Supply Chain Planner and Stuck Passengers"
+alt = "The buttons at the top left of the screen: the game's Data Layers, then To-Do List, Mod Performance with the game speed under its stopwatch, Supply Chain Planner and Stuck Passengers"
 caption = "The game's Data Layers button (left) and the buttons the mods add beside it. The next tabs show the windows they open."
 pins = [
   { n = 1, x = 35, y = 18.5, mod = "todo-list", anchor = "to-do-list", text = "Checklist button: your notes for this save." },
-  { n = 2, x = 51, y = 18.5, mod = "mod-performance-monitor", anchor = "monitor", text = "Stopwatch button: what each mod costs per frame." },
+  { n = 2, x = 51, y = 18.5, mod = "mod-performance-monitor", anchor = "monitor", text = "Stopwatch button: what each mod costs per frame; under it, the game speed you really get." },
   { n = 3, x = 67, y = 18.5, mod = "cargo-enhancements", anchor = "supply-chain-planner", text = "Planner button: opens the supply chain planner on the town or industry it last showed." },
   { n = 4, x = 83, y = 18.5, mod = "bug-watch-stuck-passengers", anchor = "stuck-passenger-alert", text = "Turns red when passengers are left behind at a stop." },
 ]

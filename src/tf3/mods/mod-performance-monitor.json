@@ -47,6 +47,20 @@
   ],
   "releases": [
     {
+      "version": "1.1",
+      "date": "2026-11-30",
+      "items": [
+        {
+          "tag": "New",
+          "text": "Monitor: the Mod Performance button shows the game speed under its stopwatch (game time per real second), yellow or red while the game can't keep the speed you chose."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Monitor: the game no longer crashes with some other mods that add their own windows, at loading or when one opens."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-28",
       "items": [
@@ -57,14 +71,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "Monitor: the Mod Performance button shows the game speed under its stopwatch (game time per real second), yellow or red while the game can't keep the speed you chose."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Monitor: the game no longer crashes with some other mods that add their own windows, at loading or when one opens."
-    }
-  ]
+  "upcoming": []
 }
