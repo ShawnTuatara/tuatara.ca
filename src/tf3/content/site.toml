@@ -54,6 +54,14 @@ links = [
 ]
 
 [[research]]
+title = "Why a station brings an industry no workers"
+text = "A passenger stop catches only the paths its passengers can walk to without leaving its catchment circle, and an industry gets workers only when that takes in one of its own paths. Found with Wooler Oil Well, 0 of 10 workers beside a station."
+page = "worker-reach"
+links = [
+  { label = "Industry Enhancements", mod = "industry-enhancements" },
+]
+
+[[research]]
 title = "Planes that skip waypoints"
 text = "Where a plane's descent replaces its planned route with a straight-in approach, dropping the waypoints still ahead, and where a last waypoint survives."
 links = [

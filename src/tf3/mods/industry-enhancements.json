@@ -2,7 +2,7 @@
   "modid": "tuatara_industry_enhancements",
   "name": "Industry Enhancements",
   "summary": "Why is that industry stuck? Workers, plot growth and true recipe figures at a glance",
-  "description": "Know why an industry stalls and who really shows up for work. Follow every worker's trip, see when the next plot grows and get each recipe's true figures, plus sharper Industries statistics.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/industry-enhancements/",
+  "description": "Know why an industry stalls, where its workers get in and who really shows up for work. Follow every worker's trip, see when the next plot grows and get each recipe's true figures, plus sharper Industries statistics.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/industry-enhancements/",
   "params": [
     {
       "key": "recipeFigures",
@@ -67,6 +67,16 @@
   ],
   "releases": [
     {
+      "version": "1.1",
+      "date": "2026-12-01",
+      "items": [
+        {
+          "tag": "Fixed",
+          "text": "Statistics - Column Enhancements: cargo amounts, boosts and the next plot try are no longer cut off at the medium and large text sizes."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-28",
       "items": [
@@ -77,10 +87,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "Worker Reach: open an industry's Boosters card to see a pin on its workers' entrance, blue while a passenger stop reaches it, red while none does; while nobody works there, the card names the stops nearby and why they bring no workers."
-    }
-  ]
+  "upcoming": []
 }

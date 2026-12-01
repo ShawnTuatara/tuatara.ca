@@ -117,6 +117,36 @@
   ],
   "releases": [
     {
+      "version": "1.1",
+      "date": "2026-12-01",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Problem Buttons: click a heading in the box to sort its list; sort the Stations box by Town to see a town's stations together."
+        },
+        {
+          "tag": "Changed",
+          "text": "Problem Buttons: the Stations box shows each overcrowded station's town, with Terminal and Lines as icons."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Town - Column Enhancements: Demand and Supply amounts are no longer cut off at the medium and large text sizes."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Station - Column Enhancements: each terminal's lines, waiting and unhappy figures are no longer cut off at the medium and large text sizes, and a station or town name cut short there shows in full on hover."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Vehicle - Column Enhancements: a line name cut short at the medium and large text sizes shows in full on hover."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Problem Buttons: the box's names and figures are no longer cut off at the medium and large text sizes; the box grows with the text."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-28",
       "items": [
@@ -127,14 +157,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "Changed",
-      "text": "Problem Buttons: click a heading in the box to sort its list; sort the Stations box by Town to see a town's stations together."
-    },
-    {
-      "tag": "Changed",
-      "text": "Problem Buttons: the Stations box shows each overcrowded station's town, with Terminal and Lines as icons."
-    }
-  ]
+  "upcoming": []
 }

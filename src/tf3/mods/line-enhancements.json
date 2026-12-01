@@ -207,6 +207,56 @@
   ],
   "releases": [
     {
+      "version": "1.2",
+      "date": "2026-12-01",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Vehicle Load and Status: a vehicle's status shows as a symbol in its colour (en route, loading, unloading, waiting at a stop, keeping distance, signal, traffic, terminal full, circling, takeoff queue, no path, depot, stopped) with the stop's number and the time in it; the words show on hover."
+        },
+        {
+          "tag": "Changed",
+          "text": "Assign Lines: passenger, passenger and cargo, and all-cargo terminals show passenger and cargo icons instead of words (the words show on hover); a terminal for one cargo class keeps its coloured name."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Assign Lines: long line names are shortened in the middle to fit, instead of being cut off mid-letter, and four-digit waiting counts fit, at the medium and large text sizes."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Vehicle Load and Status: figures in the Line Manager's vehicle list and the line window's Vehicles card are no longer cut off at the medium and large text sizes; in the Line Manager the status is shortened to fit, whole in its tooltip."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Stop Figures: stop names, numbers and figures in the Figures view and its hover card are no longer cut off at the medium and large text sizes; there a stop's name has a line of its own above its figures."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Vehicles Needed: the card's lines and its what-if table no longer run past the section or get cut off at the medium and large text sizes."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Line Timing: the Timing card's leg times and legend no longer run past the card at the medium and large text sizes."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Selected Vehicle Count: the buttons after the count no longer shift as it changes at the medium and large text sizes."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Sort Vehicles by Position: the \"#\" column in the line window no longer cuts off three-digit places at the medium and large text sizes."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Statistics - Cost Views: the \"% now\" figure in the Lines view is no longer cut off, and the balance and route bars leave room for their amounts, at the medium and large text sizes."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Line Cost Cards: the Costs & Value waterfall's amounts and names, the Verdict tiles, the usage figures and the cost rows are no longer cut off at the medium and large text sizes."
+        }
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-11-30",
       "items": [

@@ -57,6 +57,20 @@
   ],
   "releases": [
     {
+      "version": "1.1",
+      "date": "2026-12-01",
+      "items": [
+        {
+          "tag": "Fixed",
+          "text": "Supply Chain Planner: names, distances, cargo amounts and figures were cut off and the column headings lost the bottom of their buttons at the medium and large text sizes; columns, cards and the summary now grow with the text."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Cargo Flow Filters: the filter line could run past the window's edge at the medium and large text sizes; the distance slider is a little shorter there, so the line and its distance fit."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-28",
       "items": [

@@ -27,6 +27,16 @@
   ],
   "releases": [
     {
+      "version": "1.2",
+      "date": "2026-12-01",
+      "items": [
+        {
+          "tag": "Fixed",
+          "text": "Stuck Passenger Alert: line and stop names lost their ends at the medium and large text sizes; the window now widens with the text, and its headings and counts follow the game's text size too."
+        }
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-11-28",
       "items": [

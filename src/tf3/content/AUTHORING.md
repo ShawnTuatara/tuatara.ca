@@ -87,3 +87,8 @@ pins = [ … ]
 ## Publish
 
 The Pages workflow uploads `site/` as committed; it doesn't build. After changing a TOML or a shot, run `python src/tf3/build.py` (no flags: writes `site/`) and commit `site/` with the sources, or the live pages keep the old text and images.
+
+## A research page: `content/research/<slug>.toml`
+
+Built at `research/<slug>/` by `build.py` (`research_page`): `title`, `lead`, `description`, `status` (e.g. "Ongoing"), `updated` (date shown under the lead), `publish` (`false`: only in `--drafts` builds, and its landing card waits too), and `[[section]]`s as on the install / troubleshooting pages (`title`, `id`, `text`, `points`, `steps`, `after`) with figures as `[[section.figure]]` blocks (pins, before / after) from `shots/research-<slug>/`. A `[[research]]` card in `site.toml` with `page = "<slug>"` links to it. An ongoing investigation's page is updated in the same turn as each new finding, test or correction, `updated` moved with it (user, 2026-11-30). Same style as mod pages: what a player sees first, the modders' details in their own section.
+

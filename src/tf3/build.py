@@ -5,6 +5,7 @@
 
 Inputs (all in src/tf3/):
     content/site.toml          landing page, research cards, "find it" windows, install and troubleshooting pages
+    content/research/<slug>.toml   a research page each, built at research/<slug>/ (figures from shots/research-<slug>/)
     content/mods/<slug>.toml   one page per mod (texts, figures, pins)
     mods/<slug>.json           each mod's settings, from sync_mods.py
     shots/<folder>/<id>.png    screenshot masters (converted to WebP with ffmpeg)
@@ -86,6 +87,7 @@ class Ctx:
     """The page being written: its path back to the tf3 root, and which mod pages exist."""
     prefix = ""
     visible: set[str] = set()
+    research_visible: set[str] = set()  # research pages built (published, or all with --drafts)
     pairs = 0  # before / after pairs written so far: their ids
 
 
@@ -573,7 +575,11 @@ def landing(site: dict, mods: list[Mod], drafts: bool, built: str) -> str:
 
     cards = []
     for r in site.get("research", []):
+        if r.get("page") and r["page"] not in Ctx.research_visible:
+            continue  # its page is a draft: the card waits for it
         links = []
+        if r.get("page"):
+            links.append(f'<a href="research/{esc(r["page"])}/">Read the research</a>')
         for l in r.get("links", []):
             if "mod" in l:
                 href = mod_href(f"mod:{l['mod']}")
@@ -824,31 +830,54 @@ def where_name(key: str) -> str:
 
 # ---------------------------------------------------------------- other pages
 
+def prose_section(s: dict, folder: str, drafts: bool, where: str) -> str:
+    """A section: a title and any of text, points (a list), steps (a numbered list), after (muted) and
+    figure (one inline table, or [[...section.figure]] blocks as on mod pages); its anchor is its id, else
+    its slugified title. `figure_side = "right"` puts one figure beside the text (under it on narrow
+    screens)."""
+    text = (f'{paras(s.get("text", ""))}{items(s["points"]) if s.get("points") else ""}'
+            f'{items(s["steps"], ordered=True) if s.get("steps") else ""}{paras(s.get("after", ""), "muted")}')
+    fig = ""
+    if isinstance(s.get("figure"), list):
+        fig = figures(s["figure"], folder, drafts, where + " " + s["title"])
+    elif s.get("figure"):
+        fig = figure(s["figure"], folder, drafts, where + " " + s["title"])
+    if fig and s.get("figure_side") == "right" and not isinstance(s.get("figure"), list):
+        text = f'<div class="side-grid"><div>{text}</div><div class="side-fig">{fig}</div></div>'
+    else:
+        text += fig
+    return (f'<section class="window" id="{esc(s.get("id") or slugify(s["title"]))}">'
+            f'<h2>{esc(s["title"])}</h2>{text}</section>')
+
+
 def prose_page(site: dict, key: str, built: str) -> str:
-    """A page of sections from site.toml's [<key>], built at <key>/: install/, troubleshooting/.
-    A section has a title and any of text, points (a list), steps (a numbered list), after (muted) and
-    figure; its anchor is its id, else its slugified title. `figure_side = "right"` puts the figure beside
-    the text (under it on narrow screens)."""
+    """A page of sections from site.toml's [<key>], built at <key>/: install/, troubleshooting/."""
     Ctx.prefix = "../"
     pg = site[key]
-
-    def section(s: dict) -> str:
-        text = (f'{paras(s.get("text", ""))}{items(s["points"]) if s.get("points") else ""}'
-                f'{items(s["steps"], ordered=True) if s.get("steps") else ""}{paras(s.get("after", ""), "muted")}')
-        fig = figure(s["figure"], "site", False, key + " " + s["title"]) if s.get("figure") else ""
-        if fig and s.get("figure_side") == "right":
-            text = f'<div class="side-grid"><div>{text}</div><div class="side-fig">{fig}</div></div>'
-        else:
-            text += fig
-        return (f'<section class="window" id="{esc(s.get("id") or slugify(s["title"]))}">'
-                f'<h2>{esc(s["title"])}</h2>{text}</section>')
-
-    secs = "".join(section(s) for s in pg["section"])
+    secs = "".join(prose_section(s, "site", False, key) for s in pg["section"])
     body = (f'<div class="wrap"><section class="mod-head"><h1>{esc(pg["title"])}</h1>{paras(pg["lead"], "lead")}</section>'
             f'<div class="prose">{secs}</div></div>')
     return page(title=f"{pg['title']} · TF3 mods by tuatara", description=clean(pg["lead"]),
                 crumbs=[("TF3", "../"), (pg["title"], None)], body=body,
                 canonical=f"{TF3_URL}{key}/", current=key, built=built)
+
+
+def research_page(slug: str, pg: dict, drafts: bool, built: str) -> str:
+    """A research page from content/research/<slug>.toml, built at research/<slug>/: title, lead,
+    description, `updated` (shown under the lead), `status` (e.g. "Ongoing"), publish, and [[section]]s as on
+    prose pages, their figures from shots/research-<slug>/."""
+    Ctx.prefix = "../../"
+    folder = f"research-{slug}"
+    secs = "".join(prose_section(s, folder, drafts, f"research {slug}") for s in pg["section"])
+    meta = " · ".join(x for x in (pg.get("status", ""), f"last updated {pg['updated']}" if pg.get("updated") else "") if x)
+    head = (f'<section class="mod-head"><h1>{esc(pg["title"])}</h1>{paras(pg["lead"], "lead")}'
+            f'{paras(meta, "muted") if meta else ""}</section>')
+    toc = "".join(f'<li><a href="#{esc(s.get("id") or slugify(s["title"]))}">{esc(s["title"])}</a></li>' for s in pg["section"])
+    body = (f'<div class="wrap">{head}<section class="window"><h2>On this page</h2><ul class="link-list">{toc}</ul></section>'
+            f'<div class="prose">{secs}</div></div>')
+    return page(title=f"{pg['title']} · TF3 research by tuatara", description=pg.get("description") or clean(pg["lead"]),
+                crumbs=[("TF3", "../../"), ("Research", "../../#research"), (pg["title"], None)], body=body,
+                canonical=f"{TF3_URL}research/{slug}/", current="research", draft=not pg.get("publish"), built=built)
 
 
 def crumb_page(depth_to_tf3: str, title: str, links: list, canonical: str) -> str:
@@ -877,6 +906,10 @@ def main() -> int:
         MODS[path.stem] = Mod(path)
     mods = list(MODS.values())
     Ctx.visible = {m.slug for m in mods if m.publish or args.drafts}
+    research: dict[str, dict] = {}
+    for path in sorted((HERE / "content" / "research").glob("*.toml")):
+        research[path.stem] = tomllib.loads(path.read_text(encoding="utf-8"))
+    Ctx.research_visible = {k for k, r in research.items() if r.get("publish") or args.drafts}
     for m in mods:
         if m.publish and m.status == "live" and not m.data.get("modio"):
             err(f"{m.slug}: live but no modio link")
@@ -892,6 +925,8 @@ def main() -> int:
             pages[f"mods/{m.slug}/index.html"] = mod_page(m, args.drafts, built)
     for key in ("install", "troubleshooting"):
         pages[f"{key}/index.html"] = prose_page(SITE, key, built)
+    for slug in sorted(Ctx.research_visible):
+        pages[f"research/{slug}/index.html"] = research_page(slug, research[slug], args.drafts, built)
 
     for w in warnings:
         print(f"warning: {w}")

@@ -1,0 +1,129 @@
+# Research page: why a station brings an industry no workers (Worker Reach, Industry Enhancements).
+# Kept current as the investigation goes on: each new finding, test or correction lands here in the same
+# turn (user, 2026-11-30). Shots are in shots/research-worker-reach/ (u<n> = the user's screenshots).
+title = "Why a station brings an industry no workers"
+lead = """Wooler Oil Well had a passenger station right beside it and still 0 of 10 workers. The game only says "Connect this location with public transport". This page follows what actually decides whether a stop brings an industry its workers, how it was found, and what is still open."""
+description = "Transport Fever 3 research: what decides whether a passenger stop brings an industry its workers, the catchment circle and the paths inside it."
+status = "Ongoing"
+updated = "2026-11-30"
+publish = false
+
+[[section]]
+title = "The problem"
+id = "problem"
+text = """An industry gets a worker boost when at least half its workplaces get workers who arrive by line. Workers only take jobs at an industry that one of your passenger stops serves, and the Boosters card shows **0/10** until one does.
+
+At Wooler Oil Well a train station stood beside the industry, with a passenger line, and the count stayed at 0/10 for years. The station's circle covered part of the industry. The build preview had even tinted the industry when the station was placed. Nothing in the game said why no one came."""
+
+[[section]]
+title = "What decides it"
+id = "rule"
+text = """Two things have to hold for a passenger stop to bring an industry its workers:"""
+points = [
+  "**The stop's catchment circle covers the industry's yard.** Its paths, not just the edge of its lot: a large hall whose circle covered a corner of the oil well's lot but missed its yard paths by 2 m left it grey. A station whose walk would reach the gate but whose circle misses the yard brings no one.",
+  "**The stop's passengers can walk to the industry's gate.** Walked along the pavements and crossings from where they step onto the network, and **out of the circle** if need be. The walk allowed is longer than the circle's radius: a station with a medium hall (175 m) brought the oil well workers over a walk of about 267 m, measured with the game's ruler.",
+]
+after = "The waiting hall sets the circle, a small hall 150 m, a medium one 175 m, a large one 200 m (the rail station picks the hall from the number of tracks; side buildings add 50–70 m circles of their own), and with it how far the walk may go. A bigger hall can make a station that brought no one reach the industry. The catchment the game draws as white lanes, and the distances it lists for it, cover only the walking inside the circle; the walk to the gate is a separate thing."
+
+[[section.figure]]
+shot = "u6"
+alt = "Wooler Station East selected: the oil well tinted blue and the station's catchment lanes on the road."
+caption = "Selecting a built station shows what it catches: here Wooler Station East's cargo terminal takes in the oil well (blue), and its passengers' catchment runs along the road."
+pins = [
+  { n = 1, x = 42, y = 55, text = "The oil well, tinted: caught for cargo by the station's liquid terminal." },
+  { n = 2, x = 58, y = 93, text = "Wooler Station East, at the end of the road." },
+  { n = 3, x = 6, y = 60, text = "The road the station's passengers can walk along, inside its circle." },
+]
+
+[[section]]
+title = "What the tests showed"
+id = "tests"
+text = """The build preview is the game's own answer while you place a station: the industry turns green when the station would catch it. Placing a train station at the south end of the road again and again, a few metres apart, showed where that changes."""
+
+[[section.figure]]
+shot = "u8"
+alt = "A train station at the south end of the road, the oil well not tinted."
+caption = "Just too far: the station's circle covers the south part of the industry, but the oil well stays grey."
+pins = [
+  { n = 1, x = 28, y = 79, text = "The station being placed, its circle around it." },
+  { n = 2, x = 24, y = 17, text = "The gate: where the oil well's yard road meets the public road." },
+  { n = 3, x = 46, y = 66, text = "The oil well stays grey: no worker would come." },
+]
+
+[[section.figure]]
+shot = "u10"
+alt = "The same station a little further north, the oil well tinted green."
+caption = "A few metres closer: the oil well turns green. The station's catchment now takes in the industry's paths."
+pins = [
+  { n = 1, x = 41, y = 88, text = "The station, moved a little north." },
+  { n = 2, x = 50, y = 77, text = "The oil well turns green: this station would bring it workers." },
+]
+
+[[section.figure]]
+shot = "u12"
+alt = "A station placed outside the earlier green range, with a medium waiting hall, the oil well green."
+caption = "A bigger hall reaches farther: from a spot that stayed grey with the small hall, a medium hall (175 m) turns the oil well green."
+
+[[section.figure]]
+shot = "u16"
+alt = "Wooler Station Central north of the oil well, its circle touching the industry's top-left corner."
+caption = "A station on the north road: its circle reaches only the industry's top-left corner, where the gate is, and the oil well is green, in the build preview and once built. Taking in the yard path at the gate is enough."
+pins = [
+  { n = 1, x = 35, y = 31, text = "Wooler Station Central, north of the oil well." },
+  { n = 2, x = 14, y = 40, text = "Its circle reaches the industry's top-left corner, the gate." },
+  { n = 3, x = 40, y = 70, text = "The oil well, green: this station brings it workers." },
+]
+
+[[section]]
+title = "How it was found"
+id = "how"
+text = """Each idea was built into the mod's Worker Reach, tried in the game and kept only if the game agreed."""
+points = [
+  "**The workers' entrance inside the circle?** The oil well's own road station has two passenger spots, and moving the train station so its circle held one of them brought workers. But a circle that held an entrance by 4 m brought no one, and the preview stayed grey. The circle alone isn't the rule.",
+  "**A walking distance from the gate?** The game lit the road from a station far past 150 m of walking, and the preview turned green from spots well over 150 m of road away. Walking distance isn't the rule either.",
+  "**Paths connected inside the circle.** For a built station, the paths this gave matched the game's own list of what the station catches: 156 of its 158 paths, and nothing extra. But the two it missed were outside the circle, 115 and 154 m away along the paths, and the game lists paths up to the radius (154 m for a 150 m station). And while placing a station south-west of the oil well, the game turned the industry green although no path inside the circle led to the gate.",
+  "**The circle and the walk, each on its own.** The circle has to cover the industry, and the walk to the gate has to fit within the hall's distance, wherever it goes. This fits every test so far and the game's lists. It is what the mod uses now.",
+]
+after = "Along the way: the oil well's two passenger spots turned out to be dead ends (no path leads to them; the game never counts them), and the industry's paths that stations do reach belong to its yard, behind the gate at the top-left corner."
+
+[[section]]
+title = "For modders: the game's data"
+id = "data"
+points = [
+  "`api.engine.system.catchmentAreaSystem.getStation2edgesMap()[station]` lists what a station catches: entries `{EdgeId, distance}`. The distance stops near the circle's radius but isn't the walked distance (a walk along the road ran about 17 m longer on straight stretches, more elsewhere). Reading the whole map takes 50–900 ms in a large world.",
+  "`getStationCatchables(station, false)` listed the oil well for every nearby station, also for the one that brought no workers for years: it doesn't tell whether workers come.",
+  "An industry's own road station has terminal passenger paths with no node ports and no links. They're isolated, and never in any station's list.",
+  "The yard paths a station reaches are road junctions (`BASE_NODE`) of the industry's own streets, not listed in its `CONSTRUCTION` (frozen edges / nodes, stations, subconstructions). Found by an octree search over the construction's bounding box (`octreeSystem.findIntersectingEntities` with `api.type.Box3.new(min, max)`; `api.type.Box3f` doesn't exist in the game), keeping junctions whose road pieces (`streetSystem.getNodeSegments`) all belong to the industry. Public junctions carry their own crosswalk lanes, so they have to be left out.",
+  "Construction paths join road pavements through pedestrian links (`TpNetLink`), not shared nodes: `tpNetLinkSystem.getEdgeId2linkEntities()` (36,000 links in the test world, 180–860 ms to read). No component type names a link, so where it touches each path has to be estimated.",
+  "The game draws a station's catchment as white lanes on the roads while a built station is selected: the station window's `LayerConfig.catchmentAreaRenderableConfig` with `entity` set to that station. The Infrastructure data layer asks for every station's (`entity = -1`). The construction builder has no option to preview a catchment.",
+  "While placing a station, the same drawing for every station's passengers (`entity = -1`) added to the build tool's layer config drew every station's catchment circle and beam, but no lanes, not even for a station just built. The white lanes come only for one station at a time, the one whose `entity` is set, and the station being placed isn't in the game's catchment system yet. A layer config can't colour single paths either: roads can only be coloured by speed, traffic, cargo or satisfaction, all at once.",
+  "A mod can still paint lines on the road: `builtin.EdgeRenderable` draws a flat ribbon along any path shape (`EdgeGeometry`, which a mod can build itself, e.g. as straight pieces), added as a child of the map action. Mission zones (`api.gui.mission.setZone`) are translucent 3D volumes, so even a thin one reads as a wider band from an angle. Tried for the walk, `EdgeRenderable` lines in the construction tool's map action didn't repaint as the station moved and had quirks with zoom, so the mod stays with zones.",
+  "The build preview's proposal data does hold what the placed station would add: its own paths (`entity2tn`, for a train station 27 temporary entities with negative ids and 155 paths) and the pedestrian links that would join them to the pavements (`tpNetLinkProposal.toAdd`, 2 to 6 of them as the station moved; each `link` is a `TpNetLink` with `from` and `to` positions). Where those links land on existing paths is where the station's passengers would step onto the network, so a mod can start the placed station's catchment there, as the game will once it's built.",
+]
+
+[[section]]
+title = "What's still open"
+id = "open"
+points = [
+  "**Which of the industry's paths counts.** The rule says the gate. One station south-west of the industry reached another of the industry's road junctions 115 m away and still stayed grey; whether that junction lies behind the gate, or the game counts only the gate, is being checked.",
+  "**What \"covers the industry\" means.** The mod tests the industry's yard paths. The game is more generous: a station whose circle crossed only a corner of the oil well's lot, 34 m short of its yard paths, still turned it green. The game's area isn't readable from a mod (no lot data), but its spatial search can be asked: `api.engine.util.findEntitiesInCircle(centre, radius, PERSON_CAPACITY)` lists the workplaces in a circle, and for a built station `getStationCatchables(station, false)` is the game's own list. Whether the first matches the catchment's test is being checked. The industry's plots (fields) aren't part of its yard: their own ways onto the road are no gate for workers.",
+  "**How far the walk to the gate may go.** About 1.8 times the hall's radius: a small hall (150 m) worked with the gate a 254 m walk away but not 269 m, a medium hall (175 m) at 267 m but not 318 m, a large hall (200 m) at 363 m. 1.8 × the radius (270 / 315 / 360 m) fits all of them within about 3 m; a fixed extra distance can't (the small hall allows less than 119 m extra, the large one at least 163 m). Checked against the game's green with all three halls, the mod's line falls within about 5 m of the game's: a few metres early for the small hall, a few metres late for the medium one, on the spot for the large one. The same 318 m reading came out grey at one medium placement and green at another, so the last few metres depend on where exactly the game starts measuring. One reason it jumps: the station's walkways join the road's pavement on one side or the other depending on where exactly it stands, and moving the station a metre can switch them, changing the walk to the gate by about 15 m. The game's own green doesn't follow those walkways, though: in the user's screenshots it was green where the walkways gave a longer walk and grey where they gave a shorter one. It looks like the game measures from the edge of the station nearest the gate, not from where the walkways join the pavement; the mod now starts the walk from the pavement along the station's whole edge to test that.",
+  "**What the game's own numbers measure.** A real walk of 150 m from the station's entrance ends about at a 150 m circle, yet the game turns the oil well green from spots where that walk falls short of the gate, and its own lists run some 33 m under straight lines from the hall. So the game's distance is shorter than the walk. The white lanes of a selected station are the game's list for it. For the station south-west of the oil well with a medium hall (175 m), the game listed 173 paths up to 178 m, and caught the oil well through its own paths at 150–162 m. Those paths lie 243–331 m in a straight line from the station's paths and its hall, so the game's distance can't be a straight line or a walk from the station. And inside the industry it hardly grows: 149–156 m at the gate, 150–162 m on the far side of the yard. Against the real walk: the paths near the station match it within a few metres, but the gate is a 263–276 m walk away along the road and listed at 149–156 m, and the road between isn't in the list at all. Only the gate counts (workers vanish there and count as arrived), so the question is how the game gets to the gate at about 150 m: where its route leaves the road, or whether it runs through another station such as the oil well's own road station, is being checked.",
+  "**The station being placed.** The game draws no white lanes for it (tested), so the mod draws its own from where the proposal's links join the pavements, using whichever measure matches the game's lists.",
+]
+
+[[section]]
+title = "In the mod"
+id = "mod"
+text = """**Passenger Walking Distance** is the first feature of a new mod, **Station Enhancements** (in testing):"""
+points = [
+  "While you place a station or stop, the roads its passengers could walk along are marked, yellow, turning green once the walk reaches a nearby industry's gate. The tooltip names the walk to each nearby gate against the allowance, and the gate pins turn blue or red.",
+  "The walk is measured from the station's edge, as the game does, and allowed 1.75 times the hall's radius: a little under the game's own limit of about 1.8, so the mod never calls a stop good where the game doesn't.",
+  "While changing a built station's modules (its Configure), a hovered hall's walk shows on the map for a few seconds and in the tooltip, then the map goes back to the station as it stands: the game sends no word when a module leaves the station.",
+  "A cargo-only station shows what it would reach if it took passengers later.",
+]
+
+[[section.figure]]
+shot = "u63"
+alt = "A station's Configure with a medium hall hovered over it: the road highlighted green and the tooltip naming the walk to the oil well's gate."
+caption = "Changing a station's hall: with the medium hall hovered, the walk reaches the oil well's gate (298 m, up to 306 m) and the road turns green."

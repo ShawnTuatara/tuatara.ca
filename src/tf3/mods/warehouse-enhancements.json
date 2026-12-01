@@ -37,6 +37,16 @@
   ],
   "releases": [
     {
+      "version": "1.1",
+      "date": "2026-12-01",
+      "items": [
+        {
+          "tag": "Fixed",
+          "text": "Warehouse Stocks Card: long texts on the slot bars, the free and held count beside a slot class, the no-slot rows and line names in the Lines list could run past the card's edge at the medium and large text sizes; they now wrap, and the slot bars grow to fit their text."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-28",
       "items": [
