@@ -417,7 +417,7 @@ class Mod:
         for key in ("version", "change"):
             if key in d:
                 err(f"{self.slug}: remove `{key}`: versions and changes come from the mod's changelog "
-                    "(knowledge/mods/changelogs/<modid>.md in the game folder) through sync_mods.py")
+                    "(knowledge/mods/changelogs/<modid>.md in the tf3-mods repo) through sync_mods.py")
         self.lead = d.get("lead") or self.snap.get("summary", "")
         self.card = d.get("card") or self.lead
         self.params = {p["key"]: p for p in self.snap.get("params", [])}

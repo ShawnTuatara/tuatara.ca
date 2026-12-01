@@ -10,10 +10,12 @@ A full sync copies the mod folder's settings, which may include features not rel
 yet: run it when the page is updated for a release. --releases-only refreshes only the
 changelog parts (version, Changes and Upcoming): run it after mod changes add Unreleased lines.
 
-DIR defaults to the game's local mods folder. Each content file
+--workspace defaults to the tf3-mods repo cloned beside this one, --mods to its mods/ folder
+(the game loads the mods from there through junctions). Each content file
 (content/mods/<slug>.toml) names its mod with `modid`. Released versions and Upcoming (the
-changelog's Unreleased lines players see) come from the mod's changelog in the game workspace (knowledge/mods/changelogs/<modid>.md), read by
-its knowledge/tools/scripts/changelog.py; never write them in the content file.
+changelog's Unreleased lines players see) come from the mod's changelog in that repo
+(knowledge/mods/changelogs/<modid>.md), read by its knowledge/tools/scripts/changelog.py;
+never write them in the content file.
 """
 import argparse
 import importlib.util
@@ -23,8 +25,7 @@ import sys
 import tomllib
 
 HERE = pathlib.Path(__file__).resolve().parent
-DEFAULT_MODS = pathlib.Path(r"C:\Games\Steam\userdata\57981291\3493540\local\mods")
-DEFAULT_WORKSPACE = pathlib.Path(r"C:\Games\Steam\steamapps\common\Transport Fever 3")
+DEFAULT_WORKSPACE = HERE.parents[2] / "tf3-mods"   # ShawnTuatara/tf3-mods beside ShawnTuatara/tuatara.ca
 
 
 def load_changelog_tool(workspace: pathlib.Path):
@@ -39,13 +40,16 @@ def load_changelog_tool(workspace: pathlib.Path):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--mods", type=pathlib.Path, default=DEFAULT_MODS, help="folder holding the mod folders")
+    ap.add_argument("--mods", type=pathlib.Path, default=None,
+                    help="folder holding the mod folders (default: the workspace's mods/)")
     ap.add_argument("--workspace", type=pathlib.Path, default=DEFAULT_WORKSPACE,
-                    help="the game folder holding knowledge/mods/changelogs")
+                    help="the tf3-mods repo holding knowledge/mods/changelogs (default: %(default)s)")
     ap.add_argument("--releases-only", action="store_true",
                     help="update only each snapshot's released versions and Upcoming; settings and texts stay as last synced "
                          "(the mod folder may hold settings not released yet)")
     args = ap.parse_args()
+    if args.mods is None:
+        args.mods = args.workspace / "mods"
     changelog = load_changelog_tool(args.workspace)
 
     out_dir = HERE / "mods"

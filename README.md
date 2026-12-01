@@ -11,7 +11,7 @@ Source of https://tuatara.ca/, published with GitHub Pages.
 |---|---|
 | `src/root/` | The domain's own pages (`tuatara.ca/`, the 404 page), copied as they are |
 | `src/tf3/build.py` | Builds the Transport Fever 3 mods site into `site/personal/shawn/gaming/tf3/` |
-| `src/tf3/sync_mods.py` | Snapshots each mod's name, texts and settings from the game's mods folder, and its released versions from its changelog in the game folder (`knowledge/mods/changelogs/`), into `src/tf3/mods/<slug>.json` (`--releases-only`: versions only) |
+| `src/tf3/sync_mods.py` | Snapshots each mod's name, texts and settings from the `tf3-mods` repo cloned beside this one (`mods/<modid>/`), and its released versions from its changelog there (`knowledge/mods/changelogs/`), into `src/tf3/mods/<slug>.json` (`--releases-only`: versions only) |
 | `src/tf3/content/site.toml` | Landing page, research cards, "find it in the game" windows, install and troubleshooting pages |
 | `src/tf3/content/mods/<slug>.toml` | One page per mod: status, texts, features, figures and their pins |
 | `src/tf3/shots/<folder>/<id>.png` | Screenshot masters; the build writes them as WebP |
