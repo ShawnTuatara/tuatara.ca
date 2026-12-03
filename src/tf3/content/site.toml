@@ -102,11 +102,12 @@ pins = [
 [[window.view]]
 tab = "Vehicle Order"
 shot = "line-enhancements/LE-20"
-alt = "The Line Manager with a bus line of 12 vehicles selected: the vehicle list starts with the vehicle loading at stop 1, then two on the way to stop 2 and three on the way to stop 3"
-caption = "A bus line with twelve vehicles: the list runs round the line from its first stop."
+alt = "The Line Manager with a bus line of eight buses selected: the vehicle list starts with the bus loading at stop 1, then two on the way to stop 2, one held in traffic on the way to stop 4, one keeping its distance at stop 4 and one in traffic on the way to stop 5, each status a symbol and a stop number"
+caption = "A bus line with eight buses: the list runs round the line from its first stop."
 pins = [
-  { n = 1, x = 70, y = 37.7, mod = "line-enhancements", feature = "vehicleOrder", text = "The vehicle at stop 1 is first." },
-  { n = 2, x = 70, y = 45, mod = "line-enhancements", feature = "vehicleOrder", text = "Then those on the way to stop 2, then to stop 3 and so on round the line; the ones heading back to stop 1 come last." },
+  { n = 1, x = 58, y = 37.8, mod = "line-enhancements", feature = "vehicleOrder", text = "The bus loading at stop 1 comes first." },
+  { n = 2, x = 58, y = 41.9, mod = "line-enhancements", feature = "vehicleOrder", text = "Then the two on the way to stop 2." },
+  { n = 3, x = 66, y = 51.7, mod = "line-enhancements", feature = "vehicleOrder", text = "Then on round the line: towards stop 4, at stop 4, on to stop 5, and so on." },
 ]
 
 [[window.view]]
@@ -179,10 +180,12 @@ pins = [
 [[window.view]]
 tab = "Vehicles Card"
 shot = "line-enhancements/LE-20b"
-alt = "The line window's Vehicles card with a narrow # column first, numbering the vehicles 1 to 6 in the order they run round the line: loading at stop 1, then on the way to stop 2 and to stop 3."
-caption = "The Vehicles card of a bus line, in the order the vehicles run round the line."
+alt = "The line window's Vehicles card with a narrow # column first, numbering the buses 1 to 6 in the order they run round the line: two on the way to stop 2, one to stop 3, one in traffic on the way to stop 4, one unloading at stop 4 and one at stop 6, each status a symbol and a stop number."
+caption = "The Vehicles card of a bus line, in the order the buses run round the line."
 pins = [
-  { n = 1, x = 2.8, y = 52, mod = "line-enhancements", feature = "vehicleOrder", text = "# column: each vehicle's place round the line from the first stop; click its header to sort by position again." },
+  { n = 1, x = 12, y = 22.7, mod = "line-enhancements", feature = "vehicleOrder", text = "Click # to sort by position again." },
+  { n = 2, x = 2.8, y = 50, mod = "line-enhancements", feature = "vehicleOrder", text = "# column: each vehicle's place round the line from the first stop." },
+  { n = 3, x = 69.3, y = 71, mod = "line-enhancements", feature = "vehicleOrder", text = "The same order as the Line Manager: on the way to stop 2, then 3, then 4, at stop 4, then stop 6." },
 ]
 
 [[window.view]]
@@ -214,14 +217,14 @@ pins = [
 [[window.view]]
 tab = "Assign Lines"
 shot = "line-enhancements/LE-02b"
-alt = "The Assign Lines window: a card per terminal with its type and length and the lines that prefer it, alternatives greyed under a separator"
-caption = "The Assign Lines window: two grain lines share terminals 2 and 3, each preferring one and using the other as an alternative."
+alt = "The Assign Lines window for Colchester Station Sidings: four terminal cards, each with its number, its kind as an icon or a coloured name, and its length, then the lines that prefer it and greyed alternatives with a ✕; the pointer is on Colchester Wool at terminal 3, showing its grip and alternative handle"
+caption = "The Assign Lines window for Colchester Station Sidings: a passenger terminal no line uses, two terminals for all cargo and a goods terminal. Petworth Steel to Colchester Port prefers terminal 3 and has terminal 2 as an alternative."
 pins = [
-  { n = 1, x = 79.7, y = 16, mod = "line-enhancements", feature = "assignLines", text = "Switches between this list and a grid." },
-  { n = 2, x = 23.5, y = 44.5, mod = "line-enhancements", feature = "assignLines", text = "A card per terminal, with its type and length, the lines that prefer it first." },
-  { n = 3, x = 82.0, y = 57.5, mod = "line-enhancements", feature = "assignLines", text = "An alternative, greyed under the separator; the ✕ removes it." },
-  { n = 4, x = 8.5, y = 72, mod = "line-enhancements", feature = "assignLines", text = "Drag a line by its grip to another terminal to make that its preferred one." },
-  { n = 5, x = 92.2, y = 71, mod = "line-enhancements", feature = "assignLines", text = "Drag this handle to another terminal to add it as an alternative." },
+  { n = 1, x = 79, y = 14.2, mod = "line-enhancements", feature = "assignLines", text = "Switches between this list and a grid." },
+  { n = 2, x = 21.5, y = 35.1, mod = "line-enhancements", feature = "assignLines", text = "A card per terminal, with its number, its kind as an icon and its length; the lines that prefer it come first." },
+  { n = 3, x = 80, y = 46.1, mod = "line-enhancements", feature = "assignLines", text = "An alternative, greyed under the separator; the ✕ removes it." },
+  { n = 4, x = 7.3, y = 57.5, mod = "line-enhancements", feature = "assignLines", text = "Drag a line by its grip to another terminal to make that its preferred one." },
+  { n = 5, x = 92.5, y = 57.5, mod = "line-enhancements", feature = "assignLines", text = "Drag this handle to another terminal to add it as an alternative." },
 ]
 
 [[window]]

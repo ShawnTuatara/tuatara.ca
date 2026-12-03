@@ -47,7 +47,7 @@
     {
       "key": "townCargoColumns",
       "name": "Town - Column Enhancements",
-      "tooltip": "The statistics Towns tab shows Demand and Supply per cargo: each cargo's demand, and each supplied cargo's amount, coloured by the share of its demand met. The Public Transport figure is coloured by the town's public transport coverage (the town window's passenger supply): green from 67%, yellow from 33%, red below.",
+      "tooltip": "The statistics Towns tab shows Demand and Supply per cargo: each cargo's demand, and each supplied cargo's amount, coloured by the share of its demand met. The Public Transport figure is coloured by the town's public transport coverage (the town window's passenger supply): green from 67%, yellow from 33%, red below. A Growth column after Population shows how fast each town grows with the town window's chevrons; point at them for the growth rate, what holds it back and the way to the next town level.",
       "values": [
         "Off",
         "On"

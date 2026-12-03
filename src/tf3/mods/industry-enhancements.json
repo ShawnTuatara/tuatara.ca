@@ -90,7 +90,7 @@
   "upcoming": [
     {
       "tag": "Fixed",
-      "text": "Statistics - Column Enhancements: on a narrow screen the Plots count and columns with three cargos are no longer cut off: columns take room from the name and spare space, cargos go two to a line where still needed, and at the narrowest the next plot try shows as a stopwatch with its time on hover."
+      "text": "Statistics - Column Enhancements: on a narrow screen the Plots count and columns with three cargos are no longer cut off: columns take room from the name and spare space, cargos go two to a line where still needed, and at the narrowest the next plot try is left out and only the plot count shows."
     }
   ]
 }

@@ -11,12 +11,12 @@ hero = "SE-03c"
 hero_alt = "The statistics window's Towns tab with a Rank column, Public Transport figures in green, yellow and red, and Demand and Supply per cargo."
 compat = "Shares the statistics window with Line, Industry and Warehouse Enhancements, which add their own columns and views (Line Enhancements' Statistics - Cost Views, Industry Enhancements' Statistics - Column Enhancements, Warehouse Enhancements' Statistics - Slot Columns); the Rank column and the sorting work in those tables too. With Line Enhancements, its Assign Lines button stays at the right of the Stations tab's Lines column."
 
-# Town - Column Enhancements (townCargoColumns) covers the cargo columns and the Public Transport
-# colouring; each part keeps its own block, with setting = "townCargoColumns" and its own title.
+# Town - Column Enhancements (townCargoColumns) covers the cargo columns, the Growth column and the
+# Public Transport colouring; each part keeps its own block, with setting = "townCargoColumns" and its own title.
 # Cargo Filter (townCargoFilter) covers the Towns and Industries tabs: one block per tab, with
 # setting = "townCargoFilter" and its own title.
 features = ["rankColumn", "largestFirst", "scrollToTop", "townCargoFilter", "industryCargoFilter",
-  "townCargoColumns", "publicTransportCoverage", "vehicleColumns", "stationColumns", "industryRecipeTotals", "industryProblemMarks", "problemButtons"]
+  "townCargoColumns", "townGrowthColumn", "publicTransportCoverage", "vehicleColumns", "stationColumns", "industryRecipeTotals", "industryProblemMarks", "problemButtons"]
 
 [[section]]
 title = "Every statistics table"
@@ -28,7 +28,7 @@ features = ["townCargoFilter", "industryCargoFilter"]
 
 [[section]]
 title = "Towns tab"
-features = ["townCargoColumns", "publicTransportCoverage"]
+features = ["townCargoColumns", "townGrowthColumn", "publicTransportCoverage"]
 
 [[section]]
 title = "Vehicles tab"
@@ -115,6 +115,35 @@ caption = "Hover a supply figure: Whaley Bridge's commercial district gets 220 o
 pins = [
   { n = 1, x = 88, y = 41, text = "The cargo, then each district that wants it: how much of its demand is met, and the share." },
   { n = 2, x = 59, y = 58, text = "Red: less than a third met, here 50 of the 337 meat Cockermouth wants." },
+]
+
+[feature.townGrowthColumn]
+setting = "townCargoColumns"
+title = "Growth Column"
+where = ["statistics"]
+why = "How fast a town grows shows only in its own window, as chevrons beside its size. To find the towns that grow slowly, or the ones that would grow faster with better service, you open them one by one."
+what = """
+A Growth column after Population shows each town's growth as the town window's chevrons, in its growth colour: green, yellow or red, and "-" for a town that doesn't grow. Point at the chevrons for the growth rate, the Supplies and Town Authority ratings it comes from, the experience the town earned last year and how far it is from the next town size.
+"""
+good = [
+  "The first click on the header sorts the fastest-growing towns first.",
+]
+
+[[feature.townGrowthColumn.figure]]
+caption = "The Towns tab, the game alone sorted by name, and with the mod sorted by Growth. Higham Ferrers' chevrons pointed at: a growth rate of 60 % with Mediocre supplies and a Very Good town authority."
+[feature.townGrowthColumn.figure.before]
+shot = "SE-10-stock"
+alt = "The game's Towns tab sorted by name: Size, Population, Public and Private Transport and Cargo, no growth figure."
+pins = [
+  { n = 1, x = 67.5, y = 3, text = "The game: Population, then Public and Private Transport; how fast a town grows shows only in its own window." },
+]
+[feature.townGrowthColumn.figure.after]
+shot = "SE-10"
+alt = "The Towns tab with the mod sorted by Growth: yellow chevrons first, then red ones; a tooltip on Higham Ferrers' chevrons: Growing, Growth Rate 60%, Supplies Mediocre, Town Authority Very Good, Earned Last Year 1,950, 46% Towards Small City."
+pins = [
+  { n = 1, x = 46.5, y = 3.5, text = "After Population: Growth, sorted fastest first, each town's chevrons in its growth colour." },
+  { n = 2, x = 77, y = 35.5, text = "Point at the chevrons: the growth rate, the Supplies and Town Authority ratings, last year's experience and the way to the next town size." },
+  { n = 3, x = 47, y = 95, text = "Red: a town that grows slowly, here Newhaven." },
 ]
 
 [feature.townCargoFilter]
@@ -216,10 +245,12 @@ why = "The Vehicles tab shows a vehicle's Balance but not what it earned and wha
 what = """
 Line comes before Vehicle and gets more room, so line names are easier to read.
 
-Before Balance come Income and Running Costs from the vehicle window's Balance card, over the same last 12 months, so Income minus Running Costs is the Balance. The last column is the vehicle's running cost a year at today's rate, as shown at the foot of the vehicle window. Condition is coloured like the vehicle window's condition bar: green, yellow or red.
+Before Balance come Income and Running Costs (headed Run Costs) from the vehicle window's Balance card, over the same last 12 months, so Income minus Running Costs is the Balance. The last column is the vehicle's running cost a year at today's rate, as shown at the foot of the vehicle window. Condition is coloured like the vehicle window's condition bar: green, yellow or red.
+
+Utilization, Satisfaction and Running Costs are headed Utilize, Satisfy and Run Costs, so their figures fit on a narrow screen; point at a header for its full name.
 """
 good = [
-  "Running Costs is what the vehicle cost over the last 12 months; the last column is what it costs a year at today's rate.",
+  "Run Costs is what the vehicle cost over the last 12 months; the last column is what it costs a year at today's rate.",
 ]
 
 [[feature.vehicleColumns.figure]]
@@ -233,21 +264,22 @@ pins = [
 ]
 [feature.vehicleColumns.figure.after]
 shot = "SE-06e"
-alt = "The Vehicles tab with the mod: Line before Vehicle, Condition in red, yellow and green, then Age, Income, Running Costs, Balance and the running cost a year."
+alt = "The Vehicles tab with the mod: Line before Vehicle, the headers Utilize and Satisfy, Condition in red, yellow and green, then Age, Income, Run Costs, Balance and the running cost a year."
 pins = [
   { n = 1, x = 26.3, y = 9.1, text = "Line first, with more room for its name." },
-  { n = 2, x = 69.8, y = 25.2, text = "Condition in the vehicle window's colours." },
-  { n = 3, x = 77.9, y = 9.1, text = "Income and Running Costs, then Balance, then the running cost a year." },
+  { n = 2, x = 71.3, y = 25.2, text = "Condition in the vehicle window's colours." },
+  { n = 3, x = 77.9, y = 9.1, text = "Income and Run Costs, then Balance, then the running cost a year." },
 ]
 
 [[feature.vehicleColumns.figure]]
 shot = "SE-06f"
-alt = "The right part of the Vehicles tab: Condition in colour, Age, Income in blue, Running Costs in red, Balance and the running cost a year."
-caption = "The right half of the same table, closer."
+alt = "The right part of the Vehicles tab: Load, Capacity, Utilize, Satisfy, Condition in colour, Age, Income in blue, Run Costs in red with its tooltip Running Costs, Balance and the running cost a year."
+caption = "The right half of the same table, closer, the pointer on the Run Costs header."
 pins = [
-  { n = 1, x = 42, y = 17.3, text = "Condition coloured like the vehicle window's condition bar: Very Bad in red, Mediocre in yellow, Good in green." },
-  { n = 2, x = 57.5, y = 82.4, text = "The last 12 months: Train 68 earned $4,101,104 and cost $3,107,043 to run, a Balance of $994,061." },
-  { n = 3, x = 89.8, y = 9.5, text = "The running cost a year at today's rate, as at the foot of the vehicle window." },
+  { n = 1, x = 27.5, y = 4, text = "Short headers: Utilize, Satisfy and Run Costs; point at one for its full name, as here for Run Costs." },
+  { n = 2, x = 43, y = 21, text = "Condition coloured like the vehicle window's condition bar: Very Bad in red, Mediocre in yellow, Good in green." },
+  { n = 3, x = 57.8, y = 81, text = "The last 12 months: Train 68 earned $4,101,104 and cost $3,086,260 to run, a Balance of $1,014,844." },
+  { n = 4, x = 90.5, y = 4, text = "The running cost a year at today's rate, as at the foot of the vehicle window." },
 ]
 
 # ---------------------------------------------------------------- stations tab
@@ -403,6 +435,7 @@ Every table with a Problems column counts the elements with a problem notificati
 """
 good = [
   "A name or figure cut short to fit its column shows in full when you point at it.",
+  "Click a heading in the box to sort by it, for example by Town to group a town's stations; click again for the other order.",
   "The checks cost next to nothing in frame rate.",
   "A button follows a change within a few seconds, a blocked industry within about half a minute.",
 ]
@@ -429,12 +462,12 @@ pins = [
 
 [[feature.problemButtons.figure]]
 shot = "SE-08b"
-alt = "The Stations box with tabs Overcrowded 14, Waiting 27 and Delay 7; the Overcrowded tab lists stations with the crowded terminal, the lines stopping there and the passengers waiting over capacity, Stop #77 first with 97 of 50."
-caption = "The Stations button: a tab per kind, here the overcrowded terminals."
+alt = "The Stations box with tabs Overcrowded 18, Waiting 27 and Delay 7; the Overcrowded tab lists each station with its town, the crowded terminal, the lines stopping there and the passengers waiting over capacity, sorted by Town: Abingdon's four stops first."
+caption = "The Stations button: a tab per kind, here the overcrowded terminals sorted by town."
 pins = [
   { n = 1, x = 80, y = 8.3, text = "A tab per kind of problem, with its count." },
-  { n = 2, x = 97.2, y = 22.9, text = "Stop #77's terminal 1 holds 97 passengers for 50 places." },
-  { n = 3, x = 73.3, y = 40.2, text = "Four lines stop at terminal 2 of this Wadhurst station, 78 waiting for 48 places." },
+  { n = 2, x = 45, y = 17.5, text = "Sorted by Town with one click, so a town's crowded stations come together." },
+  { n = 3, x = 97.5, y = 47, text = "Stop #148 in Frodsham: terminal 1 holds 1,113 passengers for 50 places." },
 ]
 
 [[feature.problemButtons.figure]]

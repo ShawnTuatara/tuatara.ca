@@ -57,8 +57,9 @@ how = [
   "Grid view (the button at the top right): left-click a cell to make that terminal preferred, right-click to add or remove it as an alternative.",
 ]
 good = [
+  "Each terminal shows its kind as an icon: a person for passengers, a box for all cargo types, both for a terminal that takes passengers and cargo. A terminal for one cargo class keeps its coloured name, such as Goods. Point at an icon for its name.",
   "Alternatives are listed greyed under a separator; the ✕ stops the line using that terminal.",
-  "Colours show how a terminal suits a line: green made for its cargo, yellow made for other cargo (usable, unloads slower), red the line's trains can't reach it over the track.",
+  "Colours show how a terminal suits a line, while you drag and in the grid: green made for its cargo, yellow made for other cargo (usable, unloads slower), red the line's trains can't reach it over the track. A line dropped on a red terminal still moves there, as it would in the Line Manager, but its trains can't get to it.",
   "Passenger lines can't use cargo-only terminals, and the other way round.",
   "A change is the same as setting it in the Line Manager's stop popover. Click a line's name to open its line window.",
 ]
@@ -67,35 +68,55 @@ also = "The statistics window's Stations tab gets an Assign Lines button at the 
 [[feature.assignLines.figure]]
 shot = "LE-01"
 alt = "Loughton Station's window: four terminals with their lines, and the Configure and Assign Lines buttons at the bottom."
-caption = "A station with a passenger terminal, two bulk terminals and a goods terminal."
+caption = "Loughton Station: a passenger terminal, two bulk terminals and a goods terminal."
 pins = [
   { n = 1, x = 55, y = 96.3, text = "Assign Lines, next to the game's Configure button." },
 ]
 
 [[feature.assignLines.figure]]
 shot = "LE-02b"
-alt = "The Assign Lines window in list view: each terminal as a card with its preferred line and greyed alternatives; one row is pointed at, showing its grip and alternative handle."
-caption = "Two grain lines share terminals 2 and 3: each prefers one and has the other as an alternative."
+alt = "The Assign Lines window in list view for Colchester Station Sidings: four terminal cards, each with its number, its kind as an icon or a coloured name, and its length, then its preferred lines and greyed alternatives; the pointer is on one row, showing its grip and alternative handle."
+caption = "Colchester Station Sidings: a passenger terminal no line uses, two terminals for all cargo and a goods terminal. The pointer is on Colchester Wool at terminal 3."
 pins = [
-  { n = 1, x = 79.7, y = 16, text = "Switches between the list and the grid." },
-  { n = 2, x = 23.5, y = 44.5, text = "Each terminal is a card with its type and length, the lines that prefer it first." },
-  { n = 3, x = 82.0, y = 57.5, text = "An alternative, greyed under the separator; the ✕ removes it." },
-  { n = 4, x = 8.5, y = 72, text = "Drag a line by its grip to another terminal to make that its preferred one." },
-  { n = 5, x = 92.2, y = 71, text = "Drag this handle to another terminal to add it as an alternative." },
+  { n = 1, x = 79, y = 14.2, text = "Switches between the list and the grid." },
+  { n = 2, x = 21.5, y = 35.1, text = "Each terminal is a card with its number, its kind as an icon and its length; the lines that prefer it come first." },
+  { n = 3, x = 80, y = 46.1, text = "An alternative, greyed under the separator; the ✕ removes it." },
+  { n = 4, x = 7.3, y = 57.5, text = "Drag a line by its grip to another terminal to make that its preferred one." },
+  { n = 5, x = 92.5, y = 57.5, text = "Drag this handle to another terminal to add it as an alternative." },
 ]
 
 [[feature.assignLines.figure]]
 shot = "LE-02c"
-alt = "A grain line being dragged: terminal 2's card has a green outline."
-caption = "Dragging Grain 1 from terminal 3. On the drop, both grain lines prefer terminal 2 and terminal 3 reads 'No line prefers this terminal'."
+alt = "The Assign Lines window for Colchester Station Sidings while a line is dragged: terminal 2's card has a red outline."
+caption = "Dragging Colchester Wool from terminal 3 over terminal 2, which its trains can't reach over the track."
 pins = [
-  { n = 1, x = 75, y = 44.5, text = "While you drag, the terminal under the pointer lights green; yellow where the line would load and unload slowly (a terminal made for other cargo); red where it can't load or unload, as its vehicles can't reach it." },
+  { n = 1, x = 70, y = 35.1, text = "The terminal under the pointer lights red: the line's trains can't reach it. Dropping the line here still moves it, but its trains won't get to the stop." },
+  { n = 2, x = 46, y = 57.8, text = "Colchester Wool, the line being dragged, prefers terminal 3." },
+]
+
+[[feature.assignLines.figure]]
+shot = "LE-02e"
+alt = "The Assign Lines window for Colchester Station Sidings with the pointer on terminal 3's box icon, showing the tooltip All Cargo Types; terminal 1 has a person icon and terminal 4 the name Goods on a coloured pill."
+caption = "The same window with the pointer on terminal 3's icon."
+pins = [
+  { n = 1, x = 21.5, y = 25.7, text = "A person: this terminal takes passengers." },
+  { n = 2, x = 21.5, y = 52.2, text = "A box: a terminal for all cargo types. Point at an icon for its name." },
+  { n = 3, x = 28.5, y = 84.1, text = "A terminal for one cargo class keeps its coloured name, here Goods." },
+]
+
+[[feature.assignLines.figure]]
+shot = "LE-02f"
+alt = "The Assign Lines window for Colchester Port West: eight terminal cards, each with a person and a box icon and 0 / 100 at the right, some with a line and greyed alternatives."
+caption = "Colchester Port West, where all eight terminals take passengers and cargo."
+pins = [
+  { n = 1, x = 25.5, y = 18.3, text = "A person and a box: a terminal for passengers and cargo." },
+  { n = 2, x = 77.5, y = 18.3, text = "On a terminal that takes passengers: how many wait there against its room, here 0 of 100." },
 ]
 
 [[feature.assignLines.figure]]
 shot = "LE-03"
 alt = "The Assign Lines window in grid view: lines as rows, terminals 1 to 4 as columns, coloured dots, grey dots and crosses, with small corner flags and a legend."
-caption = "The same station in the grid view."
+caption = "Loughton Station, the station in the first picture, in the grid view."
 pins = [
   { n = 1, x = 96.5, y = 47.5, text = "Corner flags: green made for the line's cargo, yellow other cargo (slower), red unreachable." },
   { n = 2, x = 64.5, y = 52.7, text = "Grain 1 prefers terminal 3 (its colour), has terminal 2 as an alternative (grey) and doesn't use terminal 4 (✕)." },
@@ -192,16 +213,30 @@ good = [
 [feature.vehicleStatus]
 where = ["line-manager", "line-window"]
 why = "The Line Manager lists each vehicle by name. Whether it runs full or empty, where it is and why it is late takes its own window."
-what = "Each vehicle in the Line Manager's list shows its load now, its fullest departure of the last 20 with the stop's number, its average fill when leaving a stop, and what it is doing and where, with how long: 'Loading (4)', 'En route → 4', circling an airport, waiting to take off, at a signal or for a full terminal, in traffic, spacing out."
+what = "Each vehicle in the Line Manager's list shows its load now, its fullest departure of the last 20 with the stop's number, its average fill when leaving a stop, and what it is doing as a symbol in its colour: on the way, loading, unloading, waiting at a stop, keeping its distance, at a signal, in traffic, waiting for a full terminal, circling an airport, queuing to take off, without a path, going to a depot or stopped. The stop's number follows the symbol, then how long while the vehicle is held up; point at the symbol for the words."
 good = [
+  "Hold-ups such as traffic and keeping distance show in orange.",
   "Average fill is green from 67 %, yellow from 33 %, red below.",
   "A low average can hide one stop that needs the whole vehicle; the fullest departure shows it.",
+  "Fullest and average read -- until the vehicle has gone once round the line.",
   "The vehicle's name moves into the row's tooltip. Point at a vehicle's picture for its details.",
 ]
 also = "The line window's Vehicles card shows the same as columns you can sort, largest first, with a locate pin and the vehicle's picture, which opens its window."
 
 [[feature.vehicleStatus.figure]]
-caption = "The same bus line with six vehicles: the game's list shows names, the mod's what each vehicle is doing."
+shot = "LE-11a"
+alt = "The Line Manager's vehicle list for a bus line: each row shows its load, -- for fullest and average, and a status symbol with a stop number; a tooltip on the last row reads Traffic → 5 0:13, Road Vehicle 346."
+caption = "A bus line with eight buses, the pointer on a status. Fullest and average read -- until a bus has gone round the line."
+pins = [
+  { n = 1, x = 58, y = 37.8, text = "A stopwatch: waiting at stop 1." },
+  { n = 2, x = 58, y = 41.9, text = "An arrow: on the way to the stop whose number follows." },
+  { n = 3, x = 58, y = 48.9, text = "Two orange arrows: keeping its distance from the vehicle ahead at stop 4." },
+  { n = 4, x = 66, y = 51.7, text = "Orange cars: held up in traffic on the way to stop 5, for 0:13 so far." },
+  { n = 5, x = 46, y = 59.5, text = "Pointing at a status gives it in words, then the vehicle's name and its loop." },
+]
+
+[[feature.vehicleStatus.figure]]
+caption = "A stagecoach line with six vehicles that have gone round the line: the game's list shows names, the mod's what each vehicle carries."
 [feature.vehicleStatus.figure.before]
 shot = "LE-LM-1-stock"
 alt = "The game's Line Manager: the vehicle list shows a line colour, a name and a picture per vehicle."
@@ -215,7 +250,6 @@ pins = [
   { n = 1, x = 20.5, y = 40.5, text = "2/6: the load now." },
   { n = 2, x = 29.9, y = 46.0, text = "100% (1): the fullest of its last 20 departures, from stop 1." },
   { n = 3, x = 41.8, y = 46.0, text = "88%: its average fill when leaving a stop." },
-  { n = 4, x = 68, y = 40.5, text = "What it is doing: on its way to stop 1. Delays such as Traffic show in orange." },
 ]
 
 [[feature.vehicleStatus.figure]]
@@ -225,7 +259,6 @@ caption = "Pointing at a vehicle's picture."
 pins = [
   { n = 1, x = 5.5, y = 16.8, text = "6: the vehicles selected (Selected Vehicle Count)." },
   { n = 2, x = 97, y = 30, text = "The vehicle's details: line, model, top speed, power, weight, age, condition, running costs, value and last year." },
-  { n = 3, x = 43.5, y = 91, text = "A status with how long: spacing out at stop 2 for 0:20." },
 ]
 
 [feature.vehiclesNeeded]
@@ -268,38 +301,30 @@ how = [
   "Open the line window: the Vehicles card has the same order, with each vehicle's place in the # column.",
 ]
 good = [
-  "With Vehicle Load and Status on, the status column reads in order: Loading (1), En route → 2, En route → 3, then the vehicles heading back to stop 1.",
+  "With Vehicle Load and Status on, the status column reads in order: the vehicle at stop 1, then those on the way to stop 2, to stop 3 and on round the line, with the vehicles heading back to stop 1 last.",
   "With several lines selected, each line's vehicles stay together, the lines in name order.",
   "A vehicle's place is read about once a second.",
 ]
 
 [[feature.vehicleOrder.figure]]
-caption = "A bus line with 12 vehicles in the Line Manager: sorted by name, then by position."
-before_label = "Sorted by name"
-after_label = "Sorted by position"
-[feature.vehicleOrder.figure.before]
-shot = "LE-20-off"
-alt = "The Line Manager's vehicle list for the same line with the option off: the statuses run in no order, En route to stop 1 twice, then At stop 3, En route to stop 1, 2 and 3."
-pins = [
-  { n = 1, x = 70, y = 37.7, text = "By name: the statuses jump about, so you can't tell which vehicle follows which." },
-]
-[feature.vehicleOrder.figure.after]
 shot = "LE-20"
-alt = "The Line Manager's vehicle list for the same line: a vehicle loading at stop 1 first, then two on the way to stop 2, then three on the way to stop 3."
+alt = "The Line Manager's vehicle list for a bus line: a bus loading at stop 1 first, then two on the way to stop 2, one held in traffic on the way to stop 4, one keeping its distance at stop 4 and one in traffic on the way to stop 5."
+caption = "A bus line with eight buses in the Line Manager, listed round the line from its first stop."
 pins = [
-  { n = 1, x = 70, y = 37.7, text = "The vehicle at stop 1 comes first." },
-  { n = 2, x = 70, y = 41.9, text = "Then those on the way to stop 2, the one further along lower down." },
-  { n = 3, x = 70, y = 48.9, text = "Then those on the way to stop 3, and so on round the line." },
+  { n = 1, x = 58, y = 37.8, text = "The bus loading at stop 1 comes first." },
+  { n = 2, x = 58, y = 41.9, text = "Then those on the way to stop 2, the one further along lower down." },
+  { n = 3, x = 58, y = 47.5, text = "Then the one on its way to stop 4, held in traffic, before the one at stop 4." },
+  { n = 4, x = 66, y = 51.7, text = "Then on to stop 5, and so on round the line." },
 ]
 
 [[feature.vehicleOrder.figure]]
 shot = "LE-20b"
-alt = "The line window's Vehicles card with a narrow # column first: 1 to 6, loading at stop 1, then en route to stop 2 and to stop 3."
-caption = "The same line's window: the Vehicles card in the same order."
+alt = "The line window's Vehicles card with a narrow # column first, 1 to 6: two buses on the way to stop 2, one to stop 3, one in traffic on the way to stop 4, one unloading at stop 4 and one at stop 6, each status a symbol and a stop number."
+caption = "The same line's window: the Vehicles card in position order."
 pins = [
-  { n = 1, x = 2.8, y = 52, text = "# shows each vehicle's place round the line." },
-  { n = 2, x = 78, y = 57, text = "The same order as the Line Manager: stop 1, then stop 2, then stop 3." },
-  { n = 3, x = 18, y = 14, text = "Click # to sort by position again." },
+  { n = 1, x = 12, y = 22.7, text = "Click # to sort by position again." },
+  { n = 2, x = 2.8, y = 50, text = "# shows each vehicle's place round the line." },
+  { n = 3, x = 69.3, y = 71, text = "The same order as the Line Manager: on the way to stop 2, then 3, then 4, at stop 4, then stop 6." },
 ]
 
 [feature.sendToLineFilter]
@@ -570,7 +595,7 @@ pins = [
 [feature.costViews]
 where = ["statistics"]
 why = "The statistics window's Lines tab shows Utilization as the load right now and Balance without any upkeep. It can't tell you which lines pay their way, which barely use their vehicles, or where track is over- or under-built."
-what = "Three view buttons in the Lines tab, before the vehicle-type buttons. Lines: last year's use of the Rate as a bar beside the load now, Balance as a profit bar on one scale for all lines, and a Net column with the line's share of upkeep. Costs: every cost in its own column, plus the upkeep only this line uses. Track: the fastest vehicle's top speed, the route by track or road type, and the length held back by curves, over-built, under-built and shared."
+what = "Three view buttons in the statistics window's Lines tab, right after the tab's name. They show from every tab, and picking one from another tab opens the Lines tab in that view. Lines: last year's use of the Rate as a bar beside the load now, Balance as a profit bar on one scale for all lines, and a Net column with the line's share of upkeep. Costs: every cost in its own column, plus the upkeep only this line uses. Track: the fastest vehicle's top speed, the route by track or road type, and the length held back by curves, over-built, under-built and shared."
 good = [
   "Use is green from 70 %, yellow from 40 %, red below.",
   "Profit bar: income to the right, costs to the left (running, servicing, track and signals, stations, depots), faded where shared with other lines.",
@@ -580,7 +605,7 @@ good = [
 ]
 
 [[feature.costViews.figure]]
-caption = "The Lines tab of a save with trucks, trains, ships and planes, in the game and in the mod's Lines view."
+caption = "The Lines tab in two saves of one world with trucks, trains, ships and planes, so the rows differ: in the game, and in the mod's Lines view."
 [feature.costViews.figure.before]
 shot = "LE-17d-stock"
 alt = "The game's Lines tab: Name, Vehicles, Cargo, Load, Capacity, Utilization, Satisfaction, Frequency, Rate and Balance."
@@ -590,32 +615,40 @@ pins = [
 ]
 [feature.costViews.figure.after]
 shot = "LE-17d"
-alt = "The Lines tab in the mod's Lines view: view buttons at the top, Utilization as the load now plus a coloured bar, a profit bar beside Balance, and a Net column."
+alt = "The Lines tab in the mod's Lines view: the three view buttons in the Lines tab after its name, Utilization as the load now plus a coloured bar and last year's use, a profit bar before Balance, and a Net column."
 pins = [
-  { n = 1, x = 62.5, y = 6.8, text = "The three views: Lines, Costs and Track." },
-  { n = 2, x = 51.5, y = 13.5, text = "The load now, then last year's use as a bar: green, yellow or red." },
-  { n = 3, x = 78.6, y = 13.5, text = "The profit bar: income to the right, each cost to the left, the net as a line under it." },
-  { n = 4, x = 94.1, y = 12.3, text = "Net: the Balance less the line's share of upkeep." },
+  { n = 1, x = 8.0, y = 12.3, text = "The three views, in the Lines tab after its name: Lines, Costs and Track." },
+  { n = 2, x = 48.5, y = 12.5, text = "The load now, then last year's use as a bar: green, yellow or red." },
+  { n = 3, x = 83, y = 25.3, text = "The profit bar: income to the right, each cost to the left, the net as a line under it." },
+  { n = 4, x = 96, y = 12, text = "Net: the Balance less the line's share of upkeep." },
 ]
 
 [[feature.costViews.figure]]
 shot = "LE-17b"
 alt = "The Costs view: Income, Running, Servicing, Track, Stations, Depots, Net and Own Upkeep per line."
-caption = "The Costs view of another save."
+caption = "The Costs view, with the same lines as the Lines view above."
 pins = [
-  { n = 1, x = 30.6, y = 14.4, text = "Income and running costs a year." },
-  { n = 2, x = 56.5, y = 15.8, text = "The line's share of servicing, track, station and depot upkeep." },
-  { n = 3, x = 84.6, y = 13.9, text = "Net: what is left after every cost." },
+  { n = 1, x = 30.6, y = 16.6, text = "Income and running costs a year." },
+  { n = 2, x = 56.5, y = 16.6, text = "The line's share of servicing, track, station and depot upkeep." },
+  { n = 3, x = 84.6, y = 16.6, text = "Net: what is left after every cost." },
   { n = 4, x = 93.1, y = 29.7, text = "Own Upkeep: upkeep only this line uses, saved if you remove it." },
 ]
 
 [[feature.costViews.figure]]
 shot = "LE-17c"
 alt = "The Track view: Top Speed, a Route bar with its length, Curves, Over-built, Under-built and Shared per line."
-caption = "The Track view of the same save."
+caption = "The Track view of the same lines."
 pins = [
-  { n = 1, x = 24.5, y = 15.8, text = "The fastest vehicle's top speed." },
-  { n = 2, x = 32.5, y = 15.8, text = "The route by track or road type, and its length." },
-  { n = 3, x = 74.5, y = 86.6, text = "Under-built: 176.8 m of road slower than the line's vehicles, costing 9 s a round trip." },
-  { n = 4, x = 87.5, y = 15.8, text = "Shared: the length other lines use too, and how many lines (+2)." },
+  { n = 1, x = 26.0, y = 16.6, text = "The fastest vehicle's top speed." },
+  { n = 2, x = 39.7, y = 16.6, text = "The route by track or road type, and its length." },
+  { n = 3, x = 84.0, y = 61.7, text = "Under-built: 4.2 km of road slower than the line's vehicles, costing 88 s a round trip; faster road would give 21 % more trips." },
+  { n = 4, x = 88.0, y = 16.6, text = "Shared: the length other lines use too, and how many other lines (+4)." },
+]
+
+[[feature.costViews.figure]]
+shot = "LE-17e"
+alt = "The statistics window with the Vehicles tab open; in the Lines tab beside it the three view buttons show, the Track button lit."
+caption = "The Vehicles tab open: the view buttons stay in the Lines tab."
+pins = [
+  { n = 1, x = 8.0, y = 18.0, text = "The view buttons show from every tab, here with Track still picked. Picking one opens the Lines tab in that view." },
 ]
