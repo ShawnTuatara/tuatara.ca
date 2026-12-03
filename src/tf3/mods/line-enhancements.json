@@ -207,6 +207,20 @@
   ],
   "releases": [
     {
+      "version": "1.3",
+      "date": "2026-12-02",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Statistics - Cost Views: the Lines, Costs and Track view buttons sit in the Lines tab itself, after its name, so they show from every tab; picking one from another tab opens the Lines tab in that view."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Statistics - Cost Views: on a narrow window the Lines view no longer cuts off Utilization's last-year figure or the Capacity header, and line names show more; the Vehicles column is narrower to make the room."
+        }
+      ]
+    },
+    {
       "version": "1.2",
       "date": "2026-12-01",
       "items": [
@@ -277,14 +291,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "Changed",
-      "text": "Statistics - Cost Views: the Lines, Costs and Track view buttons sit in the Lines tab itself, after its name, so they show from every tab; picking one from another tab opens the Lines tab in that view."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Statistics - Cost Views: on a narrow window the Lines view no longer cuts off Utilization's last-year figure or the Capacity header, and line names show more; the Vehicles column is narrower to make the room."
-    }
-  ]
+  "upcoming": []
 }

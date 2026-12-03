@@ -67,6 +67,16 @@
   ],
   "releases": [
     {
+      "version": "1.2",
+      "date": "2026-12-02",
+      "items": [
+        {
+          "tag": "Fixed",
+          "text": "Statistics - Column Enhancements: on a narrow screen the Plots count and columns with three cargos are no longer cut off: columns take room from the name and spare space, cargos go two to a line where still needed, and at the narrowest the next plot try is left out and only the plot count shows."
+        }
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-01",
       "items": [
@@ -87,10 +97,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "Fixed",
-      "text": "Statistics - Column Enhancements: on a narrow screen the Plots count and columns with three cargos are no longer cut off: columns take room from the name and spare space, cargos go two to a line where still needed, and at the narrowest the next plot try is left out and only the plot count shows."
-    }
-  ]
+  "upcoming": []
 }

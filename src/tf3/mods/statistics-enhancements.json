@@ -117,6 +117,24 @@
   ],
   "releases": [
     {
+      "version": "1.2",
+      "date": "2026-12-02",
+      "items": [
+        {
+          "tag": "New",
+          "text": "Town - Column Enhancements: a Growth column after Population shows how fast each town grows with the town window's chevrons; sort by it, and point at them for the growth rate, what holds it back and the way to the next town level."
+        },
+        {
+          "tag": "Changed",
+          "text": "Vehicle - Column Enhancements: the Utilization, Satisfaction and Running Costs headers read \"Utilize\", \"Satisfy\" and \"Run Costs\", so they fit a narrow window; the full names show on hover."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Town - Column Enhancements: on a narrow screen the Population and Public and Private Transport figures are no longer cut off, and Demand and Supply show the cargos that fit, then \"+n\" with the rest on hover."
+        }
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-01",
       "items": [
@@ -157,18 +175,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "Town - Column Enhancements: a Growth column after Population shows how fast each town grows with the town window's chevrons; sort by it, and point at them for the growth rate, what holds it back and the way to the next town level."
-    },
-    {
-      "tag": "Changed",
-      "text": "Vehicle - Column Enhancements: the Utilization, Satisfaction and Running Costs headers read \"Utilize\", \"Satisfy\" and \"Run Costs\", so they fit a narrow window; the full names show on hover."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Town - Column Enhancements: on a narrow screen the Population and Public and Private Transport figures are no longer cut off, and Demand and Supply show the cargos that fit, then \"+n\" with the rest on hover."
-    }
-  ]
+  "upcoming": []
 }
