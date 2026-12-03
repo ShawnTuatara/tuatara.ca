@@ -141,9 +141,9 @@ pins = [
 shot = "SE-10"
 alt = "The Towns tab with the mod sorted by Growth: yellow chevrons first, then red ones; a tooltip on Higham Ferrers' chevrons: Growing, Growth Rate 60%, Supplies Mediocre, Town Authority Very Good, Earned Last Year 1,950, 46% Towards Small City."
 pins = [
-  { n = 1, x = 46.5, y = 3.5, text = "After Population: Growth, sorted fastest first, each town's chevrons in its growth colour." },
+  { n = 1, x = 55.8, y = 14.9, text = "Growth, after Population and sorted fastest first: each town's chevrons in its growth colour." },
   { n = 2, x = 77, y = 35.5, text = "Point at the chevrons: the growth rate, the Supplies and Town Authority ratings, last year's experience and the way to the next town size." },
-  { n = 3, x = 47, y = 95, text = "Red: a town that grows slowly, here Newhaven." },
+  { n = 3, x = 55.9, y = 93.5, text = "Red: a town that grows slowly, here Newhaven." },
 ]
 
 [feature.townCargoFilter]
