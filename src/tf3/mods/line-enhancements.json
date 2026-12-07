@@ -291,5 +291,14 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "Fixed",
+      "text": "Statistics - Cost Views: opening the statistics window could crash the game, most often soon after a new industry appeared on the map."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Destination - Cargo Names: Auto-Rename could crash the game in the same way while it looked up a stop's industries, warehouses and towns."
+    }
+  ]
 }

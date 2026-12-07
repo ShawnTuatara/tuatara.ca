@@ -81,5 +81,26 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "Supply Chain Planner: a Keep on Map pin beside Show on Map keeps the plan's arrows on the map after you close the planner, also in the Line Manager and while building, so the chain stays in view while you lay its stations and lines."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Cargo Flow Filters: the Producing filter could crash the game while it looked through the map's industries."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Warehouse Consumers and Suppliers: the card could crash the game while it looked through the map's industries, towns and warehouses."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Supply Chain Planner: the planner could crash the game while it looked through the map's towns and industries."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Cargo Flow Filters: no longer stops [Industry UI Enhanced](https://mod.io/g/transportfever3/m/industry-ui-enhanced) from drawing an industry's max footprint on the map (Warehouse Consumers and Suppliers and the Supply Chain Planner's Keep on Map neither)."
+    }
+  ]
 }

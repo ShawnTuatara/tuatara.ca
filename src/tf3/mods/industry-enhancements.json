@@ -97,5 +97,14 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "Fixed",
+      "text": "Worker Sources: opening an industry's Boosters card could crash the game while it looked through the map's towns."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Worker Sources: no longer stops [Industry UI Enhanced](https://mod.io/g/transportfever3/m/industry-ui-enhanced) from drawing an industry's max footprint on the map."
+    }
+  ]
 }

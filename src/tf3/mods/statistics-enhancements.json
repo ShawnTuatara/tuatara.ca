@@ -175,5 +175,18 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "Industry - Problem Marks: industries whose input stock has under 5% room left (a cargo delivered faster than it is used) get a mark in the Industries tab's Problems column, the cargo's fill, deliveries and use on hover."
+    },
+    {
+      "tag": "New",
+      "text": "Problem Buttons: the Industries button also turns red for them, with an Input Full tab in its box."
+    },
+    {
+      "tag": "New",
+      "text": "Problem Buttons: the Lines button turns red within seconds of a vehicle leaving a stop with cargo it couldn't unload there (no room at the warehouse, industry or town it goes to), long before the game's own Cargo Not Unloaded warning; the box's Not Unloaded tab lists the stop, the cargo and how much stayed aboard."
+    }
+  ]
 }
