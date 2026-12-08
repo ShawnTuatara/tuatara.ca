@@ -84,6 +84,8 @@ pins = [ … ]
 
 `python src/tf3/build.py --drafts --out <scratch dir>` must end without errors. `build-preview/` (`--drafts` without `--out`) is the local preview on port 8792.
 
+A new part of a feature (a button, a box tab, a mark, a new screen) also goes into the landing page's **Find it in the game** views in `site.toml` (`[[window]]` / `[[window.view]]`, several figures per view as `[[window.view.figure]]`): a pin, a pin text that still covers it, or a tab. The build only warns about a setting no view pins, not about a new part of one that is pinned (tf3-mods conventions §8b, step 3).
+
 ## Publish
 
 The Pages workflow uploads `site/` as committed; it doesn't build. After changing a TOML or a shot, run `python src/tf3/build.py` (no flags: writes `site/`) and commit `site/` with the sources, or the live pages keep the old text and images.

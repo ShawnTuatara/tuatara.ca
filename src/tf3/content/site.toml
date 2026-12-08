@@ -427,7 +427,7 @@ legend = "below"
 pins = [
   { n = 1, x = 2.3, y = 43.3, mod = "statistics-enhancements", feature = "rankColumn", area = { x = 2.5, y = 22.9, w = 5, h = 77.1 }, text = "Rank: each row's place in the current order; rows that tie share a place. Every tab has it." },
   { n = 2, x = 31.5, y = 25.5, mod = "statistics-enhancements", features = ["largestFirst", "scrollToTop"], area = { x = 34.5, y = 15.3, w = 3.7, h = 17.8 }, text = "The first click on a header sorts largest first (names A to Z) and shows the table from its first row." },
-  { n = 3, x = 37.6, y = 52.2, mod = "statistics-enhancements", feature = "industryProblemMarks", area = { x = 35, y = 30.6, w = 5, h = 69.4 }, text = "Problems: industries blocked from expanding, or destroying cargo they ship too slowly. Click a mark to open the industry." },
+  { n = 3, x = 37.6, y = 52.2, mod = "statistics-enhancements", feature = "industryProblemMarks", area = { x = 35, y = 30.6, w = 5, h = 69.4 }, text = "Problems: industries blocked from expanding, destroying cargo they ship too slowly, or with an input stock nearly full. Click a mark to open the industry." },
   { n = 4, x = 44, y = 25.5, mod = "industry-enhancements", feature = "industryColumns", area = { x = 40.5, y = 20.4, w = 12.5, h = 79.6 }, text = "Plots: built of the most allowed, then the next try to grow." },
   { n = 5, x = 62, y = 52.2, mod = "industry-enhancements", feature = "industryColumns", area = { x = 52, y = 20.4, w = 30, h = 79.6 }, text = "Recipe In and Recipe Out: each cargo a year at the recipe's base rate." },
   { n = 6, x = 90.5, y = 43.3, mod = "industry-enhancements", feature = "industryColumns", area = { x = 88, y = 20.4, w = 12, h = 79.6 }, text = "Workload, with the boosts on now in green." },
@@ -629,6 +629,8 @@ pins = [
 
 [[window.view]]
 tab = "Statistics Buttons"
+
+[[window.view.figure]]
 shot = "statistics-enhancements/SE-08-towns"
 alt = "Five red statistics buttons in the game bar, the pointer on Towns, and a box above them listing towns with a problem notification"
 caption = "The statistics buttons, the pointer on the Towns button."
@@ -636,6 +638,15 @@ pins = [
   { n = 1, x = 66, y = 73.7, mod = "statistics-enhancements", feature = "problemButtons", text = "Red: that table has something to look at, here Vehicles, Stations, Warehouses, Towns and Industries." },
   { n = 2, x = 91, y = 46, mod = "statistics-enhancements", feature = "problemButtons", text = "Rest the pointer on a red button: a box lists what is wrong, with the notification's type." },
   { n = 3, x = 14.5, y = 46, mod = "statistics-enhancements", feature = "problemButtons", text = "The pin before a name looks at it on the map; click the name to open its window." },
+]
+
+[[window.view.figure]]
+shot = "statistics-enhancements/SE-08-lines-unload"
+alt = "The Lines box with its Not Unloaded tab: Petworth Steel Mill's stop, coal, 16 left aboard, and a second stop in Bournemouth."
+caption = "The Lines button's box, on its Not Unloaded tab."
+pins = [
+  { n = 1, x = 50, y = 23, mod = "statistics-enhancements", feature = "problemButtons", text = "Not Unloaded: a vehicle left a stop with cargo aboard that the stop had no room to take; the Lines button turns red within seconds." },
+  { n = 2, x = 95.5, y = 47, mod = "statistics-enhancements", feature = "problemButtons", text = "How much stayed aboard: all 16 of the coal, past Petworth Steel Mill." },
 ]
 
 [[window]]
@@ -681,6 +692,8 @@ pins = [
 
 [[window.view]]
 tab = "Supply Chain Planner"
+
+[[window.view.figure]]
 shot = "cargo-enhancements/CE-08b"
 alt = "The supply chain planner for a livestock farm: grain suppliers at the left, the farm in the middle, meat and wool takers at the right, the planned legs below"
 caption = "The supply chain planner, opened from its button or a Supply Chains card: a livestock farm needs grain and makes meat and wool."
@@ -690,6 +703,14 @@ pins = [
   { n = 2, x = 23.2, y = 24, mod = "cargo-enhancements", feature = "supplyChainPlanner", text = "Who makes grain, nearest first; the picked supplier in blue, your line serving it in green." },
   { n = 3, x = 83.2, y = 38.5, mod = "cargo-enhancements", feature = "supplyChainPlanner", text = "Who takes the meat: a town 2.1 km away, picked and already served by your line." },
   { n = 4, x = 79.6, y = 73, mod = "cargo-enhancements", feature = "supplyChainPlanner", text = "The planned legs with distance, lines and balance, and what holds the chain back." },
+]
+
+[[window.view.figure]]
+shot = "cargo-enhancements/CE-08e-toolbar"
+alt = "The planner's toolbar with a pin button between Show on Map and the question mark."
+caption = "The planner's toolbar."
+pins = [
+  { n = 1, x = 90.3, y = 50, mod = "cargo-enhancements", feature = "supplyChainPlanner", text = "Keep on Map: the plan's arrows stay on the map after you close the planner, also in the Line Manager and while building." },
 ]
 
 [[window.view]]
@@ -772,6 +793,18 @@ pins = [
   { n = 1, x = 55.5, y = 32, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The walk from the station along the road, green once it reaches the industry's gate." },
   { n = 2, x = 63.3, y = 12.2, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The industry's gate, blue where workers can walk to it." },
   { n = 3, x = 79.5, y = 50.2, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The tooltip: the gate's walk against how far workers will walk." },
+]
+
+[[window.view]]
+tab = "Configure"
+shot = "station-enhancements/STE-02"
+alt = "A built station in Configure with the Side Entrance pointed at: the walk to the oil well is green and the tooltip names the oil well with the walk to its gate"
+caption = "Configure on a built station, the pointer on a module."
+legend = "below"
+pins = [
+  { n = 1, x = 37.5, y = 37, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The module you point at in Configure." },
+  { n = 2, x = 57.5, y = 53.3, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The walk as it would be with this change: green, it reaches the gate." },
+  { n = 3, x = 79.5, y = 37.8, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The tooltip: the gate's walk against how far workers walk with this change." },
 ]
 
 [[window.view]]
