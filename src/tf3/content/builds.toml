@@ -10,7 +10,7 @@
 title = "Game builds and the mods"
 lead = """Every build of Transport Fever 3 that Urban Games released, newest first, and what it did to the mods: game features that replaced a mod's feature or overlap it, changes that need a mod update, and whether the game bugs the bug-fix mods work around are fixed yet."""
 description = "Transport Fever 3 game builds and the tuatara mods: which game features replaced or overlap a mod feature, and which game bugs are fixed."
-updated = "2026-12-07"
+updated = "2026-12-08"
 publish = false
 after = """Found by comparing the game's own scripts from one build to the next, and by playing on it. Where a build hasn't been played with the mods yet, the page says so."""
 
@@ -23,7 +23,7 @@ date = "2026-12-03"
 branch = "preview"
 summary = """On Steam's preview branch (Transport Fever 3 → Properties → Betas → **preview**); 40456 came the same day with two crash fixes for mods. The stop window's cargo settings were rebuilt and the station window can now move lines between terminals.
 
-Checked against the game's scripts, and played with all the mods on 40456 on 7 December: every mod loaded and ran with no errors in the game's log."""
+Checked against the game's scripts, and played with all the mods on 40456 on 7 December: every mod loaded and ran with no errors in the game's log. Four features had stopped without an error; they were fixed and tried on 40456 on 8 December (below)."""
 
 [[build.change]]
 kind = "overlap"
@@ -78,6 +78,27 @@ pins = [
   { n = 1, x = 86, y = 21, text = "Cargo Load Configuration: which cargos the stop loads." },
   { n = 2, x = 50, y = 35.8, text = "Planned Vehicle Load at Departure: the fill level per cargo, the figure Distribute Delivery set in the old Load card. Its button has no place here yet." },
 ]
+
+[[build.change]]
+kind = "update"
+links = [
+  { mod = "town-enhancements", feature = "bulldozerBuildingType" },
+  { mod = "town-enhancements", feature = "unreachedHomes" },
+  { mod = "station-enhancements", feature = "passengerWalkingDistance" },
+]
+game = "Construction tools: the extra lines in a tool's tooltip now come from a script the game runs on its own, apart from the windows. A street stop's preview no longer says where the stop goes."
+text = """On this build these features showed nothing while bulldozing, placing a stop or station, or changing a station's modules, and the game's log had no error. Bulldozer Building Type lost its line; Unreached Homes its line and map markers; Passenger Walking Distance its walk lines and tooltip lines.
+
+All three work again on 40456 (tried with the bulldozer, bus stops, a bus station and a station's modules). A street stop's place now comes from the pointer, snapped to the street, and its circle matches the game's. While a station's modules are changed, a hovered module's walk stays as long as it is hovered."""
+answer = "Fixed before the mods' first release."
+
+[[build.change]]
+kind = "update"
+mod = "line-enhancements"
+feature = "vehicleStatus"
+game = "Vehicle pictures: pointing at a vehicle's picture shows its model name."
+text = """Vehicle Load and Status puts a vehicle's details on its picture, in the Line Manager's vehicle list and the line window's Vehicles card: line, model, speed, power, weight, age, condition, costs and last year. On this build the game's model-name tooltip covered them. The details show again on 40456, the model name among them."""
+answer = "Fixed in the next update (the mod page's Upcoming)."
 
 [[build.change]]
 kind = "overlap"
