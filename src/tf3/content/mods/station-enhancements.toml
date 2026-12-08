@@ -39,6 +39,23 @@ pins = [
   { n = 4, x = 45, y = 52.7, text = "The station's catchment circle: it has to hold the industry for workers to come." },
 ]
 
+[[feature.passengerWalkingDistance.figure]]
+caption = "Configure on a built station near Wooler Oil Well, before and while pointing at the Side Entrance."
+[feature.passengerWalkingDistance.figure.before]
+shot = "STE-02-before"
+alt = "A built station in Configure: the walk along the road to the oil well is yellow."
+pins = [
+  { n = 1, x = 52.5, y = 44.4, text = "The walk from the built station: yellow, it doesn't reach the oil well's gate." },
+]
+[feature.passengerWalkingDistance.figure.after]
+shot = "STE-02"
+alt = "The same station with the Side Entrance pointed at: the walk is green and the tooltip names the oil well with the walk to its gate."
+pins = [
+  { n = 1, x = 37.5, y = 37, text = "The module you point at in Configure." },
+  { n = 2, x = 57.5, y = 53.3, text = "The walk as it would be with this change: green, it reaches the gate." },
+  { n = 3, x = 79.5, y = 37.8, text = "The gate is 261 m from the station's edge, within the 306 m workers walk with this change." },
+]
+
 [feature.catchmentCircles]
 where = ["placing-stops"]
 why = "The game draws the circles of existing stops as faint outlines, and some stronger than others. It is hard to see what your stops already cover and what the new one adds."
