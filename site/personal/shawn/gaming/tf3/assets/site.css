@@ -192,6 +192,8 @@ a.badge.live:hover { background: #5fd62a; color: var(--base-very-dark); }
 .draft-note { margin: 16px 0 0; background: repeating-linear-gradient(45deg, var(--base-dark), var(--base-dark) 10px, var(--base-dark-medium) 10px, var(--base-dark-medium) 20px); border: 1px solid var(--warning); border-radius: var(--radius-card); padding: 8px 14px; font-size: .88rem; color: var(--text-2); }
 /* The column is as wide as a comfortable line of text (about 85 characters), so the text fills each card. */
 .prose { max-width: 880px; }
+/* a research page's sections as wide as its "On this page" box above them (user, 2026-12-07) */
+.prose.wide { max-width: none; }
 .prose .window p, .prose .window li { color: var(--text-2); }
 .prose .window ol, .prose .window ul { padding-left: 1.3em; }
 .prose .window { scroll-margin-top: 72px; }
