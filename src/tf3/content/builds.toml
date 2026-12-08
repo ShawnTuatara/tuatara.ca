@@ -23,7 +23,7 @@ date = "2026-12-03"
 branch = "preview"
 summary = """On Steam's preview branch (Transport Fever 3 → Properties → Betas → **preview**); 40456 came the same day with two crash fixes for mods. The stop window's cargo settings were rebuilt and the station window can now move lines between terminals.
 
-Checked against the game's scripts; the mods haven't been played on this build yet."""
+Checked against the game's scripts, and played with all the mods on 40456 on 7 December: every mod loaded and ran with no errors in the game's log."""
 
 [[build.change]]
 kind = "overlap"
@@ -46,7 +46,12 @@ pins = [
 ]
 [build.change.figure.after]
 shot = "GB-40454-01"
-pending = "Station window on 40454, Terminals card: a line being dragged by its new handle onto another terminal."
+alt = "The station window's Terminals card on 40456: the line Foshan Warehouse - Fuel dragged from terminal 2 over terminal 1, which is outlined in blue."
+pins = [
+  { n = 1, x = 6.4, y = 47.2, area = { x = 6.4, y = 46.0, w = 51.4, h = 2.4 }, text = "Point at a line in the Terminals card and a grip shows at its left: drag it from there." },
+  { n = 2, x = 54, y = 37.7, area = { x = 48.4, y = 36.3, w = 51.3, h = 2.6 }, text = "The line being dragged." },
+  { n = 3, x = 92, y = 33, area = { x = 4.2, y = 27.8, w = 91.8, h = 13.6 }, text = "The terminal under it lights up. Let go and the line's stop at this station uses that terminal as its preferred one; its alternatives stay as they were." },
+]
 
 [[build.change]]
 kind = "update"
@@ -68,7 +73,11 @@ pins = [
 ]
 [build.change.figure.after]
 shot = "GB-40454-02"
-pending = "The same stop's window on 40454: Cargo Load Configuration and Planned Vehicle Load at Departure."
+alt = "The window of the first stop of the line Lahore - Delivery Fuel on 40456: Cargo Load Configuration, Planned Vehicle Load at Departure with Fuel at 100 %, Departure Configuration and Advanced Options."
+pins = [
+  { n = 1, x = 86, y = 21, text = "Cargo Load Configuration: which cargos the stop loads." },
+  { n = 2, x = 50, y = 35.8, text = "Planned Vehicle Load at Departure: the fill level per cargo, the figure Distribute Delivery set in the old Load card. Its button has no place here yet." },
+]
 
 [[build.change]]
 kind = "overlap"
@@ -88,13 +97,13 @@ pending = "The game's blocked-warehouse warning, when one comes up in play."
 kind = "related"
 mod = "statistics-enhancements"
 feature = "problemButtons"
-game = "Line Manager: the number of lines with problems shows beside its problem filter. Line notices are now split into warnings and problems."
+game = "Line Manager: the number of lines with problems moved from the select-all box to the problem filter. Line notices are now split into warnings and problems."
 text = """Problem Buttons turns the game bar's statistics buttons red and lists everything behind them, for lines, stations, vehicles, towns, industries and warehouses; the game's new count is for lines in the Line Manager. Since only a line whose vehicles find no path still counts as a problem (most other line notices became warnings), the Lines button turns red less often, like the game's own Problems column."""
 answer = "No change needed."
 
 [[build.change.figure]]
 shot = "GB-40454-04"
-pending = "Line Manager on 40454: the problem count beside the problem filter."
+pending = "Line Manager on 40454 with a line problem: the count on the problem filter (it shows only while a line has a problem)."
 
 [[build.change]]
 kind = "related"
@@ -102,13 +111,17 @@ links = [
   { mod = "statistics-enhancements", feature = "townCargoColumns" },
   { mod = "industry-enhancements", feature = "industryColumns" },
 ]
-game = "Statistics window: its tables can be maximised and pinned."
-text = """Several columns of Statistics and Industry Enhancements fit themselves to the table's width. They haven't been tried in a maximised or pinned window yet."""
-answer = "To check in play."
+game = "Statistics window: it can be moved now. Once moved it can be resized and pinned, so it stays open; Expand and Shrink are hidden then. It is never wider than 1800."
+text = """Several columns of Statistics and Industry Enhancements fit themselves to the table's width. In a moved window the Towns tab's columns fit (40456); a resized window and the Industries tab are still to try."""
+answer = "No change so far; resizing still to check."
 
 [[build.change.figure]]
 shot = "GB-40454-05"
-pending = "Statistics window on 40454: the new maximise and pin buttons, with Town - Column Enhancements in a maximised window."
+alt = "The statistics window on 40456, moved up from its place over the game bar, with the Towns tab and Town - Column Enhancements' Demand and Supply columns; a pin button sits left of the close button."
+pins = [
+  { n = 1, x = 55, y = 5, text = "Drag the window by its tab row to move it. A moved window can be resized at its edges." },
+  { n = 2, x = 96.9, y = 5, text = "The pin, shown once the window has been moved. Pinned, the window stays open; it is pinned as soon as it moves." },
+]
 
 [[build.bug]]
 bug = "Comfort bar shows a locomotive-hauled train as badly worn"
@@ -146,7 +159,7 @@ bug = "Game speed lowered to 3× never goes back to 4×"
 mod = "tuatara_bugfix_game_speed"
 mod_name = "Bug Fix - Game Speed Drop"
 state = "still"
-text = "The game's speed code is unchanged."
+text = "The game's speed code is unchanged, and on 40456 the fix had to raise the speed back after the game lowered it."
 
 [[build.bug]]
 bug = "Maintenance station window crashes on a vehicle that no longer exists"
@@ -164,6 +177,7 @@ modding = [
   "`ContentCard` takes `extraChildrenTitle` (widgets in the title row); text views take `useUnicodeCompatibilityFont` for player text.",
   "`town_util.getTownState` and `getGrowthLevelMult` are deprecated shims: use `findTownState` and `getGrowthLevel`. Town ratings are cached.",
   "Vehicle picture image views take `mouseTransparent` from their data (was always on), so the picture's new model-name tooltip can cover a tooltip set around it.",
+  "The statistics window is `movable`; once moved it gets the class `detached` and becomes `resizable` and `pinnable` (pinned at once), and its close fires the react event `closeStatisticsWindow`.",
 ]
 
 # ------------------------------------------------------------------ 40444
