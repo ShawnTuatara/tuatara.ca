@@ -119,7 +119,7 @@ alt = "The Assign Lines window in grid view: lines as rows, terminals 1 to 4 as 
 caption = "Loughton Station, the station in the first picture, in the grid view."
 pins = [
   { n = 1, x = 96.5, y = 47.5, text = "Corner flags: green made for the line's cargo, yellow other cargo (slower), red unreachable." },
-  { n = 2, x = 64.5, y = 52.7, text = "Grain 1 prefers terminal 3 (its colour), has terminal 2 as an alternative (grey) and doesn't use terminal 4 (✕)." },
+  { n = 2, x = 67.5, y = 70.7, text = "Petworth Steel to Colchester Port prefers terminal 3 (its colour), has terminal 2 as an alternative (grey) and doesn't use terminal 4 (✕)." },
   { n = 3, x = 88, y = 91.5, text = "Left-click a cell to make it preferred, right-click to add or remove an alternative." },
 ]
 
@@ -172,12 +172,12 @@ pins = [
 
 [[feature.stopWaiting.figure]]
 shot = "LE-LM-4"
-alt = "The Line Manager on a two-stop fish delivery line with the Figures view on: a pickup stop showing a stock of 11/500, and a delivery stop showing 38/128 and how many buildings are empty."
-caption = "A fish delivery line from a warehouse to a town's stops."
+alt = "The Line Manager on a four-stop fuel delivery line with the Figures view on: the first stop showing a stock of 144/500, and delivery stops showing their fill and how many buildings are empty."
+caption = "A fuel delivery line with the Figures view on its stops."
 pins = [
-  { n = 1, x = 76.5, y = 77.9, text = "This stop loads from stocks: 16 of 500 in reach, 2.7 vehicle loads, 179 coming in a year." },
-  { n = 2, x = 58, y = 83, text = "The delivery stop: the buildings in reach hold 37 fish of the 128 they can take." },
-  { n = 3, x = 77, y = 83, text = "38 of the 60 buildings in reach that take fish are empty." },
+  { n = 1, x = 76.5, y = 77.9, text = "This stop loads from stocks: 144 of 500 in reach, 12 vehicle loads, 320 coming in a year." },
+  { n = 2, x = 43.5, y = 80.2, text = "A delivery stop: the buildings in reach hold 12 fuel of the 62 they can take." },
+  { n = 3, x = 81.5, y = 80.2, text = "34 of the 43 buildings in reach that take fuel are empty." },
 ]
 
 [feature.passengerToggle]
@@ -236,20 +236,20 @@ pins = [
 ]
 
 [[feature.vehicleStatus.figure]]
-caption = "A stagecoach line with six vehicles that have gone round the line: the game's list shows names, the mod's what each vehicle carries."
+caption = "A fuel line with three tankers that have gone round the line: the game's list shows names, the mod's what each vehicle carries."
 [feature.vehicleStatus.figure.before]
 shot = "LE-LM-1-stock"
 alt = "The game's Line Manager: the vehicle list shows a line colour, a name and a picture per vehicle."
 pins = [
-  { n = 1, x = 36, y = 40.1, text = "The game lists each vehicle by name." },
+  { n = 1, x = 44, y = 38.3, text = "The game lists each vehicle by name." },
 ]
 [feature.vehicleStatus.figure.after]
 shot = "LE-LM-1"
 alt = "The Line Manager with the mod: each vehicle row shows its load, fullest departure, average fill and status."
 pins = [
-  { n = 1, x = 20.5, y = 40.5, text = "2/6: the load now." },
+  { n = 1, x = 15.9, y = 46, text = "12/12: the load now." },
   { n = 2, x = 29.9, y = 46.0, text = "100% (1): the fullest of its last 20 departures, from stop 1." },
-  { n = 3, x = 41.8, y = 46.0, text = "88%: its average fill when leaving a stop." },
+  { n = 3, x = 41.8, y = 46.0, text = "50%: its average fill when leaving a stop." },
 ]
 
 [[feature.vehicleStatus.figure]]
@@ -278,11 +278,11 @@ good = [
 [[feature.vehiclesNeeded.figure]]
 shot = "LE-LM-2"
 alt = "The Line Manager with the Vehicles Needed card open under the vehicle list: Enough vehicles, the queue at the busiest stop, and a what-if table for one more vehicle."
-caption = "A stagecoach line with six vehicles, the card opened and one vehicle added in the what-if."
+caption = "A bus line with eight vehicles, the card opened and one vehicle added in the what-if."
 pins = [
-  { n = 1, x = 71.7, y = 55.7, text = "Enough vehicles: 125 seats a year cover the 97 passengers arriving at the busiest stop." },
-  { n = 2, x = 58.5, y = 58.2, text = "The queue at Alexander Road, 11, would be gone in under half a year." },
-  { n = 3, x = 66.7, y = 60.5, text = "One vehicle fewer would still keep up and clear the queues within 3 years." },
+  { n = 1, x = 71.7, y = 55.7, text = "Enough vehicles: 352 seats a year cover the 317 passengers arriving at the busiest stop." },
+  { n = 2, x = 58.5, y = 58.2, text = "The queue at Stop #30, 42 passengers, would be gone in about 1.2 years." },
+  { n = 3, x = 75.5, y = 60.3, text = "Arrivals are measured over 0.4 game years so far; the card answers once a quarter of a year is measured." },
   { n = 4, x = 35, y = 66.7, text = "What if: add or remove vehicles of the line's model." },
   { n = 5, x = 73, y = 69.3, text = "Now against one more: interval, seats, each stop's queue, use and running costs." },
 ]
@@ -499,8 +499,8 @@ pins = [
 shot = "LE-16-window"
 alt = "The line window with the mod: a Verdict card after Basics, the Vehicles card with Load, Fullest, Avg and Status columns, a Timing card, and Manage Line with the Line Manager icon."
 pins = [
-  { n = 1, x = 22, y = 23, text = "Verdict: Unprofitable, losing $314,570 a year once all upkeep is counted." },
-  { n = 2, x = 72, y = 71, text = "Vehicles: load, fullest departure, average and status (Vehicle Load and Status)." },
+  { n = 1, x = 22, y = 23, text = "Verdict: Unprofitable, losing $317,719 a year once all upkeep is counted." },
+  { n = 2, x = 77.5, y = 71.9, text = "Vehicles: load, fullest departure, average and status (Vehicle Load and Status)." },
   { n = 3, x = 22, y = 83.5, text = "Timing (Line Timing), still measuring here." },
   { n = 4, x = 35, y = 97, text = "Manage Line with the Line Manager icon (Manage Line Buttons)." },
 ]
@@ -538,13 +538,13 @@ good = [
 
 [[feature.lineTiming.figure]]
 shot = "LE-LW-1"
-alt = "A ship line's window: Basics, To-Do, Verdict, Transported, Vehicles and the Timing card with normal loop 12:18, loop now 13:10, one every 6:35, and four delay findings."
-caption = "A fish line with two ships."
+alt = "A bus line's window: Basics, Verdict, Transported, Vehicles and the Timing card with loop now 7:20, one every 2:27 and three delay findings."
+caption = "A bus line that has not yet measured its normal loop."
 pins = [
-  { n = 1, x = 24, y = 72.7, text = "Normal loop: 12:18 on the fastest trips." },
-  { n = 2, x = 52, y = 72.7, text = "Loop now: 13:10, 7 % slower, so yellow." },
-  { n = 3, x = 82, y = 72.7, text = "One every 6:35, against 6:09 normally." },
-  { n = 4, x = 3.7, y = 81, text = "What slows the line, worst first: spacing waits at the fishing grounds cost 0:16 a loop, 0.04 ships." },
+  { n = 1, x = 21, y = 69, text = "Normal loop: -- while it is still measuring; it shows once each vehicle has gone round a few times." },
+  { n = 2, x = 50, y = 69, text = "Loop now: 7:20 on the latest trips; it turns green, yellow or red once there is a normal loop to compare." },
+  { n = 3, x = 76.5, y = 69, text = "One every 2:27: a bus leaves the first stop that often." },
+  { n = 4, x = 92, y = 80.2, text = "What slows the line, worst first: traffic on the way to Stop #54 costs 0.14 vehicles." },
 ]
 
 [[feature.lineTiming.figure]]
@@ -610,8 +610,8 @@ caption = "The Lines tab in two saves of one world with trucks, trains, ships an
 shot = "LE-17d-stock"
 alt = "The game's Lines tab: Name, Vehicles, Cargo, Load, Capacity, Utilization, Satisfaction, Frequency, Rate and Balance."
 pins = [
-  { n = 1, x = 64.5, y = 6.8, text = "Utilization: the load right now." },
-  { n = 2, x = 94.5, y = 6.8, text = "Balance: income less the vehicles' running costs, without upkeep." },
+  { n = 1, x = 71.9, y = 15.1, text = "Utilization: the load right now." },
+  { n = 2, x = 93.1, y = 15.1, text = "Balance: income less the vehicles' running costs, without upkeep." },
 ]
 [feature.costViews.figure.after]
 shot = "LE-17d"

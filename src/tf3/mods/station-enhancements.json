@@ -1,0 +1,40 @@
+{
+  "modid": "tuatara_station_enhancements",
+  "name": "Station Enhancements",
+  "summary": "See whether a station will bring an industry its workers before you build it",
+  "description": "Know before you build. While you place a station or change its hall, the walk from it is marked and every nearby industry's gate is pinned, so you see whether its workers will actually come.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/station-enhancements/",
+  "params": [
+    {
+      "key": "passengerWalkingDistance",
+      "name": "Passenger Walking Distance",
+      "tooltip": "Placing a station or stop, or changing a station's modules, marks the walk from it\n(yellow, green once it reaches a nearby industry's gate) and names each gate's walk.\nWorkers come when its circle covers the industry and that walk is short enough;\nfor a cargo-only station, as if it took passengers later.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
+      "key": "catchmentCircles",
+      "name": "Catchment Circles",
+      "tooltip": "Placing a station or stop draws every station's catchment circle with a strong outline\nand a light fill, all alike, so you see what existing stops cover and what the new one adds.\nPassenger circles, or cargo circles for a cargo-only station.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
+      "key": "logging",
+      "name": "Logging",
+      "tooltip": "Writes the mod's messages to the game log (stdout.txt), for bug reports.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "Off"
+    }
+  ],
+  "releases": [],
+  "upcoming": []
+}

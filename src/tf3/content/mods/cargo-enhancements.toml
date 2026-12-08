@@ -234,6 +234,7 @@ good = [
   "Pick several suppliers for one input and its need is shared over them, nearest first. Each card's bar shows where the need is met.",
   "Raw producers show their plots and their chance to grow. A chain stops one step past a booster.",
   "The ? button explains the colours. Plans are kept for the session.",
+  "The pin button next to Show on Map keeps the plan's arrows on the map after you close the planner, also in the Line Manager, the construction menu and most windows. It is off each time you start the game.",
   "A button beside the Data Layers button at the top left opens and closes the planner, back on the town or industry you last planned for with its plan as you left it, so you can close it, build part of the chain and open it again. Before anything is planned it opens empty: pick a town or an industry in its toolbar.",
 ]
 
@@ -255,4 +256,29 @@ pins = [
   { n = 3, x = 23.4, y = 36, text = "Raw producers show their plots: 8 of 20 built here, and 85 a year once all are built." },
   { n = 4, x = 83.2, y = 38.5, text = "Who takes the meat: the town of Frodsham, 2.1 km away, is picked and already served by your line." },
   { n = 5, x = 79.6, y = 73, text = "The planned legs with distance, lines and balance, and a summary of what holds the chain back." },
+]
+
+[[feature.supplyChainPlanner.figure]]
+shot = "CE-08e-toolbar"
+alt = "The planner's toolbar with a pin button between Show on Map and the question mark."
+caption = "Pin the arrows with the button next to Show on Map. It starts unpinned each time you start the game."
+pins = [
+  { n = 1, x = 90.3, y = 50, text = "Keeps the planned chain's arrows on the map after the planner is closed." },
+]
+
+[[feature.supplyChainPlanner.figure]]
+shot = "CE-08e-map"
+alt = "The map with the planner closed and the chain's blue arrows still drawn from the steel mill to its suppliers and consumers."
+caption = "With the planner closed, the pinned chain stays on the map."
+pins = [
+  { n = 1, x = 76.5, y = 20, text = "The planned chain's arrows, still drawn with the planner closed." },
+]
+
+[[feature.supplyChainPlanner.figure]]
+shot = "CE-08e-tool"
+alt = "The Line Manager open over the map while the pinned chain's arrows are still drawn."
+caption = "The arrows also stay while you work in the Line Manager, the construction menu and most windows, so you can build lines along a chain."
+pins = [
+  { n = 1, x = 12, y = 36, text = "The Line Manager, open as usual." },
+  { n = 2, x = 74, y = 46, text = "The pinned chain stays on the map beside it." },
 ]

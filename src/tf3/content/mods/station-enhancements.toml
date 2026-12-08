@@ -1,0 +1,61 @@
+modid = "tuatara_station_enhancements"
+group = "enhancements"
+order = 10
+status = "soon"
+publish = false
+card = "The walk from a station you place to nearby industries, and every catchment circle drawn alike."
+lead = "When an industry gets no workers, the game only hints \"Connect this location with public transport\" and names no cause. This mod shows what a new station or stop reaches while you place it: the walk to each nearby industry's gate, and every station's catchment circle drawn strong and alike."
+description = "Station Enhancements for Transport Fever 3: shows the walk from a station or stop you place to nearby industries' gates, and draws every station's catchment circle with the same strong outline."
+compat = "Works with any map and any other mod. Everything is drawn only while you place a station or stop or change a station's modules, and nothing is saved in your game."
+
+[feature.passengerWalkingDistance]
+where = ["placing-stops"]
+why = "A station's catchment circle decides what it reaches, but workers still have to walk to an industry's gate. The game doesn't show that walk, and an industry with no workers only gets a hint to connect it with public transport."
+what = """
+While you place a station or stop, the walk from it is drawn along the roads: yellow while it doesn't reach an industry's gate, green once it does. Each nearby industry's gate is pinned, blue where workers can walk to it and red where they can't, and the tooltip adds a line per industry: the walk to its gate against how far workers will walk.
+
+The same shows for a built station while you change its modules in Configure.
+"""
+how = [
+  "Pick a station or stop in the construction menu and move it over the map.",
+  "Read the tooltip: it names each industry the circle reaches and the walk to its gate.",
+  "Move the station until the strip turns green and the gate's pin turns blue.",
+]
+good = [
+  "The walk is measured from the station's edge, as the game measures it.",
+  "Workers walk up to about 1.8 times the catchment radius to a gate; the mod uses 1.75, so green is a sure thing.",
+  "An industry counts only when the catchment circle reaches it as well as the walk to its gate.",
+  "Plots of farms and other raw producers are left out.",
+]
+
+[[feature.passengerWalkingDistance.figure]]
+shot = "STE-01"
+alt = "A train station being placed south-west of Wooler Oil Well: a green strip along the road to the oil well, a blue pin at its gate and a tooltip with the gate's walk."
+caption = "A station being placed next to Wooler Oil Well."
+pins = [
+  { n = 1, x = 55.5, y = 32, text = "The walk from the station along the road, green because it reaches the oil well's gate." },
+  { n = 2, x = 63.3, y = 12.2, text = "The industry's gate, blue: workers can walk here." },
+  { n = 3, x = 78, y = 50.2, text = "The gate is 257 m from the station's edge, and workers walk up to 263 m." },
+  { n = 4, x = 45, y = 52.7, text = "The station's catchment circle: it has to hold the industry for workers to come." },
+]
+
+[feature.catchmentCircles]
+where = ["placing-stops"]
+why = "The game draws the circles of existing stops as faint outlines, and some stronger than others. It is hard to see what your stops already cover and what the new one adds."
+what = "While you place a station or stop, every station's catchment circle is drawn with the same strong outline and a light fill: passenger circles for a passenger stop, cargo circles for a cargo-only one."
+
+[[feature.catchmentCircles.figure]]
+caption = "Placing a bus stop in a town with several stops, in the game and with the mod."
+[feature.catchmentCircles.figure.before]
+shot = "STE-03-stock"
+alt = "A bus stop being placed in Winterton: the catchment circles of the existing stops show only as faint outlines."
+pins = [
+  { n = 1, x = 76.5, y = 50.7, text = "The game draws existing stops' circles as barely visible outlines." },
+]
+[feature.catchmentCircles.figure.after]
+shot = "STE-03"
+alt = "The same placement with the mod: every stop's circle has a strong outline and a light fill."
+pins = [
+  { n = 1, x = 72, y = 49, text = "Every stop's circle, drawn strong and alike." },
+  { n = 2, x = 75, y = 70, text = "The circles overlap where stops cover the same homes." },
+]

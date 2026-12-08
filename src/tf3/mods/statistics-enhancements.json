@@ -87,7 +87,7 @@
     {
       "key": "industryProblemMarks",
       "name": "Industry - Problem Marks",
-      "tooltip": "The statistics Industries tab's Problems column marks industries blocked from further expansion and industries destroying cargo they ship too slowly (some shipped and some destroyed in the last year, the output stock full in the last two months; a cargo nobody picks up doesn't count); click a mark to open the industry.",
+      "tooltip": "The statistics Industries tab's Problems column marks industries blocked from further expansion, industries destroying cargo they ship too slowly (some shipped and some destroyed in the last year, the output stock full in the last two months; a cargo nobody picks up doesn't count) and industries getting an input cargo faster than they use it (its input stock under 5% room left); click a mark to open the industry.",
       "values": [
         "Off",
         "On"
@@ -97,7 +97,7 @@
     {
       "key": "problemButtons",
       "name": "Problem Buttons",
-      "tooltip": "The game bar's statistics buttons turn red while their table has a problem: a problem notification, a vehicle in very bad condition, a full maintenance pool while vehicles in its maintenance area go unmaintained and wear down, an overcrowded station, more passengers waiting for a line than all its vehicles seat, or many unhappy passengers at a station, a warehouse cargo at 85% of the room it has, an industry blocked from expanding, or an industry destroying cargo it ships too slowly. Point at a red button for a box listing them in columns, a tab per kind; click a name to open its window, its pin to look at it.",
+      "tooltip": "The game bar's statistics buttons turn red while their table has a problem: a problem notification, a line whose vehicle left a stop with cargo still aboard it couldn't unload there (no room where it goes), a vehicle in very bad condition, a full maintenance pool while vehicles in its maintenance area go unmaintained and wear down, an overcrowded station, more passengers waiting for a line than all its vehicles seat, or many unhappy passengers at a station, a warehouse cargo at 85% of the room it has, an industry blocked from expanding, an industry destroying cargo it ships too slowly, or an industry whose input stock has under 5% room left. Point at a red button for a box listing them in columns, a tab per kind; click a name to open its window, its pin to look at it.",
       "values": [
         "Off",
         "On"

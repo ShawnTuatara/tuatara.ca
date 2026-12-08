@@ -374,6 +374,7 @@ good = [
   "Click the mark to open the industry; its window shows the blocked area on the map.",
   "The mark goes away once the way is clear, as the industry window's message does.",
   "A cargo nobody picks up doesn't count: a farm whose meat you collect and whose wool you don't destroys its wool, and that is no problem.",
+  "An industry whose input stock is nearly full, with under 5 % of the room left, gets a mark too: a cargo reaches it faster than it uses it. The tooltip names the cargo and how full its stock is.",
   "Problem Buttons counts the same industries, so the Industries button turns red for them.",
 ]
 
@@ -406,6 +407,15 @@ pins = [
 ]
 
 [[feature.industryProblemMarks.figure]]
+shot = "SE-09b"
+alt = "The Industries tab with the pointer on the red problem mark of Petworth Steel Mill: a tooltip reads Input stock nearly full (under 5% room left) and names the coal stock."
+caption = "A steel mill whose coal stock is almost full: hover the mark."
+pins = [
+  { n = 1, x = 29.8, y = 45.2, text = "The mark: this mill's coal stock is nearly full." },
+  { n = 2, x = 54.5, y = 52, text = "Its tooltip names the cargo and how full the stock is: 794 of 800 here." },
+]
+
+[[feature.industryProblemMarks.figure]]
 shot = "IE-02"
 alt = "The crop farm's Production card, ending with the red line: Industry is blocked from further expansion."
 caption = "The same farm's Production card."
@@ -431,7 +441,9 @@ Every table with a Problems column counts the elements with a problem notificati
 
 **Warehouses**: a cargo that fills 85 % of the room it has (its slots and the empty slots that take it), so there is time to act before it is full.
 
-**Industries**: industries blocked from further expansion, which the game shows only in the industry's own window, and industries destroying part of a cargo they ship too slowly. The box gives each its own tab: Expansion Blocked, and Cargo Destroyed with the cargo, what was shipped and destroyed last year and the share destroyed.
+**Industries**: industries blocked from further expansion, which the game shows only in the industry's own window, industries destroying part of a cargo they ship too slowly, and industries whose input stock is nearly full. The box gives each its own tab: Expansion Blocked; Cargo Destroyed with the cargo, what was shipped and destroyed last year and the share destroyed; and Input Full with the cargo and how full its stock is.
+
+**Lines**: a line whose vehicle leaves a stop that is the cargo's only unloading stop on the line with some of it still aboard, because the stop has no room for it. The box's Not Unloaded tab lists the stop, the cargo and how much is left aboard.
 """
 good = [
   "A name or figure cut short to fit its column shows in full when you point at it.",
@@ -513,4 +525,22 @@ caption = "The same box's Cargo Destroyed tab."
 pins = [
   { n = 1, x = 80, y = 9.7, text = "Cargo Destroyed: industries whose output stock is full and throws cargo away although some is shipped." },
   { n = 2, x = 96.5, y = 24, text = "Haverhill Saw Mill shipped 390 planks last year and destroyed 254 more, 39 % of what it made." },
+]
+
+[[feature.problemButtons.figure]]
+shot = "SE-08-industries-input"
+alt = "The Industries box with its Input Full tab: eight industries with the cargo, how full its input stock is and what it uses, from 95 to 100 percent."
+caption = "The same box's Input Full tab."
+pins = [
+  { n = 1, x = 93.5, y = 9.2, text = "Input Full: industries whose input stock has under 5 % of its room left." },
+  { n = 2, x = 71, y = 18, text = "How full each cargo's stock is. Colchester Machine Factory has two cargos nearly full, so it has two rows." },
+]
+
+[[feature.problemButtons.figure]]
+shot = "SE-08-lines-unload"
+alt = "The Lines box with its Not Unloaded tab: Petworth Steel Mill's stop, coal, 16 left aboard, and a second stop in Bournemouth."
+caption = "The Lines button: cargo that a vehicle carries past the stop it was meant for."
+pins = [
+  { n = 1, x = 50, y = 23, text = "Not Unloaded: vehicles that left a stop with cargo aboard that the stop had no room to take." },
+  { n = 2, x = 95.5, y = 47, text = "All 16 of the coal aboard stayed on the vehicle past Petworth Steel Mill." },
 ]

@@ -299,6 +299,10 @@
     {
       "tag": "Fixed",
       "text": "Destination - Cargo Names: Auto-Rename could crash the game in the same way while it looked up a stop's industries, warehouses and towns."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Vehicle Load and Status: pointing at a vehicle's picture shows its details again on game build 40454 and later."
     }
   ]
 }

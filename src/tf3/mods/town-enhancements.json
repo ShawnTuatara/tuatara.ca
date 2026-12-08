@@ -1,0 +1,71 @@
+{
+  "modid": "tuatara_town_enhancements",
+  "name": "Town Enhancements",
+  "summary": "See where your townsfolk want to go, and which homes no stop reaches yet",
+  "description": "Plan bus lines from real trips. Shift over any town building shows arrows to where its people work and shop, coloured by line, car or foot; towns show their busiest trips; placing a stop marks the homes no passenger line reaches. The bulldozer paints districts and names the building under it.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/town-enhancements/",
+  "params": [
+    {
+      "key": "buildingTrips",
+      "name": "Building Trips",
+      "tooltip": "Hold Shift and point at a town building: arrows to where its people go\n(residents to work and shops, customers and workers from home),\ncoloured by how they travel. A Trips card in the building's window,\nand each person's trips in its Residents list.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
+      "key": "townDesireLines",
+      "name": "Town Desire Lines",
+      "tooltip": "A Desire Lines card in the town window: where the town's residents\ngo to work and shop, town by town, and how many of them use your lines.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
+      "key": "bulldozerBuildingType",
+      "name": "Bulldozer Building Type",
+      "tooltip": "Pointing the bulldozer at a town building names it in the cost tooltip:\nResidential, Commercial or Industrial Building.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
+      "key": "bulldozerDistrictColors",
+      "name": "Bulldozer District Colors",
+      "tooltip": "While the bulldozer is open, town buildings show their district colour\n(residential green, commercial blue, industrial yellow), as in the town tools.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
+      "key": "unreachedHomes",
+      "name": "Unreached Homes",
+      "tooltip": "While placing a passenger stop or station: blue pins on the homes it reaches\nand a red ? on homes no passenger stop reaches (Unreached); Coverage also puts\na yellow ! on homes whose residents use lines for under half their trips.",
+      "values": [
+        "Off",
+        "Unreached",
+        "Coverage"
+      ],
+      "default": "Unreached"
+    },
+    {
+      "key": "logging",
+      "name": "Logging",
+      "tooltip": "Writes the mod's messages to the game log (stdout.txt), for bug reports.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "Off"
+    }
+  ],
+  "releases": [],
+  "upcoming": []
+}

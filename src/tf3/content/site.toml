@@ -317,6 +317,30 @@ pins = [
   { n = 5, x = 73.5, y = 75.7, mod = "cargo-enhancements", features = ["distanceColumn", "tableSort"], text = "Distance to each supplier; the first click on a header sorts nearest first." },
 ]
 
+[[window.view]]
+tab = "Desire Lines"
+shot = "town-enhancements/TE-05"
+alt = "A town's window with the Desire Lines card: a row per town or industry with work and shop trips and the share by line, and arrows across the map"
+caption = "The Desire Lines card in a town's window."
+legend = "below"
+pins = [
+  { n = 1, x = 90.2, y = 53.2, mod = "town-enhancements", feature = "townDesireLines", text = "The Work and Shop headers switch that kind's arrows on the map." },
+  { n = 2, x = 97, y = 59.2, mod = "town-enhancements", feature = "townDesireLines", text = "The share that goes by line, from white towards magenta." },
+  { n = 3, x = 36.4, y = 19.5, mod = "town-enhancements", feature = "townDesireLines", text = "The arrows to the places in the table." },
+]
+
+[[window.view]]
+tab = "Residential Building"
+shot = "town-enhancements/TE-04"
+alt = "A residential building's window with a Trips card under Residents: Work and Shop rows with local, remote, line, car and foot counts, and a pin for each other place"
+caption = "The Trips card in a residential building's window."
+legend = "below"
+pins = [
+  { n = 1, x = 70.2, y = 47.2, mod = "town-enhancements", feature = "buildingTrips", text = "The Work and Shop icons switch that kind's arrows on the map." },
+  { n = 2, x = 74.5, y = 43.4, mod = "town-enhancements", feature = "buildingTrips", text = "Local trips in the building's own town, then remote ones." },
+  { n = 3, x = 86.6, y = 47.2, mod = "town-enhancements", feature = "buildingTrips", text = "A pin for each other town or industry, with how many go there." },
+]
+
 [[window]]
 key = "warehouse-window"
 name = "Warehouse Window"
@@ -430,8 +454,9 @@ alt = "The left half of the Towns tab: Rank, Name, Size, Population, Public and 
 caption = "The Towns tab, left half."
 legend = "below"
 pins = [
-  { n = 1, x = 62, y = 11.5, mod = "statistics-enhancements", feature = "publicTransportCoverage", area = { x = 58, y = 20.4, w = 6, h = 79.6 }, text = "Public Transport: the game's number, coloured by the town's public transport coverage." },
-  { n = 2, x = 77, y = 25.5, mod = "statistics-enhancements", feature = "townCargoColumns", area = { x = 68.5, y = 20.4, w = 31.5, h = 79.6 }, text = "Demand: each cargo the town wants, with its amount, largest first." },
+  { n = 1, x = 58, y = 18.5, mod = "statistics-enhancements", feature = "townGrowthColumn", area = { x = 56, y = 20.4, w = 4.5, h = 79.6 }, text = "Growth: how fast the town grows, as the town window's chevrons; the fastest sorts first." },
+  { n = 2, x = 62.4, y = 18.5, mod = "statistics-enhancements", feature = "publicTransportCoverage", area = { x = 61, y = 20.4, w = 4, h = 79.6 }, text = "Public Transport: the game's number, coloured by the town's public transport coverage." },
+  { n = 3, x = 79, y = 25.5, mod = "statistics-enhancements", feature = "townCargoColumns", area = { x = 70.5, y = 20.4, w = 29.5, h = 79.6 }, text = "Demand: each cargo the town wants, with its amount, largest first." },
 ]
 
 [[window.view]]
@@ -441,7 +466,7 @@ alt = "The right half of the Towns tab: the cargo list, Supply per cargo in gree
 caption = "The Towns tab, right half."
 legend = "below"
 pins = [
-  { n = 1, x = 33, y = 8.9, mod = "statistics-enhancements", feature = "townCargoFilter", area = { x = 41, y = 2.5, w = 13.5, h = 12.7 }, text = "Cargo list: only the towns that want the picked cargo." },
+  { n = 1, x = 42.6, y = 6.9, mod = "statistics-enhancements", feature = "townCargoFilter", area = { x = 25.8, y = 1.6, w = 15.4, h = 11 }, text = "Cargo list: only the towns that want the picked cargo." },
   { n = 2, x = 16, y = 25.5, mod = "statistics-enhancements", feature = "townCargoColumns", area = { x = 4, y = 20.4, w = 22, h = 79.6 }, text = "Supply per cargo, coloured by the share of its demand met." },
   { n = 3, x = 46, y = 25.5, mod = "statistics-enhancements", feature = "largestFirst", area = { x = 51, y = 20.4, w = 44, h = 79.6 }, text = "The rating gauges sort worst first on the first click." },
 ]
@@ -449,24 +474,24 @@ pins = [
 [[window.view]]
 tab = "Lines - Left"
 shot = "where-stats-lines-left"
-alt = "The left half of the Lines tab: Rank, Name with a Line Manager icon beside each line, Vehicles, Cargo, Load and Capacity"
+alt = "The left half of the Lines tab: the Lines, Costs and Track view buttons after the tab name, Rank, Name with a Line Manager icon beside each line, Vehicles, Cargo, Load, Capacity and Utilization with last year's use as a bar"
 caption = "The Lines tab, left half."
 legend = "below"
 pins = [
-  { n = 1, x = 49.3, y = 43.3, mod = "line-enhancements", feature = "vehicleManageLine", area = { x = 44.3, y = 30.6, w = 2.6, h = 69.4 }, text = "Line Manager icon beside each line's name: opens the Line Manager on it." },
+  { n = 1, x = 11.9, y = 17.6, mod = "line-enhancements", feature = "costViews", area = { x = 7.8, y = 3.5, w = 8.5, h = 13.5 }, text = "The three views, after the tab's name: Lines, Costs and Track." },
+  { n = 2, x = 42.8, y = 43.3, mod = "line-enhancements", feature = "vehicleManageLine", area = { x = 38.8, y = 30.6, w = 2.6, h = 69.4 }, text = "Line Manager icon beside each line's name: opens the Line Manager on it." },
+  { n = 3, x = 86.8, y = 24.6, mod = "line-enhancements", feature = "costViews", area = { x = 76, y = 27.9, w = 21.5, h = 72 }, text = "Utilization: the load now, then last year's use as a bar." },
 ]
 
 [[window.view]]
 tab = "Lines - Right"
 shot = "where-stats-lines-right"
-alt = "The right half of the Lines tab: Utilization with last year's use as a bar, Satisfy, Frequency, Rate, a profit bar per line, Balance and Net, and the Lines, Costs and Track view buttons"
+alt = "The right half of the Lines tab: Satisfy, Frequency, Rate, a profit bar per line, Balance and Net"
 caption = "The Lines tab, right half, in the mod's Lines view."
 legend = "below"
 pins = [
-  { n = 1, x = 28.5, y = 7.1, mod = "line-enhancements", feature = "costViews", area = { x = 32, y = 1.3, w = 9.5, h = 12.7 }, text = "The three views: Lines, Costs and Track." },
-  { n = 2, x = 12, y = 17.8, mod = "line-enhancements", feature = "costViews", area = { x = 0, y = 21.6, w = 16, h = 78.4 }, text = "The load now, then last year's use as a bar." },
-  { n = 3, x = 60, y = 17.8, mod = "line-enhancements", feature = "costViews", area = { x = 43.5, y = 21.6, w = 33, h = 78.4 }, text = "The profit bar: income to the right, each cost to the left, the net as a line under it." },
-  { n = 4, x = 89.2, y = 17.8, mod = "line-enhancements", feature = "costViews", area = { x = 88, y = 21.6, w = 12, h = 78.4 }, text = "Net: the Balance less the line's share of upkeep." },
+  { n = 1, x = 59.5, y = 17.8, mod = "line-enhancements", feature = "costViews", area = { x = 32, y = 21.6, w = 26, h = 78.4 }, text = "The profit bar: income to the right, each cost to the left, the net as a line under it." },
+  { n = 2, x = 89.2, y = 17.8, mod = "line-enhancements", feature = "costViews", area = { x = 86.5, y = 21.6, w = 11.5, h = 78.4 }, text = "Net: the Balance less the line's share of upkeep." },
 ]
 
 [[window.view]]
@@ -499,7 +524,7 @@ alt = "The left half of the Vehicles tab: Rank, Name, Line, Vehicle and Cargo"
 caption = "The Vehicles tab, left half, sorted by Condition."
 legend = "below"
 pins = [
-  { n = 1, x = 55, y = 25.5, mod = "statistics-enhancements", feature = "vehicleColumns", area = { x = 45.5, y = 20.4, w = 31, h = 79.6 }, text = "Line first, with more room for its name." },
+  { n = 1, x = 55, y = 25.5, mod = "statistics-enhancements", feature = "vehicleColumns", area = { x = 40.4, y = 20.4, w = 28, h = 79.6 }, text = "Line first, with more room for its name." },
 ]
 
 [[window.view]]
@@ -509,9 +534,9 @@ alt = "The right half of the Vehicles tab: Load, Capacity, Utilization, Satisfac
 caption = "The Vehicles tab, right half."
 legend = "below"
 pins = [
-  { n = 1, x = 42.5, y = 52.2, mod = "statistics-enhancements", feature = "vehicleColumns", area = { x = 31.5, y = 20.4, w = 8.5, h = 79.6 }, text = "Condition in the vehicle window's colours." },
-  { n = 2, x = 55.7, y = 17.8, mod = "statistics-enhancements", feature = "vehicleColumns", area = { x = 55, y = 20.4, w = 22, h = 79.6 }, text = "Income and Running Costs over the last 12 months, before Balance." },
-  { n = 3, x = 88.9, y = 17.8, mod = "statistics-enhancements", feature = "vehicleColumns", area = { x = 89.5, y = 20.4, w = 10.5, h = 79.6 }, text = "The running cost a year at today's rate." },
+  { n = 1, x = 30.5, y = 50.6, mod = "statistics-enhancements", feature = "vehicleColumns", area = { x = 19.5, y = 20.4, w = 10.5, h = 79.6 }, text = "Condition in the vehicle window's colours." },
+  { n = 2, x = 59.8, y = 17.8, mod = "statistics-enhancements", feature = "vehicleColumns", area = { x = 50.5, y = 20.4, w = 21, h = 79.6 }, text = "Income and Running Costs over the last 12 months, before Balance." },
+  { n = 3, x = 94, y = 15.5, mod = "statistics-enhancements", feature = "vehicleColumns", area = { x = 88, y = 20.4, w = 11, h = 79.6 }, text = "The running cost a year at today's rate." },
 ]
 
 [[window.view]]
@@ -708,6 +733,67 @@ pins = [
   { n = 1, x = 47, y = 75, mod = "signal-enhancements", feature = "shiftBulldoze", text = "With Shift held, the whole stretch out to the switch turns yellow." },
   { n = 2, x = 61.5, y = 54.3, mod = "signal-enhancements", feature = "shiftBulldoze", text = "The label counts the signals that go: 8 here." },
   { n = 3, x = 87.3, y = 89.8, mod = "signal-enhancements", feature = "shiftBulldoze", text = "The game's Shift hint lights up while Shift is held." },
+]
+
+[[window.view]]
+tab = "Bulldozer Colors"
+shot = "town-enhancements/TE-01"
+alt = "Winterton under the bulldozer: residential buildings green, commercial blue and industrial yellow"
+caption = "Town buildings in their district colours under the bulldozer."
+legend = "below"
+pins = [
+  { n = 1, x = 36, y = 52, mod = "town-enhancements", feature = "bulldozerDistrictColors", text = "Residential buildings are green." },
+  { n = 2, x = 64.5, y = 33, mod = "town-enhancements", feature = "bulldozerDistrictColors", text = "Industrial buildings are yellow." },
+  { n = 3, x = 58, y = 68, mod = "town-enhancements", feature = "bulldozerDistrictColors", text = "Commercial buildings are blue." },
+]
+
+[[window.view]]
+tab = "Bulldozer Tooltip"
+shot = "town-enhancements/TE-02"
+alt = "The bulldozer's tooltip naming the town building it points at: Residential Building"
+caption = "The bulldozer's cost tooltip names the building."
+legend = "below"
+pins = [
+  { n = 1, x = 63, y = 46.2, mod = "town-enhancements", feature = "bulldozerBuildingType", text = "The building's kind, right under Costs." },
+]
+
+[[window]]
+key = "placing-stops"
+name = "Placing Stops and Stations"
+short = "Placing Stops"
+
+[[window.view]]
+tab = "Station"
+shot = "station-enhancements/STE-01"
+alt = "A train station being placed next to an industry: a green walk strip along the road, a blue pin at the industry's gate and a tooltip with the walk"
+caption = "Placing a station next to an industry."
+legend = "below"
+pins = [
+  { n = 1, x = 55.5, y = 32, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The walk from the station along the road, green once it reaches the industry's gate." },
+  { n = 2, x = 63.3, y = 12.2, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The industry's gate, blue where workers can walk to it." },
+  { n = 3, x = 78, y = 50.2, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The tooltip: the gate's walk against how far workers will walk." },
+]
+
+[[window.view]]
+tab = "Bus Stop"
+shot = "town-enhancements/TE-06"
+alt = "A bus stop being placed in a town: blue pins on the homes it reaches, red question marks on homes no stop reaches and a tooltip counting them"
+caption = "Placing a bus stop in a town."
+legend = "below"
+pins = [
+  { n = 1, x = 43.5, y = 30, mod = "town-enhancements", feature = "unreachedHomes", text = "Blue pins on the homes the new stop reaches." },
+  { n = 2, x = 24.5, y = 52.5, mod = "town-enhancements", feature = "unreachedHomes", text = "A red ? on homes no passenger stop reaches." },
+  { n = 3, x = 61.8, y = 47.3, mod = "town-enhancements", feature = "unreachedHomes", text = "The tooltip: homes in reach, how many are new and how many nearby no stop reaches." },
+]
+
+[[window.view]]
+tab = "Catchment Circles"
+shot = "station-enhancements/STE-03"
+alt = "A bus stop being placed in a town: every existing stop's catchment circle drawn with the same strong outline"
+caption = "Every stop's catchment circle, drawn alike while you place a stop."
+legend = "below"
+pins = [
+  { n = 1, x = 72, y = 49, mod = "station-enhancements", feature = "catchmentCircles", text = "Every stop's circle, drawn strong and alike." },
 ]
 
 [[window]]

@@ -1,0 +1,153 @@
+modid = "tuatara_town_enhancements"
+group = "enhancements"
+order = 11
+status = "soon"
+publish = false
+card = "Where a building's people go, how a town's trips split by line, and which homes no stop reaches."
+lead = "The game lists a town's buildings and residents, but not where those people go, how many of them use your lines, or which homes no stop reaches. This mod adds those views to the town windows, the bulldozer and the stop tools."
+description = "Town Enhancements for Transport Fever 3: see where a building's people work and shop, how a town's trips split between lines, cars and walking, which homes no stop reaches, and what the bulldozer is about to remove."
+compat = "Works with any map and any other mod. It only reads the game and changes nothing in your save."
+
+[feature.buildingTrips]
+where = ["town-window"]
+why = "The game lists the people who live in a building, but not where they go. You can't tell whether one home's residents work in their own town, in another one or at an industry, or whether they take your lines."
+what = """
+Hold Shift and point at a town building: arrows run from a home to where its people work and shop, or into a shop or workplace from their homes. The colour says how they travel: magenta by line, orange by car, white on foot.
+
+A Trips card under Residents in a residential building's window counts them: a Work row and a Shop row, how many trips stay in the town (local) and how many leave it (remote), how many go by line, car and foot, and a pin to each other town or industry with its count.
+"""
+how = [
+  "Hold Shift over a town building on the map.",
+  "Or open a residential building's window and read its Trips card; the Work and Shop icons there draw that kind's arrows.",
+]
+good = [
+  "Remote means another town or an industry.",
+  "In the Residents list, each person's Work and Shop icons take the same colours, with a globe beside a remote place; point at one to see where it goes and how.",
+  "Each figure in the Trips card explains itself when you point at it.",
+]
+
+[[feature.buildingTrips.figure]]
+shot = "TE-03"
+alt = "Winterton with Shift held over a residential building: magenta arrows to workplaces to the north, orange arrows to the north-east and white arrows to the south."
+caption = "Shift held over a home in Winterton."
+pins = [
+  { n = 1, x = 46.5, y = 53.5, text = "The home you point at." },
+  { n = 2, x = 40.5, y = 33.2, text = "Magenta: trips by line." },
+  { n = 3, x = 58, y = 24, text = "Orange: trips by car." },
+  { n = 4, x = 52.8, y = 68, text = "White: trips on foot." },
+]
+
+[[feature.buildingTrips.figure]]
+shot = "TE-03b"
+alt = "Winterton with Shift held over a commercial building: magenta, orange and white arrows come in from homes all round it."
+caption = "The same, over a shop: the arrows come in from the homes of its customers."
+pins = [
+  { n = 1, x = 53.7, y = 53, text = "The shop you point at." },
+  { n = 2, x = 27, y = 45, text = "Orange: customers who come by car." },
+  { n = 3, x = 40.5, y = 14, text = "Magenta: customers who come by line." },
+]
+
+[[feature.buildingTrips.figure]]
+shot = "TE-04"
+alt = "A residential building's window in Haverhill with a Trips card under Residents: Work and Shop rows with local, remote, line, car and foot counts, and a pin with its count for each other place. Orange and magenta arrows leave the town on the map."
+caption = "A home in Haverhill with eight residents."
+pins = [
+  { n = 1, x = 70.2, y = 47.2, text = "The Work and Shop icons switch that kind's arrows on the map." },
+  { n = 2, x = 74.5, y = 43.4, text = "Local trips in the building's own town, then remote ones: 4 and 4 for work." },
+  { n = 3, x = 77.3, y = 43.4, text = "How they travel: 1 by line, 5 by car, 2 on foot." },
+  { n = 4, x = 86.6, y = 47.2, text = "A pin for each other town or industry, with how many go there: 2, 1 and 1." },
+  { n = 5, x = 49.5, y = 73, text = "The arrows on the map, orange here because most go by car." },
+]
+
+[[feature.buildingTrips.figure]]
+shot = "TE-07"
+alt = "The Residents list of a residential building: each person with a Work and a Shop icon coloured by how they travel, globes beside remote places, and a tooltip on the first person's Work icon: Work: Cheltenham (another town) By car."
+caption = "The residents of the same home."
+pins = [
+  { n = 1, x = 73.5, y = 46, text = "Point at an icon for where the trip goes and how: work in Cheltenham, another town, by car." },
+  { n = 2, x = 43.5, y = 56.2, text = "Orange is by car, magenta by line and white on foot." },
+]
+
+[feature.townDesireLines]
+where = ["town-window"]
+why = "The town window's Destinations table gives counts, but not a picture of where a town's people go or how many of them use your lines."
+what = "A Desire Lines card in the town window: a row for each town or industry the residents go to, with the Work and Shop trips and the share that goes by line, coloured from white (none) towards magenta (all). The Work and Shop column headers switch arrows to those places on the map, coloured the same."
+
+[[feature.townDesireLines.figure]]
+shot = "TE-05"
+alt = "Winterton's window with the Desire Lines card: rows for Winterton, Bodmin, Higham Ferrers and three industries, each with work and shop trips and the share by line, and magenta and white arrows across the map."
+caption = "Winterton's people: 3,380 residents."
+pins = [
+  { n = 1, x = 90.2, y = 53.2, text = "The Work and Shop headers switch that kind's arrows on the map." },
+  { n = 2, x = 97, y = 59.2, text = "The share that goes by line, from white towards magenta: 82 % of Bodmin's work trips." },
+  { n = 3, x = 96.8, y = 67.6, text = "The total: 2,152 work trips, 47 % of them by line." },
+  { n = 4, x = 36.4, y = 19.5, text = "The arrows to the places in the table, magenta where most go by line." },
+]
+
+[feature.bulldozerBuildingType]
+where = ["bulldoze"]
+why = "From above, town buildings look alike, and the bulldozer's tooltip only gives its costs, so you can't tell what you are about to remove."
+what = "Pointing the bulldozer at a town building names it in the cost tooltip, right under Costs: Residential Building, Commercial Building or Industrial Building, with a count such as 3 × Commercial Building when it removes several."
+
+[[feature.bulldozerBuildingType.figure]]
+shot = "TE-02"
+alt = "The bulldozer's tooltip: Costs $300,000, Residential Building, Reputation -1%, with the building highlighted beside it."
+caption = "The bulldozer pointed at a home."
+pins = [
+  { n = 1, x = 63, y = 46.2, text = "The building's kind, as the game's town windows name it." },
+  { n = 2, x = 36.5, y = 48, text = "The building the bulldozer is pointing at." },
+]
+
+[feature.bulldozerDistrictColors]
+where = ["bulldoze"]
+why = "Town buildings keep their own colours under the bulldozer, so you can't see which district an area belongs to before you clear it."
+what = "While the bulldozer is open, town buildings show their district colours, as in the town tools: green for residential, blue for commercial, yellow for industrial."
+
+[[feature.bulldozerDistrictColors.figure]]
+caption = "Winterton under the bulldozer, in the game and with the mod."
+[feature.bulldozerDistrictColors.figure.before]
+shot = "TE-01-stock"
+alt = "Winterton with the bulldozer open: buildings in their own colours."
+pins = [
+  { n = 1, x = 40, y = 60, text = "The game's own view while bulldozing: buildings show no district." },
+]
+[feature.bulldozerDistrictColors.figure.after]
+shot = "TE-01"
+alt = "The same view with the mod: residential buildings green, commercial blue and industrial yellow."
+pins = [
+  { n = 1, x = 36, y = 52, text = "Residential buildings are green." },
+  { n = 2, x = 64.5, y = 33, text = "Industrial buildings are yellow." },
+  { n = 3, x = 58, y = 68, text = "Commercial buildings are blue." },
+]
+
+[feature.unreachedHomes]
+where = ["placing-stops"]
+why = "A passenger stop's catchment circle doesn't say which homes in a town no stop reaches, or which homes a new stop would serve."
+what = """
+While you place a passenger stop or station, homes the stop reaches get a blue pin, and homes no passenger stop reaches get a red ?. With Coverage picked in the settings, reached homes whose residents use lines for under half their trips also get a yellow !.
+
+The tooltip adds a line: how many homes the stop reaches, how many of those are new, and how many homes nearby no stop reaches.
+"""
+good = [
+  "A stop that only cargo lines use doesn't count as reaching homes.",
+  "Off, Unreached or Coverage in the mod's settings.",
+]
+
+[[feature.unreachedHomes.figure]]
+shot = "TE-06"
+alt = "A bus stop being placed in Winterton: blue pins on the homes in its circle, red question marks on homes at the western edge that no stop reaches, and a tooltip: Homes in reach: 73, none new, 302 not reached nearby."
+caption = "A bus stop being placed in Winterton."
+pins = [
+  { n = 1, x = 43.5, y = 30, text = "Blue pins on the homes the new stop reaches." },
+  { n = 2, x = 24.5, y = 52.5, text = "A red ? on homes no passenger stop reaches." },
+  { n = 3, x = 61.8, y = 47.3, text = "73 homes in reach, none of them new, and 302 nearby that no stop reaches." },
+]
+
+[[feature.unreachedHomes.figure]]
+shot = "TE-06b"
+alt = "The same placement with Coverage picked: yellow marks on reached homes that use lines for under half their trips, and a tooltip: Homes in reach: 51, none new, 302 not reached nearby."
+caption = "The same, with Coverage picked in the settings."
+pins = [
+  { n = 1, x = 37.5, y = 20.5, text = "A yellow ! on reached homes that use lines for under half their trips." },
+  { n = 2, x = 64.5, y = 45.5, text = "The tooltip counts only the homes in the circle." },
+]
