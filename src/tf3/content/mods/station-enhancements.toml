@@ -35,7 +35,7 @@ caption = "A station being placed next to Wooler Oil Well."
 pins = [
   { n = 1, x = 55.5, y = 32, text = "The walk from the station along the road, green because it reaches the oil well's gate." },
   { n = 2, x = 63.3, y = 12.2, text = "The industry's gate, blue: workers can walk here." },
-  { n = 3, x = 78, y = 50.2, text = "The gate is 257 m from the station's edge, and workers walk up to 263 m." },
+  { n = 3, x = 79.5, y = 50.2, text = "The gate is 257 m from the station's edge, and workers walk up to 263 m." },
   { n = 4, x = 45, y = 52.7, text = "The station's catchment circle: it has to hold the industry for workers to come." },
 ]
 

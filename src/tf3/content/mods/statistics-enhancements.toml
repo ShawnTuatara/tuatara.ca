@@ -412,7 +412,7 @@ alt = "The Industries tab with the pointer on the red problem mark of Petworth S
 caption = "A steel mill whose coal stock is almost full: hover the mark."
 pins = [
   { n = 1, x = 29.8, y = 45.2, text = "The mark: this mill's coal stock is nearly full." },
-  { n = 2, x = 54.5, y = 52, text = "Its tooltip names the cargo and how full the stock is: 794 of 800 here." },
+  { n = 2, x = 57.5, y = 52, text = "Its tooltip names the cargo and how full the stock is: 794 of 800 here." },
 ]
 
 [[feature.industryProblemMarks.figure]]
