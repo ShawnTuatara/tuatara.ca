@@ -301,7 +301,7 @@ figcaption { margin: 10px 0 0; font-size: .9rem; color: var(--muted); line-heigh
 .pair-half.mod .label { background: var(--accent-dark); border-color: var(--accent-light); color: #fff; }
 .pair-half.mod .label::before { background: var(--accent-very-light); }
 .pair-half.mod .shot-frame { box-shadow: var(--shadow), 0 0 0 2px var(--accent-light); }
-.pair-half.view .label::before { display: none; }
+.pair-half.plain .label::before { display: none; }
 
 /* The switch over a pair (with JavaScript): a segmented control like the game's toggle buttons; one
    half shows at a time, both in one grid cell so the box keeps the taller half's height */
@@ -313,11 +313,11 @@ figcaption { margin: 10px 0 0; font-size: .9rem; color: var(--muted); line-heigh
 .seg::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--base-very-light); flex: none; }
 .seg.stock::before { background: var(--muted); }
 .seg.mod::before { background: var(--accent-light); }
-.seg.view::before { display: none; }
+.seg.plain::before { display: none; }
 .seg:hover { color: var(--text); background: var(--base-light-medium); }
 .seg:focus-visible { outline: 2px solid var(--accent-very-light); outline-offset: 2px; }
 .seg[aria-selected="true"] { color: #fff; cursor: default; }
-.seg.stock[aria-selected="true"], .seg.view[aria-selected="true"] { background: var(--base-very-light); border-color: var(--muted); }
+.seg.stock[aria-selected="true"], .seg.plain[aria-selected="true"] { background: var(--base-very-light); border-color: var(--muted); }
 .seg.mod[aria-selected="true"] { background: var(--accent-dark); border-color: var(--accent-light); }
 .seg.mod[aria-selected="true"]::before { background: var(--accent-very-light); }
 .js .pair-views { display: grid; }

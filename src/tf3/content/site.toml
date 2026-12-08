@@ -27,7 +27,7 @@ text = "Features show up where the game already shows that information, in its o
 title = "Quiet by default"
 text = "A Logging switch, off by default, writes the mod's messages to the game log for bug reports."
 
-research_lead = "Game bugs found while building these mods, measured, reported to Urban Games, and worked around."
+research_lead = "Game bugs and unexplained rules found while building these mods: measured, reported to Urban Games where they are bugs, and worked around."
 
 [[research]]
 title = "Pedestrians who never cross"
@@ -55,11 +55,8 @@ links = [
 
 [[research]]
 title = "Why a station brings an industry no workers"
-text = "A passenger stop catches only the paths its passengers can walk to without leaving its catchment circle, and an industry gets workers only when that takes in one of its own paths. Found with Wooler Oil Well, 0 of 10 workers beside a station."
 page = "worker-reach"
-links = [
-  { label = "Industry Enhancements", mod = "industry-enhancements" },
-]
+text = "A passenger station beside an oil well, and 0 of 10 workers for years. What decides it: the catchment circle has to cover the industry, and the walk to its gate, which may run on past the circle, has to fit within about 1.8 times the circle's radius."
 
 [[research]]
 title = "Planes that skip waypoints"

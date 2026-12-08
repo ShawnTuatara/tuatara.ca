@@ -360,7 +360,9 @@ def figures(figs: list, folder: str, drafts: bool, where: str) -> str:
             # stack, each with its label (annotate.js sets html.js and runs the switch).
             cap = f'<p class="pair-caption">{md(fig["caption"])}</p>' if fig.get("caption") else ""
             stock = "before_label" not in fig and "after_label" not in fig
-            kinds = ("stock", "mod") if stock else ("view", "view")
+            # "plain", not "view": the "Find it" tabs' `.js .view:not(.active)` rule hid a labelled pair's
+            # switch buttons and its other half (fixed 2026-12-07)
+            kinds = ("stock", "mod") if stock else ("plain", "plain")
             labels = (fig.get("before_label", "Stock Game UI"), fig.get("after_label", "UI with Mod"))
             shown = 1 if stock else 0
             Ctx.pairs += 1
