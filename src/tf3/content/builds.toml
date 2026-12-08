@@ -1,0 +1,340 @@
+# Game builds page (builds/): every Transport Fever 3 build Urban Games released, newest first, and what it
+# did to the mods. Kept with knowledge/modding-overview.md §1 in the tf3-mods repo (the build checks there are
+# the source); a new build gets its [[build]] here in the same turn as its check. Builds and dates from the
+# release notes (https://wiki.transportfever3.com/doku.php?id=releasenotes); the game's changes are said in
+# our words, not quoted. Shots in shots/builds/ (GB-<build>-<n>), others by <folder>/<id>.
+#
+# [[build.change]] kind: replaced (the game does it now, the mod's feature removed) | overlap (the game does part,
+# the feature stays) | update (a game change stops the feature until the mod is updated) | related.
+# [[build.bug]] state: still | fixed | unchecked. A bug row whose mod has no page here shows only in the preview.
+title = "Game builds and the mods"
+lead = """Every build of Transport Fever 3 that Urban Games released, newest first, and what it did to the mods: game features that replaced a mod's feature or overlap it, changes that need a mod update, and whether the game bugs the bug-fix mods work around are fixed yet."""
+description = "Transport Fever 3 game builds and the tuatara mods: which game features replaced or overlap a mod feature, and which game bugs are fixed."
+updated = "2026-12-07"
+publish = false
+after = """Found by comparing the game's own scripts from one build to the next, and by playing on it. Where a build hasn't been played with the mods yet, the page says so."""
+
+# ------------------------------------------------------------------ 40454 / 40456
+
+[[build]]
+id = "b40454"
+number = "40454 / 40456"
+date = "2026-12-03"
+branch = "preview"
+summary = """On Steam's preview branch (Transport Fever 3 → Properties → Betas → **preview**); 40456 came the same day with two crash fixes for mods. The stop window's cargo settings were rebuilt and the station window can now move lines between terminals.
+
+Checked against the game's scripts; the mods haven't been played on this build yet."""
+
+[[build.change]]
+kind = "overlap"
+mod = "line-enhancements"
+feature = "assignLines"
+game = "Station window: drag a line onto another terminal in the Terminals card."
+text = """Dropping a line on a terminal makes it the line's preferred terminal there, as dragging it in Assign Lines' list does. Alternative terminals, the grid view, the colours for terminals a line's vehicles can't reach and the button in the statistics Stations tab stay Assign Lines' own."""
+answer = "Assign Lines stays. Whether it keeps its own drag for the preferred terminal is still to be decided."
+
+[[build.change.figure]]
+caption = "Moving a line to another terminal: Assign Lines' window, and the game's own Terminals card on the preview."
+before_label = "Assign Lines (mod)"
+after_label = "Station window (game, 40454)"
+[build.change.figure.before]
+shot = "line-enhancements/LE-02b"
+alt = "The Assign Lines window in list view: terminal cards with their preferred lines and greyed alternatives."
+pins = [
+  { n = 1, x = 7.3, y = 57.5, text = "Drag a line by its grip to another terminal to make that its preferred one." },
+  { n = 2, x = 92.5, y = 57.5, text = "Drag this handle to another terminal to add it as an alternative: the game's drag has no such thing." },
+]
+[build.change.figure.after]
+shot = "GB-40454-01"
+pending = "Station window on 40454, Terminals card: a line being dragged by its new handle onto another terminal."
+
+[[build.change]]
+kind = "update"
+mod = "line-enhancements"
+feature = "distributeDelivery"
+game = "Stop window: the cargo settings were rebuilt. The Load card is gone; Cargo Load Configuration and Planned Vehicle Load at Departure take its place, with a fill level per cargo."
+text = """Distribute Delivery's button sat in the old Load card, so on this build it doesn't show. The game keeps the same fill levels, so the feature only needs to find its new place. The game still doesn't share a delivery out over the following stops for you."""
+answer = "Needs an update for the new card."
+
+[[build.change.figure]]
+caption = "Where Distribute Delivery lives: the Load card on build 40444, and the rebuilt stop window on the preview."
+before_label = "Build 40444"
+after_label = "Preview 40454"
+[build.change.figure.before]
+shot = "line-enhancements/LE-04a"
+alt = "The window of the first stop of a fish delivery line: the Load card with Fish at 100 % and the Distribute Delivery button."
+pins = [
+  { n = 1, x = 48, y = 36.5, text = "Distribute Delivery in the Load card." },
+]
+[build.change.figure.after]
+shot = "GB-40454-02"
+pending = "The same stop's window on 40454: Cargo Load Configuration and Planned Vehicle Load at Departure."
+
+[[build.change]]
+kind = "overlap"
+game = "Notifications: a new warning when a specialised warehouse slot is blocked by another cargo."
+links = [
+  { mod = "warehouse-enhancements", feature = "stocksCard" },
+  { mod = "statistics-enhancements", feature = "problemButtons" },
+]
+text = """Warehouse Enhancements marks a cargo that has no slot, or two cargos waiting for one free slot, before anything is blocked. Problem Buttons lists a vehicle that leaves a stop with cargo it couldn't unload. The game's warning comes once a slot already blocks unloading."""
+answer = "Both stay: they warn earlier and cover more."
+
+[[build.change.figure]]
+shot = "GB-40454-03"
+pending = "The game's blocked-warehouse warning, when one comes up in play."
+
+[[build.change]]
+kind = "related"
+mod = "statistics-enhancements"
+feature = "problemButtons"
+game = "Line Manager: the number of lines with problems shows beside its problem filter. Line notices are now split into warnings and problems."
+text = """Problem Buttons turns the game bar's statistics buttons red and lists everything behind them, for lines, stations, vehicles, towns, industries and warehouses; the game's new count is for lines in the Line Manager. Since only a line whose vehicles find no path still counts as a problem (most other line notices became warnings), the Lines button turns red less often, like the game's own Problems column."""
+answer = "No change needed."
+
+[[build.change.figure]]
+shot = "GB-40454-04"
+pending = "Line Manager on 40454: the problem count beside the problem filter."
+
+[[build.change]]
+kind = "related"
+links = [
+  { mod = "statistics-enhancements", feature = "townCargoColumns" },
+  { mod = "industry-enhancements", feature = "industryColumns" },
+]
+game = "Statistics window: its tables can be maximised and pinned."
+text = """Several columns of Statistics and Industry Enhancements fit themselves to the table's width. They haven't been tried in a maximised or pinned window yet."""
+answer = "To check in play."
+
+[[build.change.figure]]
+shot = "GB-40454-05"
+pending = "Statistics window on 40454: the new maximise and pin buttons, with Town - Column Enhancements in a maximised window."
+
+[[build.bug]]
+bug = "Comfort bar shows a locomotive-hauled train as badly worn"
+mod = "bug-fix-comfort-bar"
+state = "still"
+text = "The game's code still averages the locomotive's comfort of 0 into the bar."
+
+[[build.bug]]
+bug = "A production row repeats another recipe's figures (canning factory)"
+mod = "industry-enhancements"
+feature = "recipeFigures"
+state = "still"
+text = "The game's code for the Production card is unchanged."
+
+[[build.bug]]
+bug = "Walkers stuck at a traffic light whose walk phase never comes"
+mod = "bug-fix-crosswalk-queue"
+state = "unchecked"
+text = "Not in the release notes. This build's traffic-light fix is about the Crossing window's all-to-red option."
+
+[[build.bug]]
+bug = "Helicopters freeze on a one-pad helipad"
+mod = "bug-fix-helicopter-pad-freeze"
+state = "unchecked"
+text = "Not in the release notes."
+
+[[build.bug]]
+bug = "Passengers who queue at an overcrowded stop never board"
+mod = "bug-watch-stuck-passengers"
+state = "unchecked"
+text = "Not in the release notes."
+
+[[build.bug]]
+bug = "Game speed lowered to 3× never goes back to 4×"
+mod = "tuatara_bugfix_game_speed"
+mod_name = "Bug Fix - Game Speed Drop"
+state = "still"
+text = "The game's speed code is unchanged."
+
+[[build.bug]]
+bug = "Maintenance station window crashes on a vehicle that no longer exists"
+mod = "tuatara_bugfix_maintenance_window"
+mod_name = "Bug Fix - Maintenance Window"
+state = "unchecked"
+text = "The window's code is unchanged, but 40456 fixes a crash with mods that change vehicle transport types, which may be what put a non-vehicle in the list."
+
+modding = [
+  "Construction tools take their tooltip lines from a script (`getProposalStringsScript`, a resource name like `::/gui/construction/proposal_strings.script@getProposalStrings`) instead of a function (`getProposalStringsFn`). Builtin params raise an error on a key they don't know.",
+  "The `line_warning` notification type is split into `line_issue` (a Caution) and `line_problem` (a Problem, a line without a path); new line issues include a specialised warehouse blocking a cargo.",
+  "The stop window (`cargofilter_window.tl`) is rebuilt: cards Cargo Load Configuration, Planned Vehicle Load at Departure, Departure Configuration and Advanced Options; the lowest fill level is 5 %.",
+  "The station window's Terminals card has a drag handle before each line stop (`StopDragHandle`); a drop calls `moveStopToTerminal`, which sets the stop's station and terminal and leaves `alternativeTerminals` alone.",
+  "A drag source's `grab` can return a drag preview as its third value; without one the game draws a default preview.",
+  "`ContentCard` takes `extraChildrenTitle` (widgets in the title row); text views take `useUnicodeCompatibilityFont` for player text.",
+  "`town_util.getTownState` and `getGrowthLevelMult` are deprecated shims: use `findTownState` and `getGrowthLevel`. Town ratings are cached.",
+  "Vehicle picture image views take `mouseTransparent` from their data (was always on), so the picture's new model-name tooltip can cover a tooltip set around it.",
+]
+
+# ------------------------------------------------------------------ 40444
+
+[[build]]
+id = "b40444"
+number = "40444"
+date = "2026-11-19"
+branch = "stable"
+summary = """The current Stable build: on the preview branch from 17 November, for everyone from 19 November. The Line Manager got filters and a quicker way to set a stop's passengers."""
+
+[[build.change]]
+kind = "replaced"
+mod = "line-enhancements"
+feature_name = "Passenger and Cargo Filter"
+game = "Line Manager: the line list can be filtered to passenger lines, cargo lines or lines with problems."
+text = """Line Enhancements had a Passenger and Cargo Filter that did the same: a person and a box button in the line list. With the game's own filter here it was removed before the mod's first release on mod.io."""
+answer = "Removed: use the game's filter."
+
+[[build.change.figure]]
+shot = "line-enhancements/LE-LM-1-stock"
+alt = "The Line Manager on build 40444: the line list's filter buttons, a selected bus line and its three stops."
+caption = "The Line Manager on build 40444, without the mods."
+pins = [
+  { n = 1, x = 19, y = 19, text = "The game's filters: lines with problems, cargo lines, passenger lines.", area = { x = 9, y = 5.6, w = 20.5, h = 4.4 } },
+  { n = 2, x = 79, y = 72.1, text = "Each stop's passenger button: one click switches passengers on or off at that stop.", area = { x = 55.5, y = 68.2, w = 16.5, h = 7.8 } },
+]
+
+[[build.change]]
+kind = "overlap"
+mod = "line-enhancements"
+feature = "passengerToggle"
+game = "Line Manager: a stop's passengers are switched on or off with one click (pin 2 above)."
+text = """Toggle Passengers on All Stops does it for every stop of the selected lines at once; the game's button is one stop at a time."""
+answer = "Kept."
+
+[[build.change]]
+kind = "related"
+mod = "line-enhancements"
+feature = "assignLines"
+game = "Line Manager: picking a stop's alternative terminals got easier."
+text = """The game still stores terminals the same way, so what Assign Lines sets and what the game's own choices show agree."""
+answer = "No change needed."
+
+[[build.change]]
+kind = "related"
+mod = "signal-enhancements"
+feature = "spacing"
+game = "Object window: a better dropdown for signals, level crossings and double slip switches, with a One-Way switch for signals."
+text = """Signal Spacing places a run of one-way signals ahead of the one you build. Whether switching a spaced signal with the game's new One-Way switch starts a new run hasn't been checked in play yet."""
+answer = "To check in play."
+
+[[build.change]]
+kind = "related"
+links = [
+  { mod = "line-enhancements", feature = "costViews" },
+  { mod = "line-enhancements", feature = "cargoDemand" },
+  { mod = "statistics-enhancements", feature = "townCargoColumns" },
+]
+game = "Fixed: income earned from force-unloaded cargo, and cargo needs lost when a street was upgraded."
+text = """These mods show the game's income and cargo needs as they are, so their figures are right now too."""
+answer = "No change needed."
+
+[[build.bug]]
+bug = "Walkers stuck at a traffic light whose walk phase never comes"
+mod = "bug-fix-crosswalk-queue"
+state = "still"
+text = "Still there: in an 18-minute game on this build the mod stepped in 109 times. [Reported](https://forum.urbangames.com/forum/index.php?thread/4697-bug-traffic-lights-skip-the-pedestrian-phase-while-pedestrians-wait-also-with-al/) to Urban Games."
+
+[[build.bug]]
+bug = "Passengers who queue at an overcrowded stop never board"
+mod = "bug-watch-stuck-passengers"
+state = "still"
+text = "Found on this build, at three stops in one game. [Reported](https://forum.urbangames.com/forum/index.php?thread/4703-bug-passengers-who-queue-at-an-overcrowded-stop-never-board-afterwards-buses-lea/) to Urban Games."
+
+[[build.bug]]
+bug = "Comfort bar shows a locomotive-hauled train as badly worn"
+mod = "bug-fix-comfort-bar"
+state = "still"
+text = "The game's code is unchanged. [Reported](https://forum.urbangames.com/forum/index.php?thread/4765-bug-comfort-bar-shows-a-large-red-wear-part-on-new-locomotive-hauled-trains-the/) to Urban Games."
+
+[[build.bug]]
+bug = "A production row repeats another recipe's figures (canning factory)"
+mod = "industry-enhancements"
+feature = "recipeFigures"
+state = "still"
+text = "The game's code for the Production card is unchanged."
+
+[[build.bug]]
+bug = "Helicopters freeze on a one-pad helipad"
+mod = "bug-fix-helicopter-pad-freeze"
+state = "unchecked"
+text = "Not in the release notes. [Reported](https://forum.urbangames.com/forum/index.php?thread/4590-bug-helicopters-freeze-on-a-one-pad-oil-platform-after-waiting-to-land/) to Urban Games."
+
+[[build.bug]]
+bug = "Game speed lowered to 3× never goes back to 4×"
+mod = "tuatara_bugfix_game_speed"
+mod_name = "Bug Fix - Game Speed Drop"
+state = "still"
+text = "Seen on this build: the game sat at 3× for 90 of 133 minutes."
+
+modding = [
+  "`gameCtx.notificationCache` replaces `gameCtx.accessNotificationCacheFn` (still there as a deprecated alias).",
+  "Statistics Problems cells read `userParam.persistingEntity2NotificationRef` (was `notificationState`).",
+  "`line_util.filterLine` is a deprecated shim of `api.engine.util.line.filterLineCarriers`.",
+  "The Line Manager's add-stop hover is `addStopHoveredStationRef` (was `addStopHoveredStationState`).",
+  "The Line Manager's `createCarrierCategoryFilter` takes a new `capacityFilter` param for the cargo / passenger filter.",
+]
+
+# ------------------------------------------------------------------ before 40444
+
+[[build]]
+id = "b40425"
+number = "40425"
+date = "2026-10-24"
+branch = "stable"
+summary = """A fix for a graphics-driver crash. The first mods were made and tested on this build, and the bugs below were found on it."""
+none = "Nothing in this build touches the mods."
+
+[[build.bug]]
+bug = "Helicopters freeze on a one-pad helipad"
+mod = "bug-fix-helicopter-pad-freeze"
+state = "still"
+text = "Found on this build, 31 October."
+
+[[build.bug]]
+bug = "Walkers stuck at a traffic light whose walk phase never comes"
+mod = "bug-fix-crosswalk-queue"
+state = "still"
+text = "Found on this build, 16 November: walkers stuck for months at crossings in eight towns."
+
+[[build.bug]]
+bug = "Comfort bar shows a locomotive-hauled train as badly worn"
+mod = "bug-fix-comfort-bar"
+state = "still"
+text = "Found on this build, 8 November."
+
+[[build.bug]]
+bug = "A production row repeats another recipe's figures (canning factory)"
+mod = "industry-enhancements"
+feature = "recipeFigures"
+state = "still"
+text = "Found on this build, 29 October."
+
+[[build.bug]]
+bug = "Game speed lowered to 3× never goes back to 4×"
+mod = "tuatara_bugfix_game_speed"
+mod_name = "Bug Fix - Game Speed Drop"
+state = "still"
+text = "Found on this build, 13 November."
+
+[[build]]
+id = "b40423"
+number = "40423"
+date = "2026-10-22"
+branch = "stable"
+summary = "Performance and crash fixes."
+none = "Before the mods; nothing in it touches them."
+
+[[build]]
+id = "b40420"
+number = "40420"
+date = "2026-10-08"
+branch = "stable"
+summary = "Rendering performance and crash fixes (15 October on Epic and GOG)."
+none = "Before the mods; nothing in it touches them."
+
+[[build]]
+id = "b40408"
+number = "40408"
+date = "2026-09-29"
+branch = "stable"
+summary = "The game's first release (40393 on Epic and GOG)."
+none = "Before the mods."

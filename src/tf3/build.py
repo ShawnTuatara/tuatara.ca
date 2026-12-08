@@ -6,6 +6,7 @@
 Inputs (all in src/tf3/):
     content/site.toml          landing page, research cards, "find it" windows, install and troubleshooting pages
     content/research/<slug>.toml   a research page each, built at research/<slug>/ (figures from shots/research-<slug>/)
+    content/builds.toml        game builds and what each did to the mods, built at builds/ (figures from shots/builds/)
     content/mods/<slug>.toml   one page per mod (texts, figures, pins)
     mods/<slug>.json           each mod's settings, from sync_mods.py
     shots/<folder>/<id>.png    screenshot masters (converted to WebP with ffmpeg)
@@ -88,6 +89,7 @@ class Ctx:
     prefix = ""
     visible: set[str] = set()
     research_visible: set[str] = set()  # research pages built (published, or all with --drafts)
+    builds_visible = False  # the Game builds page is built (published, or with --drafts)
     pairs = 0  # before / after pairs written so far: their ids
 
 
@@ -462,8 +464,10 @@ def page(*, title: str, description: str, crumbs: list, body: str, canonical: st
     p = Ctx.prefix
     crumb_html = " › ".join(f'<a href="{esc(h)}">{esc(t)}</a>' if h else f"<span>{esc(t)}</span>" for t, h in crumbs)
     nav = [("Find it", f"{p}#where", "where"), ("Mods", f"{p}#mods", "mods"),
-           ("Research", f"{p}#research", "research"), ("Install", f"{p}install/", "install"),
-           ("Troubleshooting", f"{p}troubleshooting/", "troubleshooting")]
+           ("Research", f"{p}#research", "research")]
+    if Ctx.builds_visible:
+        nav.append(("Game builds", f"{p}builds/", "builds"))
+    nav += [("Install", f"{p}install/", "install"), ("Troubleshooting", f"{p}troubleshooting/", "troubleshooting")]
     nav_html = "".join(f'<a href="{esc(h)}"{" aria-current=" + chr(34) + "page" + chr(34) if k == current else ""}>{t}</a>'
                        for t, h, k in nav)
     og = [f'<meta property="og:title" content="{esc(title)}">',
@@ -880,6 +884,125 @@ def research_page(slug: str, pg: dict, drafts: bool, built: str) -> str:
                 canonical=f"{TF3_URL}research/{slug}/", current="research", draft=not pg.get("publish"), built=built)
 
 
+# ---------------------------------------------------------------- game builds
+
+# What a game build did to a mod feature (content/builds.toml, [[build.change]] kind)
+VERDICT = {
+    "replaced": ("v-replaced", "Now in the game", "The game does this itself now; the mod's feature was removed."),
+    "overlap": ("v-overlap", "Overlaps", "The game does part of it; the mod's feature stays for what the game doesn't do."),
+    "update": ("v-update", "Mod update needed", "A change in the game stops the feature working until the mod is updated."),
+    "related": ("v-related", "Related", "Worth knowing; nothing changes in the mod."),
+}
+# A game bug a mod works around, on one build ([[build.bug]] state)
+BUG_STATE = {
+    "still": ("b-still", "Still in the game"),
+    "fixed": ("b-fixed", "Fixed in the game"),
+    "unchecked": ("b-unchecked", "Not checked yet"),
+}
+BRANCH = {"stable": ("live", "Stable"), "preview": ("soon", "Preview")}
+RELEASE_NOTES = "https://wiki.transportfever3.com/doku.php?id=releasenotes"
+
+
+def nice_date(iso: str) -> str:
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} {MONTHS[m - 1]} {y}"
+
+
+def mod_feature_link(link: dict, where: str) -> str:
+    """`mod` (a slug) with `feature` (a setting key) or `feature_name` (a feature that no longer exists);
+    a mod without a page here is named by `mod_name`."""
+    slug = link["mod"]
+    m = MODS.get(slug)
+    name = m.name if m else link.get("mod_name", slug)
+    href = mod_href(f"mod:{slug}") if m else None
+    out = f'<a href="{esc(href)}">{esc(name)}</a>' if href else esc(name)
+    if link.get("feature"):
+        f = next((f for f in m.features if f.key == link["feature"]), None) if m else None
+        if f is None:
+            err(f"{where}: unknown feature {slug}.{link['feature']}")
+        else:
+            fhref = mod_href(f"mod:{slug}#{f.anchor}")
+            out += " › " + (f'<a href="{esc(fhref)}">{esc(f.title)}</a>' if fhref else esc(f.title))
+    elif link.get("feature_name"):
+        out += f" › {esc(link['feature_name'])}"
+    return out
+
+
+def build_change_links(c: dict) -> list[dict]:
+    return c.get("links") or [{k: c[k] for k in ("mod", "mod_name", "feature", "feature_name") if k in c}]
+
+
+def build_section(b: dict, drafts: bool) -> str:
+    where = f"builds {b['number']}"
+    cls, label = BRANCH[b["branch"]]
+    notes = b.get("notes", RELEASE_NOTES)
+    head = (f'<div class="build-head"><h2>Build {esc(b["number"])}</h2><span class="badge {cls}">{label}</span>'
+            f'<span class="build-meta">{esc(nice_date(b["date"]))} · <a href="{esc(notes)}">release notes</a></span></div>')
+    parts = [head, paras(b.get("summary", ""))]
+    changes = b.get("change", [])
+    if changes:
+        parts.append("<h3>What changed for the mods</h3>")
+        for i, c in enumerate(changes):
+            vcls, vlabel, _ = VERDICT[c["kind"]]
+            links = " · ".join(mod_feature_link(l, where) for l in build_change_links(c))
+            figs = figures(c.get("figure", []), "builds", drafts, f"{where} change {i + 1}")
+            answer = f'<p class="banswer"><b>For the mod:</b> {md(c["answer"])}</p>' if c.get("answer") else ""
+            parts.append(f'<article class="bchange"><div class="bchange-head"><span class="verdict {vcls}">{vlabel}</span>'
+                         f'<span class="bmods">{links}</span></div><p class="bgame">{md(c["game"])}</p>'
+                         f'{paras(c.get("text", ""))}{answer}{figs}</article>')
+    elif b.get("none"):
+        parts.append(f'<p class="muted">{md(b["none"])}</p>')
+    rows = []
+    for g in b.get("bug", []):
+        if g["mod"] not in MODS and not drafts:
+            continue  # a mod with no page on the site: only in the preview
+        scls, slabel = BUG_STATE[g["state"]]
+        rows.append(f'<tr><td>{md(g["bug"])}</td><td>{mod_feature_link(g, where)}</td>'
+                    f'<td><span class="verdict {scls}">{slabel}</span></td><td>{md(g.get("text", ""))}</td></tr>')
+    if rows:
+        parts.append('<h3>Game bugs the mods work around</h3><div class="table-scroll"><table class="settings bugs">'
+                     '<thead><tr><th>Bug</th><th>Mod</th><th>On this build</th><th>Notes</th></tr></thead>'
+                     f'<tbody>{"".join(rows)}</tbody></table></div>')
+    if b.get("modding"):
+        parts.append(f'<details class="modding"><summary>For modders: script changes</summary>{items(b["modding"])}</details>')
+    return f'<section class="window build" id="{esc(b["id"])}">{"".join(parts)}</section>'
+
+
+def builds_page(pg: dict, drafts: bool, built: str) -> str:
+    """content/builds.toml, built at builds/: each game build (newest first) and what it did to the mods:
+    [[build]] id, number, date, branch (stable | preview), notes (release notes URL), summary, none,
+    [[build.change]] (kind, game, mod + feature or links = [...], text, answer, [[build.change.figure]] from
+    shots/builds/ or <folder>/<id>), [[build.bug]] (bug, mod, feature, state, text), modding (a list)."""
+    Ctx.prefix = "../"
+    blds = pg["build"]
+    head = (f'<section class="mod-head"><h1>{esc(pg["title"])}</h1>{paras(pg["lead"], "lead")}'
+            f'{paras("Last updated " + nice_date(pg["updated"]), "muted") if pg.get("updated") else ""}</section>')
+    rows = []
+    for b in blds:
+        cls, label = BRANCH[b["branch"]]
+        counts: dict[str, int] = {}
+        for c in b.get("change", []):
+            counts[c["kind"]] = counts.get(c["kind"], 0) + 1
+        tags = " ".join(f'<span class="verdict {VERDICT[k][0]}">{VERDICT[k][1]} · {counts[k]}</span>'
+                        for k in VERDICT if counts.get(k)) or '<span class="muted">–</span>'
+        bugs = [g for g in b.get("bug", []) if g["mod"] in MODS or drafts]
+        fixed = sum(g["state"] == "fixed" for g in bugs)
+        still = sum(g["state"] == "still" for g in bugs)
+        bug_txt = f"{fixed} fixed · {still} still there" if bugs else '<span class="muted">–</span>'
+        rows.append(f'<tr><td><a href="#{esc(b["id"])}">{esc(b["number"])}</a></td><td>{esc(nice_date(b["date"]))}</td>'
+                    f'<td><span class="badge {cls}">{label}</span></td><td>{tags}</td><td>{bug_txt}</td></tr>')
+    key = "".join(f'<li><span class="verdict {c}">{l}</span> {esc(t)}</li>' for c, l, t in VERDICT.values())
+    overview = ('<section class="window"><h2>All builds</h2><div class="table-scroll"><table class="settings builds">'
+                '<thead><tr><th>Build</th><th>Released</th><th>Branch</th><th>Mod features</th><th>Game bugs</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table></div><ul class="verdict-key">{key}</ul>'
+                f'{paras(pg.get("after", ""), "muted")}</section>')
+    secs = "".join(build_section(b, drafts) for b in blds)
+    body = f'<div class="wrap">{head}<div class="prose">{overview}{secs}</div></div>'
+    return page(title=f"{pg['title']} · TF3 mods by tuatara", description=pg.get("description") or clean(pg["lead"]),
+                crumbs=[("TF3", "../"), (pg["title"], None)], body=body, canonical=f"{TF3_URL}builds/",
+                current="builds", draft=not pg.get("publish"), built=built)
+
+
 def crumb_page(depth_to_tf3: str, title: str, links: list, canonical: str) -> str:
     Ctx.prefix = depth_to_tf3
     lis = "".join(f'<li><a href="{esc(h)}">{esc(t)}</a></li>' for t, h in links)
@@ -910,6 +1033,9 @@ def main() -> int:
     for path in sorted((HERE / "content" / "research").glob("*.toml")):
         research[path.stem] = tomllib.loads(path.read_text(encoding="utf-8"))
     Ctx.research_visible = {k for k, r in research.items() if r.get("publish") or args.drafts}
+    builds_path = HERE / "content" / "builds.toml"
+    builds = tomllib.loads(builds_path.read_text(encoding="utf-8")) if builds_path.exists() else None
+    Ctx.builds_visible = bool(builds and (builds.get("publish") or args.drafts))
     for m in mods:
         if m.publish and m.status == "live" and not m.data.get("modio"):
             err(f"{m.slug}: live but no modio link")
@@ -927,6 +1053,8 @@ def main() -> int:
         pages[f"{key}/index.html"] = prose_page(SITE, key, built)
     for slug in sorted(Ctx.research_visible):
         pages[f"research/{slug}/index.html"] = research_page(slug, research[slug], args.drafts, built)
+    if Ctx.builds_visible:
+        pages["builds/index.html"] = builds_page(builds, args.drafts, built)
 
     for w in warnings:
         print(f"warning: {w}")

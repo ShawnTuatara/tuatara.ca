@@ -393,3 +393,32 @@ ul.changes li { margin: 2px 0; }
 .chg-new { background: var(--accent-dark); }
 .chg-fixed { background: #2f5a1f; }
 .chg-removed { background: #5c2a2d; }
+
+/* Game builds page: a section per build, a card per change to a mod feature, a bug table */
+.verdict { display: inline-block; border-radius: var(--radius-btn); padding: 0 8px; font-size: .8rem; font-weight: 700; line-height: 1.7; white-space: nowrap; color: #fff; background: var(--base-light); }
+.v-replaced, .b-fixed { background: #2f5a1f; }
+.v-overlap { background: var(--accent-dark); }
+.v-update, .b-still { background: #6e2f33; }
+.v-related, .b-unchecked { background: var(--base-light); color: var(--text-2); }
+.verdict-key { list-style: none; padding: 0 !important; margin: 14px 0 0; display: grid; gap: 6px; font-size: .9rem; }
+.verdict-key .verdict { min-width: 9.5em; text-align: center; margin-right: 6px; }
+table.builds td { vertical-align: middle; }
+table.builds td:nth-child(4) .verdict { margin: 2px 4px 2px 0; }
+.build-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin-bottom: 8px; }
+.build-head h2 { margin: 0; }
+.build-meta { color: var(--muted); font-size: .9rem; }
+.build h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+.bchange { background: var(--base-medium); border: 1px solid var(--base-very-light); border-radius: var(--radius-card); padding: 12px 16px; margin: 12px 0; }
+.bchange-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.bmods { font-size: .92rem; color: var(--text-2); }
+.bmods a { text-decoration: none; }
+.bmods a:hover { text-decoration: underline; }
+.prose .window .bchange .bgame { color: var(--text); font-weight: 700; margin: 8px 0 6px; }
+.bchange p { margin: 6px 0; }
+.banswer { border-left: 3px solid var(--accent-medium); padding-left: 10px; }
+.bchange .shot-box, .bchange .pair { margin-top: 12px; }
+table.bugs td:nth-child(3) { white-space: nowrap; }
+table.bugs td:first-child { white-space: normal; min-width: 12em; }
+details.modding { margin-top: 18px; }
+details.modding summary { cursor: pointer; color: var(--muted); }
+details.modding code { font-size: .88em; }
