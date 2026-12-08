@@ -257,8 +257,8 @@ shot = "LE-11b"
 alt = "The Line Manager's vehicle list with a tooltip over a stagecoach's picture listing its line, model, speed, power, weight, age, condition, costs and value."
 caption = "Pointing at a vehicle's picture."
 pins = [
-  { n = 1, x = 5.5, y = 16.8, text = "6: the vehicles selected (Selected Vehicle Count)." },
-  { n = 2, x = 97, y = 30, text = "The vehicle's details: line, model, top speed, power, weight, age, condition, running costs, value and last year." },
+  { n = 1, x = 4.4, y = 35.3, text = "4: the vehicles selected (Selected Vehicle Count)." },
+  { n = 2, x = 36.5, y = 44.9, text = "The vehicle's details: line, model, top speed, power, weight, age, condition, running costs, value and last year." },
 ]
 
 [feature.vehiclesNeeded]
