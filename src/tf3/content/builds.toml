@@ -169,7 +169,7 @@ state = "unchecked"
 text = "The window's code is unchanged, but 40456 fixes a crash with mods that change vehicle transport types, which may be what put a non-vehicle in the list."
 
 modding = [
-  "Construction tools take their tooltip lines from a script (`getProposalStringsScript`, a resource name like `::/gui/construction/proposal_strings.script@getProposalStrings`) instead of a function (`getProposalStringsFn`). Builtin params raise an error on a key they don't know.",
+  "Construction tools take their tooltip lines from a script (`getProposalStringsScript`, a resource name like `::/gui/construction/proposal_strings.script@getProposalStrings`) instead of a function (`getProposalStringsFn`). Builtin params raise an error on a key they don't know. A mod that still sets `getProposalStringsFn` gets no error on 40456, but its lines never show: only the script is called.",
   "The `line_warning` notification type is split into `line_issue` (a Caution) and `line_problem` (a Problem, a line without a path); new line issues include a specialised warehouse blocking a cargo.",
   "The stop window (`cargofilter_window.tl`) is rebuilt: cards Cargo Load Configuration, Planned Vehicle Load at Departure, Departure Configuration and Advanced Options; the lowest fill level is 5 %.",
   "The station window's Terminals card has a drag handle before each line stop (`StopDragHandle`); a drop calls `moveStopToTerminal`, which sets the stop's station and terminal and leaves `alternativeTerminals` alone.",
