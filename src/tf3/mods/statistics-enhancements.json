@@ -178,7 +178,7 @@
   "upcoming": [
     {
       "tag": "New",
-      "text": "Industry - Problem Marks: industries whose input stock has under 5% room left (a cargo delivered faster than it is used) get a mark in the Industries tab's Problems column, the cargo's fill, deliveries and use on hover."
+      "text": "Industry - Problem Marks: industries whose input stock has under 5% room left get a mark in the Industries tab's Problems column, the cargo's fill, deliveries, use and why it is full on hover (not used, nothing delivered, or delivered as fast as it's used)."
     },
     {
       "tag": "New",
