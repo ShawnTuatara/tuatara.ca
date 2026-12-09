@@ -798,9 +798,9 @@ alt = "A train station being placed next to an industry: a green walk strip alon
 caption = "Placing a station next to an industry."
 legend = "below"
 pins = [
-  { n = 1, x = 55.5, y = 32, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The walk from the station along the road, green once it reaches the industry's gate." },
-  { n = 2, x = 63.3, y = 12.2, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The industry's gate, blue where workers can walk to it." },
-  { n = 3, x = 79.5, y = 50.2, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The tooltip: the gate's walk against how far workers will walk." },
+  { n = 1, x = 56.9, y = 39.2, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The walk from the station along the road, green once it reaches the industry's gate." },
+  { n = 2, x = 63.9, y = 7.3, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The industry's gate, blue where workers can walk to it." },
+  { n = 3, x = 78.9, y = 51.4, mod = "station-enhancements", feature = "passengerWalkingDistance", text = "The tooltip: the gate's walk against how far workers will walk." },
 ]
 
 [[window.view]]

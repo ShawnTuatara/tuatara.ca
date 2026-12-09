@@ -33,10 +33,10 @@ shot = "STE-01"
 alt = "A train station being placed south-west of Wooler Oil Well: a green strip along the road to the oil well, a blue pin at its gate and a tooltip with the gate's walk."
 caption = "A station being placed next to Wooler Oil Well."
 pins = [
-  { n = 1, x = 55.5, y = 32, text = "The walk from the station along the road, green because it reaches the oil well's gate." },
-  { n = 2, x = 63.3, y = 12.2, text = "The industry's gate, blue: workers can walk here." },
-  { n = 3, x = 79.5, y = 50.2, text = "The gate is 257 m from the station's edge, and workers walk up to 263 m." },
-  { n = 4, x = 45, y = 52.7, text = "The station's catchment circle: it has to hold the industry for workers to come." },
+  { n = 1, x = 56.9, y = 39.2, text = "The walk from the station along the road, green because it reaches the oil well's gate." },
+  { n = 2, x = 63.9, y = 7.3, text = "The industry's gate, blue: workers can walk here." },
+  { n = 3, x = 78.9, y = 51.4, text = "The gate is 228 m from the station's edge, and workers walk up to 263 m." },
+  { n = 4, x = 40.2, y = 50.9, text = "The station's catchment circle: it has to hold the industry for workers to come." },
 ]
 
 [[feature.passengerWalkingDistance.figure]]
