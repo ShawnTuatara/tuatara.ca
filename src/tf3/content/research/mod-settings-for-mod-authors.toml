@@ -1,0 +1,227 @@
+# Developer guide: how a mod hands its settings to Mod Settings (tuatara_mod_settings), so a player can switch them
+# while the game runs. Written 2026-12-09 from the hub API (tf3-mods mods/tuatara_mod_settings/.../hub.script.tl),
+# Statistics Enhancements v0.12 and the 19 integrations on branches claude/mod-settings-* (knowledge/mods/<modid>.md,
+# "In-game switches"). Draft until Mod Settings is on mod.io and the integrations are tried in the game.
+title = "Mod Settings for mod authors"
+lead = """A mod's Settings are fixed once a save is loaded: the game reads them at the start and offers no way to change them in a running game. Mod Settings is one window where a player switches any mod's features off and on while playing. This page is how to hand it your mod's settings: what every one of my 20 mods that does it has in common, the variations by kind of feature, and the traps."""
+description = "Transport Fever 3 modding: how to integrate a mod with Mod Settings, so players can switch its features off and on while the game runs. The hub API, a two-level options module, saving switches with the save, game script relays and pitfalls."
+status = "Draft"
+updated = "2026-12-09"
+publish = false
+
+[[section]]
+title = "How it works"
+id = "how"
+text = """Mod Settings adds a gear button to the mod button area, top left. Its window lists every mod that has handed it a page: the mods on the left, the picked mod's settings in the middle, the picked setting's description and its control on the right.
+
+The two mods never load each other's files. They meet on a plain table, `tuataraModSettings`, that whoever comes first adds to the game's stock react module. Your mod puts its page there; Mod Settings reads the pages and draws them."""
+points = [
+  "**No dependency.** Your mod never requires a file of Mod Settings. Without it, nobody reads the page and your mod behaves exactly as its Settings say.",
+  "**Your mod keeps its own values.** The window calls your page's functions: `get` and `set` per setting, `load` once to read the save, `step` every frame to write it. Mod Settings stores nothing for you.",
+  "**Everything runs under `pcall`.** A page or setting that fails is logged once (with Mod Settings' Logging on) and skipped; it can't break the window or another mod's page.",
+  "**API version 1.** The table is `{ apiVersion = 1, pages = { [modId] = page }, revision }`. Registering again replaces your page.",
+]
+
+[[section]]
+title = "Two levels: Settings and switches"
+id = "levels"
+text = """Keep the mod's Settings as the hard switch and add the in-game switch on top of it. Every integration so far works this way, for a reason: a feature that is Off in the Settings installs nothing at all, so a player whose game breaks because of it can always turn it off there and load the save again.
+
+So each feature asks two questions. `installed(key)` is the Settings value, read once with `api.engine.config.getModParams()` and fixed for the load: it decides at bootstrap what gets hooked in. `on(key)` is installed and not switched off in the game: check it every time the feature acts."""
+code = '''-- options.script.tl (Teal). Scripts get mod.json params 1-based: 1 = Off, 2 = On.
+local OFF <const> = 1
+local switched : {string : boolean} = {}   -- false: switched off in the game
+local revision, dirty = 0, false
+
+options.installed = function(key : string) : boolean   -- the Settings value, fixed for the load
+  local values = readSettings()   -- getModParams()[MOD_ID], read once and kept
+  local value = values and values[key]
+  return value == nil or tonumber(value) ~= OFF
+end
+
+options.on = function(key : string) : boolean          -- check this wherever the feature acts
+  return switched[key] ~= false and options.installed(key)
+end
+
+options.set = function(key : string, value : boolean)  -- the page's set
+  if not options.installed(key) or options.on(key) == value then return end
+  if value then switched[key] = nil else switched[key] = false end
+  revision, dirty = revision + 1, true
+end'''
+after = "A setting that is Off in the Settings shows in the window greyed out, with a line saying where to turn it on. Register the page before your Settings checks, so those settings still show."
+
+[[section]]
+title = "Registering the page"
+id = "register"
+text = """Register from every GUI entry point the mod has (each replacement script's `doReplace`, each always-mounted plugin), through one function that does the work once. Which entry point runs first varies; whichever does, the page is there. A mod whose only GUI part loads late, or a game-script-only mod, needs a GUI entry point of its own: a replacement config whose `doReplace` only registers the page is enough."""
+code = '''global _ug_loadedModules : {string : any}
+
+local function stockReact() : {string : any}
+  for path, module in pairs(_ug_loadedModules or {}) do
+    if path:match("gui/main/react%.lua$") then return module as {string : any} end
+  end
+  return ug_require "::/gui/main/react.lua" as {string : any}
+end
+
+local registered = false
+options.registerPage = function()
+  if registered then return end
+  registered = true
+  pcall(function()
+    local react = stockReact()
+    local hub = react.tuataraModSettings as {string : any}
+    if hub == nil then
+      hub = { apiVersion = 1, pages = {}, revision = 0 }
+      react.tuataraModSettings = hub
+    end
+    (hub.pages as {string : any})[MOD_ID] = {
+      modId = MOD_ID,
+      name = function() : string return _("My Mod") end,
+      settings = options.pageSettings(),   -- one entry per mod.json param, in Settings order
+      load = options.load, step = options.save, revision = options.revision,
+    }
+    hub.revision = (tonumber(hub.revision) or 0) + 1
+  end)
+end'''
+
+[[section]]
+title = "The page and its settings"
+id = "page"
+code = '''-- one entry of options.pageSettings(), per mod.json param
+{
+  key = "rankColumn",
+  name = function() : string return _("Rank Column") end,
+  description = function() : string return _("A Rank column first in every statistics table.") end,
+  kind = "toggle",
+  get = function() : any return options.on("rankColumn") end,
+  set = function(value : any) options.set("rankColumn", value == true) end,
+  available = function() : boolean return options.installed("rankColumn") end,
+  unavailableReason = function() : string
+    return _("Off in this mod's Settings, so it isn't in this game: turn it On there to switch it here.")
+  end,
+}'''
+points = [
+  "**Page:** `modId`; `name()`; optional `description()` (shown on hover over the mod's name); optional `order` (default 1000, then by name); `settings`; optional `load()`, `step()` and `revision()`.",
+  "**Texts are functions** (`name`, `description`, a choice's `label`), so `_()` translates them when the window draws. A `\\n` breaks a line; long lines wrap.",
+  "**A setting:** `key`, `name()`, `description()`, `kind`, `get()`, `set(value)`, optional `available()` with `unavailableReason()`, optional `reload` (the window then says the change takes effect once the save is loaded again).",
+  "**Kinds:** `toggle` (a boolean: Off / On buttons), `choice` (one of `choices`, each `{ value, label() }`: a button per choice), `multi` (any of `choices`, a set `{ [value] = true }`: tick boxes) and `text` (a string, set when the field is accepted).",
+  "**One setting per mod.json param, in the Settings order,** with the param's name and tooltip. A player then finds the same settings in both places.",
+  "**`revision()`** changes whenever a value changes other than through the window (a load, the mod itself), so an open window shows it.",
+  "**`render(params)`** draws the page's right side yourself, free-form, in place of `settings` (`params.width` is the room in UI units). None of my mods needs it yet: the four kinds have covered everything.",
+]
+
+[[section]]
+title = "Keeping switches with the save"
+id = "save"
+text = """The page's `load` runs once on the main thread when Mod Settings first draws its button; `step` runs every frame on the main thread. That is where to read and write the save's GUI data: `api.gui` is restricted on step timers. Store only what differs from the Settings, so a save made before the player switched anything needs nothing stored."""
+code = '''local loaded, noWrite = false, false
+
+options.load = function()      -- the page's load: once, main thread
+  if loaded or noWrite then return end
+  local ok, data = pcall(api.gui.game.getGuiSaveData, MOD_ID)
+  if not ok then noWrite = true return end   -- never overwrite what couldn't be read
+  loaded = true
+  if type(data) == "table" and data.version == 1 and type(data.switches) == "string" then
+    for key in string.gmatch(data.switches, "([%w_]+)=0") do switched[key] = false end
+    revision = revision + 1
+  end
+end
+
+options.save = function()      -- the page's step: every frame, main thread
+  if not dirty or not loaded or noWrite then return end
+  dirty = false
+  local parts = {}
+  for key, value in pairs(switched) do
+    if value == false then parts[#parts + 1] = key .. "=0" end
+  end
+  local data = api.gui.game.getGuiSaveData(MOD_ID) or {}   -- keep the mod's other data
+  data.version, data.switches = 1, table.concat(parts, ";")
+  if not pcall(api.gui.game.setGuiSaveData, MOD_ID, data) then noWrite = true end
+end'''
+points = [
+  "**`setGuiSaveData` replaces the mod's whole table.** If the mod keeps other data under its id (a recorder, a list), read it, set the switch fields and write the whole table back, as above.",
+  "**A failed read stops all writes for the session.** The switches still work until the save is loaded again; the save keeps what it had.",
+  "**A `choice` setting** stores its value when it differs from the Settings (`checkInterval=3`), not only Off.",
+  "**Until `load` runs**, a switch saved Off is still on: the mod runs from bootstrap with its Settings, and Mod Settings calls `load` when its button first draws, moments after the game's UI is up.",
+]
+
+[[section]]
+title = "Making a switch take effect"
+id = "effect"
+text = """A switch must never change which hooks are installed. Stock react identifies hooks by the order a recipe calls them, so a hook that comes and goes inside a stock recipe breaks it. Keep every hook a feature installed, and gate the work inside it with `on(key)`: off, the hook passes straight through to stock."""
+points = [
+  "**A wrapped stock function** checks `on()` on every call and returns stock's result when off. The change shows the next time the game calls it: at once for something drawn every step, at the next redraw otherwise.",
+  "**A replaced recipe** calls stock's recipe when off. A hook that watches the switch inside a replacement runs in the caller's recipe: put it in a small recipe of your own instead.",
+  "**A plugin** (a card, a button) returns an empty layout when off, after calling the same hooks.",
+  "**Your own recipes** redraw from the options' revision, for example `engine_react_util.useStepStateTimer(options.revision, 0.25)`.",
+  "**A stock window** redraws from an `onChange` listener: change something the window watches (a filter state, a card's expanded state).",
+  "**A table** (`DataTable` with `ColumnDesc`) fixes its columns when it is made: give it a new `meta.localKey` per switch state, so it is made again.",
+  "**A window of your own** closes when its feature is switched off.",
+  "**Background work** (scans, recorders, timers) stops while off and starts afresh when switched on again: reset what it counted, so it doesn't report a gap as a finding.",
+]
+
+[[section]]
+title = "Features outside the GUI"
+id = "outside"
+text = """A switch lives in the GUI's Lua state. Code that runs elsewhere doesn't see it."""
+points = [
+  "**Game scripts (simulation).** Send the switches with `api.cmd.makeScriptingSendEventCmd`, handled by the game script's `handleEventScript`, and keep them in the game script's state: its `update` runs in a pool of Lua states, so a module local would only change in one of them. Send the whole set after every change and once per session (the save's GUI data stays the source of truth), and only when the feature is installed: with the feature Off in the Settings, the game script does nothing and listens to nothing.",
+  "**A game script's GUI side** (`guiHandleEvent`, `guiUpdate`) runs in a Lua state of its own too. Send the switch with `api.gui.fireGuiScriptEvent(MOD_ID, event, param)`, handled by the script's `guiHandleEventScript`: have it answer, and resend for a few frames until it does.",
+  "**Scripts the engine runs in its own state**, such as construction tooltip scripts on build 40454 and later: don't relay anything. While the feature is off, the GUI stops handing the script to the tool, so the change shows at the next tool pick.",
+  "**Hooks only set at load** (`runFn` / `loadScript` modifiers, construction params): they stay as the Settings installed them; gate the work inside, and give the setting `reload = true` or `available = false` with a reason if it can't follow at all.",
+]
+code = '''-- GUI, in the page's step: after a change, and once per session
+if options.installed("fix") then
+  api.cmd.sendCommand(api.cmd.makeScriptingSendEventCmd("", MOD_ID, "my_mod.switches",
+    { fix = options.on("fix") }))
+end
+
+-- my_mod.gs.lua: data() returns { updateScript = …,
+--   handleEventScript = { fileName = "my_mod.script@handleEvent" } }
+handleEvent = function(_params, state, _src, id, name, param)
+  if id ~= MOD_ID or name ~= "my_mod.switches" or type(param) ~= "table" then return end
+  local s = state:get() or {}
+  s.live = { fix = param.fix ~= false }   -- in the state: every Lua state of the pool sees it
+  state:set(s)
+end
+-- update: local s = state:get(); if s and s.live and s.live.fix == false then return end'''
+after = "A game script's state is saved with the game and outlives Mod Settings. If the player removes Mod Settings while a fix is switched off, the fix stays off until the GUI sends the set again; send it once per session from the mod's own always-mounted GUI part, not only from the page's `step`, so it does."
+
+[[section]]
+title = "Logging"
+id = "logging"
+text = """Give the Logging switch a different rule from the features: it can be switched both ways (also on when the Settings say off), it lasts only until the save is loaded again, and it is never saved. A bug report asks the player to turn Logging on in the Settings; that value then holds at every load, whatever was switched in the game."""
+
+[[section]]
+title = "Traps"
+id = "traps"
+points = [
+  "**Lua's 200 local limit** for a script's main chunk: a mod near it can't add a local per switch. Keep the switch state in one table.",
+  "**A new `handleEventScript`** (or any new file) needs a full game restart, not a save reload.",
+  "**`guiHandleEvent` must return nil** for the builder events it doesn't own: a returned table can block a build.",
+  "**Descriptions wrap** in the window, which grows with the game's Text Scaling: a param tooltip's short lines read better joined into sentences.",
+  "**A risky Off.** If switching a fix off brings a crash back, say so in its description.",
+]
+
+[[section]]
+title = "Checklist"
+id = "checklist"
+steps = [
+  "An options module with `installed`, `on`, `set`, `load`, `save` (the page's `step`) and `revision`.",
+  "Every feature gated with `on(key)` where it acts; no hook added or removed by a switch.",
+  "Redraws: your recipes from `revision`, stock windows from `onChange`, tables with a new `localKey`, own windows closed, background work stopped and reset.",
+  "`registerPage()` called from every GUI entry point, once.",
+  "Game script features: the switch sent to the game script and kept in its state.",
+  "Tested without Mod Settings (the Settings decide), and with it: each setting switched off and on with its window open, then a save and a reload (the switches kept), a feature Off in the Settings shown greyed, Logging back at its Settings value after the reload.",
+]
+
+[[section]]
+title = "Coming in Mod Settings"
+id = "planned"
+text = """Wishes from the mods hooked in so far, not in API version 1 yet:"""
+points = [
+  "A way to ask stock windows to redraw, or for a setting to say when its change shows (four mods asked).",
+  "A mark for a setting that lasts only for the session, or one saved with the game (two).",
+  "A flag at bootstrap saying Mod Settings is in the game (two). Until then, `api.engine.config.getModParams()` lists Mod Settings' own Settings when it is active.",
+  "A waiting state while a game script hasn't confirmed a switch yet, and a mark for a setting whose Off brings a known problem back (one each).",
+]

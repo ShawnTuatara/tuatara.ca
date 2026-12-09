@@ -67,6 +67,11 @@ links = [
 ]
 
 [[research]]
+title = "Mod Settings for mod authors"
+page = "mod-settings-for-mod-authors"
+text = "How a mod hands its settings to Mod Settings, so players can switch its features off and on while the game runs: the hub, two levels of switch, saving with the save, game script relays, and the traps 20 mods ran into."
+
+[[research]]
 title = "Planes that skip waypoints"
 text = "Where a plane's descent replaces its planned route with a straight-in approach, dropping the waypoints still ahead, and where a last waypoint survives."
 links = [
