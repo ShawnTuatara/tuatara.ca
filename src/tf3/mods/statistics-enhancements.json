@@ -187,6 +187,10 @@
     {
       "tag": "New",
       "text": "Problem Buttons: the Lines button turns red within seconds of a vehicle leaving a stop with cargo it couldn't unload there (no room at the warehouse, industry or town it goes to), long before the game's own Cargo Not Unloaded warning; the box's Not Unloaded tab lists the stop, the cargo and how much stayed aboard."
+    },
+    {
+      "tag": "Changed",
+      "text": "Problem Buttons: a station where more passengers wait for a line than all its vehicles seat is now a warning, not a problem: the Stations button turns yellow while it has only such warnings, red as before for any problem; in the box the Waiting tab comes last, each tab marked red or yellow."
     }
   ]
 }
