@@ -840,11 +840,12 @@ def where_name(key: str) -> str:
 # ---------------------------------------------------------------- other pages
 
 def prose_section(s: dict, folder: str, drafts: bool, where: str) -> str:
-    """A section: a title and any of text, points (a list), steps (a numbered list), after (muted) and
+    """A section: a title and any of text, code (a block, after text), points (a list), steps (a numbered list), after (muted) and
     figure (one inline table, or [[...section.figure]] blocks as on mod pages); its anchor is its id, else
     its slugified title. `figure_side = "right"` puts one figure beside the text (under it on narrow
     screens)."""
-    text = (f'{paras(s.get("text", ""))}{items(s["points"]) if s.get("points") else ""}'
+    code = f'<pre><code>{esc(s["code"])}</code></pre>' if s.get("code") else ""
+    text = (f'{paras(s.get("text", ""))}{code}{items(s["points"]) if s.get("points") else ""}'
             f'{items(s["steps"], ordered=True) if s.get("steps") else ""}{paras(s.get("after", ""), "muted")}')
     fig = ""
     if isinstance(s.get("figure"), list):
@@ -939,6 +940,10 @@ def build_change_links(c: dict) -> list[dict]:
 
 def build_section(b: dict, drafts: bool) -> str:
     where = f"builds {b['number']}"
+    for k in ("change", "bug"):
+        for x in b.get(k, []):
+            if "modding" in x:  # a modding list written after [[build.bug]] lands in that table, not the build
+                err(f"{where}: `modding` sits in a [[build.{k}]] table; put it before the build's first [[build.change]]")
     cls, label = BRANCH[b["branch"]]
     notes = b.get("notes", RELEASE_NOTES)
     head = (f'<div class="build-head"><h2>Build {esc(b["number"])}</h2><span class="badge {cls}">{label}</span>'
@@ -969,7 +974,7 @@ def build_section(b: dict, drafts: bool) -> str:
                      '<thead><tr><th>Bug</th><th>Mod</th><th>On this build</th><th>Notes</th></tr></thead>'
                      f'<tbody>{"".join(rows)}</tbody></table></div>')
     if b.get("modding"):
-        parts.append(f'<details class="modding"><summary>For modders: script changes</summary>{items(b["modding"])}</details>')
+        parts.append(f'<h3>For modders: script changes</h3><div class="modding">{items(b["modding"])}</div>')
     return f'<section class="window build" id="{esc(b["id"])}">{"".join(parts)}</section>'
 
 

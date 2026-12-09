@@ -1,0 +1,78 @@
+# Research page: build 40454 replaced how a mod adds construction tooltip lines (getProposalStringsFn ->
+# getProposalStringsScript), silently, and what porting Town and Station Enhancements took. Written from the
+# forum post (thread 4834, 2026-12-08) and tf3-mods knowledge/scripting/proposal-strings-40454-forum-post.md.
+# Kept current: an answer from Urban Games or another modder lands here in the same turn, `updated` with it.
+title = "Construction tooltip lines on build 40454"
+lead = """On build 40454 the lines my mods add to the construction tooltip, and the markers they draw while you bulldoze or place a stop or station, were simply gone. No error in the log. The way a mod adds those lines had changed under it. This page is what changed, what porting took, and the open problem it leaves: mods can no longer chain each other's lines."""
+description = "Transport Fever 3 modding research: build 40454 replaced getProposalStringsFn with getProposalStringsScript, run in the engine's own Lua state. What changed, how to port a mod, and the chaining problem between mods."
+status = "Reported"
+updated = "2026-12-08"
+publish = true
+
+[[section]]
+title = "The problem"
+id = "problem"
+text = """Two of my mods add lines to the construction tooltip: [Town Enhancements](mod:town-enhancements) names the town buildings the bulldozer would remove and counts the homes a new stop reaches, and [Station Enhancements](mod:station-enhancements) gives the walk from a station to nearby industries' gates. Both also draw markers on the map while the tool is open.
+
+On build 40444 this worked. On the 40454 / 40456 preview the lines and markers never showed, and the log had nothing: the mods set a field the game no longer reads. A mod that does this on 40456 doesn't crash; its lines just stop."""
+
+[[section]]
+title = "What changed"
+id = "changed"
+points = [
+  "**The field is a script name now.** `getProposalStringsFn` (a function) became `getProposalStringsScript`, a resource name `\"file.script@function\"`. Stock's is `::/gui/construction/proposal_strings.script@getProposalStrings`. The old key is ignored without a word. The tool params are builtin and reject unknown keys (\"Could not assign value to userdata\"), so a mod sets the new key only where the field exists.",
+  "**The engine runs that script in a Lua state of its own**, never the GUI's. For the bulldozer, street stops and a station's Configure it is a main-thread state that has `api.gui`; for station placement it is a state on the ConstructionBuilder thread with no `api.gui` at all. Nothing the mod's GUI code sets is visible there, and each state has its own copy of a module's locals.",
+  "**A street stop's preview carries no model.** `proposal.proposal.edgeObjectsToAdd[i].modelInstance` is nil (`resultEntity` -1, `category` 0); on 40444 the stop's position came from `modelInstance.transf`. Stations are unchanged: their circles still come from `proposalData.toAddData_native[i].subconstructionDatas_native[j].station.catchmentAreas`.",
+]
+after = "Where a mod used to wrap one function that ran beside the UI, computing its line, drawing its markers and calling the function before it, it now has to split that work across three places: a script the engine runs, a game script, and the UI."
+
+[[section]]
+title = "Porting a mod"
+id = "porting"
+text = """**Tooltip lines.** The line code moves into a module that doesn't touch the UI, and the tool params point at it. Its entry function calls the script that was there and adds its own line; anything the line needs is worked out in that state. The mod's `getActionParams` wrapper decides which build it is on by whether the new field exists:"""
+code = """-- GUI side, in the construction_react_util.getActionParams wrapper
+local STOCK = "::/gui/construction/proposal_strings.script@getProposalStrings"
+local ok, current = pcall(function() return params.getProposalStringsScript end)
+if ok and type(current) == "string" then                    -- 40454+
+  if current == STOCK then
+    params.getProposalStringsScript = "my_mod::/gui/my_mod/proposal_strings.script@lines"
+  end  -- another mod's script: it can only be called if its name is known
+else
+  -- 40444: wrap getProposalStringsFn as before
+end
+
+-- my_mod/content/gui/my_mod/proposal_strings.script.tl, run by the engine
+local M = {}
+M.lines = function(proposal, proposalData)
+  local stock = ug_require("::/gui/construction/proposal_strings.script.tl")
+  local lines = stock.getProposalStrings(proposal, proposalData) or {}
+  lines[#lines + 1] = myLine(proposal, proposalData)  -- no api.gui while placing stations
+  return lines
+end
+return M"""
+points = [
+  "**Markers and other drawing.** The script can't draw (no `api.gui` while placing stations), and the UI never sees the proposal. The stock `builder.proposalCreate` event still reaches a game script's `guiHandleEvent`; from there the mod sends plain numbers to the UI as a react event (`api.gui.fireReactEvent`). The proposal itself can't be sent (\"Error decoding argument #3\").",
+  "**A trap:** game-script modules are also loaded in every simulation pool state. A top-level `require` of `::/gui/main/react.lua` there logs \"Missing builtin recipeId for (WithComponentParams)\" in each one, even inside `pcall`. Load react and anything UI-related on the first event.",
+  "**Where a street stop goes.** The proposal re-lays the street piece the stop sits on: an entry in `proposal.proposal.addedSegments` with entity -1 whose `comp.objects` lists the stop, with that piece's lanes in `proposalData.entity2tn[-1]`. The stop tool puts the stop on the street under the cursor, so the mods take `api.gui.mouse.getTerrainPosition()` and snap it to the nearest point along those lanes. The circle drawn matches the game's.",
+  "**Both builds.** `tonumber(getBuildVersion())` works in every one of these states; below 40454 the mods keep the 40444 path.",
+]
+after = "Town Enhancements and Station Enhancements work this way on 40456 (tried in the game on 8 December 2026). hummer98 found that a `.script.lua` named in the field must define a global `data()` returning the module; Teal `.script.tl` modules that return their table work as they are."
+
+[[section]]
+title = "Chaining between mods"
+id = "chaining"
+text = """On 40444 any number of mods composed by wrapping the function, without knowing each other. A script name carries no closure, so on 40454 a mod can't hand the script it replaced to its own script. It can only call the ones before it that it knows by name.
+
+My two mods chain each other with one entry per known predecessor. hummer98's [Construction Altitude Tooltip](https://github.com/hummer98/tpf3-construction-altitude-tooltip) and its related mods encode the chain in the function name (`getProposalStringsAfterHpsRtr`) across their own list. Neither scheme knows the other: with Station Enhancements and Construction Altitude Tooltip both active, whichever installs second on station placement finds an unknown script, leaves it in place and drops its own line. Every new tooltip mod makes this worse."""
+
+[[section]]
+title = "Open questions"
+id = "open"
+text = """Asked of Urban Games, and of other modders, in the [forum thread](https://forum.urbangames.com/forum/index.php?thread/4834-40454-getproposalstringsfn-is-gone-porting-construction-tooltip-lines-and-placem/) (8 December 2026):"""
+steps = [
+  "Could the engine help mods compose, for example by taking a list of scripts and joining their lines, or by passing the previous script's name to the script?",
+  "Is the missing `modelInstance` on a street stop's preview intended, and is there a supported way to get a previewed stop's position?",
+  "Which Lua state runs `getProposalStringsScript`, and what API does it have? Today `api.gui` is there for some tools and not for others.",
+  "Is relaying `builder.proposalCreate` through a game script the intended way for the UI to draw from a proposal?",
+]
+after = "For other modders: one shared convention for chaining until the engine has an answer. hummer98's naming scheme would work if every tooltip mod used one shared list."

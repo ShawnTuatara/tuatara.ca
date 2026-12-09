@@ -59,6 +59,14 @@ page = "worker-reach"
 text = "A passenger station beside an oil well, and 0 of 10 workers for years. What decides it: the catchment circle has to cover the industry, and the walk to its gate, which may run on past the circle, has to fit within about 1.8 times the circle's radius."
 
 [[research]]
+title = "Construction tooltip lines on build 40454"
+page = "tooltip-lines-40454"
+text = "Build 40454 moved the tooltip lines a mod adds to a construction tool into a script the engine runs in its own Lua state. Mods that set the old field went silent with no error. What changed, how to port a mod, and why mods can no longer chain each other's lines."
+links = [
+  { label = "Forum thread", url = "https://forum.urbangames.com/forum/index.php?thread/4834-40454-getproposalstringsfn-is-gone-porting-construction-tooltip-lines-and-placem/" },
+]
+
+[[research]]
 title = "Planes that skip waypoints"
 text = "Where a plane's descent replaces its planned route with a straight-in approach, dropping the waypoints still ahead, and where a last waypoint survives."
 links = [

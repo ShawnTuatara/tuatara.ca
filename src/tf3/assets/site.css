@@ -421,6 +421,6 @@ table.builds td:nth-child(4) .verdict { margin: 2px 4px 2px 0; }
 .bchange .shot-box, .bchange .pair { margin-top: 12px; }
 table.bugs td:nth-child(3) { white-space: nowrap; }
 table.bugs td:first-child { white-space: normal; min-width: 12em; }
-details.modding { margin-top: 18px; }
-details.modding summary { cursor: pointer; color: var(--muted); }
-details.modding code { font-size: .88em; }
+.modding code { font-size: .88em; }
+pre { background: var(--base-light); border-radius: 6px; padding: 10px 12px; overflow-x: auto; margin: 10px 0; }
+pre code { background: none; padding: 0; font-size: .85em; line-height: 1.45; white-space: pre; overflow-wrap: normal; }

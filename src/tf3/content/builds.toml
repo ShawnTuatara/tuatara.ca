@@ -25,6 +25,18 @@ summary = """On Steam's preview branch (Transport Fever 3 → Properties → Bet
 
 Checked against the game's scripts, and played with all the mods on 40456 on 7 December: every mod loaded and ran with no errors in the game's log. Four features had stopped without an error; they were fixed and tried on 40456 on 8 December (below)."""
 
+modding = [
+  "**Breaks mods without an error.** Construction tools take their tooltip lines from a script (`getProposalStringsScript`, a resource name like `::/gui/construction/proposal_strings.script@getProposalStrings`) instead of a function (`getProposalStringsFn`). Builtin params raise an error on a key they don't know. A mod that still sets `getProposalStringsFn` gets no error on 40456, but its lines never show: only the script is called. The script runs in the engine's own Lua state (no `api.gui` while placing stations), a street stop's preview has no `modelInstance`, and mods can no longer chain each other's lines. [Research and porting notes](page:research/tooltip-lines-40454/) · [forum thread](https://forum.urbangames.com/forum/index.php?thread/4834-40454-getproposalstringsfn-is-gone-porting-construction-tooltip-lines-and-placem/).",
+  "The `line_warning` notification type is split into `line_issue` (a Caution) and `line_problem` (a Problem, a line without a path); new line issues include a specialised warehouse blocking a cargo.",
+  "The stop window (`cargofilter_window.tl`) is rebuilt: cards Cargo Load Configuration, Planned Vehicle Load at Departure, Departure Configuration and Advanced Options; the lowest fill level is 5 %.",
+  "The station window's Terminals card has a drag handle before each line stop (`StopDragHandle`); a drop calls `moveStopToTerminal`, which sets the stop's station and terminal and leaves `alternativeTerminals` alone.",
+  "A drag source's `grab` can return a drag preview as its third value; without one the game draws a default preview.",
+  "`ContentCard` takes `extraChildrenTitle` (widgets in the title row); text views take `useUnicodeCompatibilityFont` for player text.",
+  "`town_util.getTownState` and `getGrowthLevelMult` are deprecated shims: use `findTownState` and `getGrowthLevel`. Town ratings are cached.",
+  "Vehicle picture image views take `mouseTransparent` from their data (was always on), so the picture's new model-name tooltip can cover a tooltip set around it.",
+  "The statistics window is `movable`; once moved it gets the class `detached` and becomes `resizable` and `pinnable` (pinned at once), and its close fires the react event `closeStatisticsWindow`.",
+]
+
 [[build.change]]
 kind = "overlap"
 mod = "line-enhancements"
@@ -89,7 +101,9 @@ links = [
 game = "Construction tools: the extra lines in a tool's tooltip now come from a script the game runs on its own, apart from the windows. A street stop's preview no longer says where the stop goes."
 text = """On this build these features showed nothing while bulldozing, placing a stop or station, or changing a station's modules, and the game's log had no error. Bulldozer Building Type lost its line; Unreached Homes its line and map markers; Passenger Walking Distance its walk lines and tooltip lines.
 
-All three work again on 40456 (tried with the bulldozer, bus stops, a bus station and a station's modules). A street stop's place now comes from the pointer, snapped to the street, and its circle matches the game's. While a station's modules are changed, a hovered module's walk stays as long as it is hovered."""
+All three work again on 40456 (tried with the bulldozer, bus stops, a bus station and a station's modules). A street stop's place now comes from the pointer, snapped to the street, and its circle matches the game's. While a station's modules are changed, a hovered module's walk stays as long as it is hovered.
+
+For modders, what changed underneath, how the mods were ported and the chaining problem it leaves: [the research](page:research/tooltip-lines-40454/) · [forum thread](https://forum.urbangames.com/forum/index.php?thread/4834-40454-getproposalstringsfn-is-gone-porting-construction-tooltip-lines-and-placem/)."""
 answer = "Fixed before the mods' first release."
 
 [[build.change]]
@@ -189,18 +203,6 @@ mod_name = "Bug Fix - Maintenance Window"
 state = "unchecked"
 text = "The window's code is unchanged, but 40456 fixes a crash with mods that change vehicle transport types, which may be what put a non-vehicle in the list."
 
-modding = [
-  "Construction tools take their tooltip lines from a script (`getProposalStringsScript`, a resource name like `::/gui/construction/proposal_strings.script@getProposalStrings`) instead of a function (`getProposalStringsFn`). Builtin params raise an error on a key they don't know. A mod that still sets `getProposalStringsFn` gets no error on 40456, but its lines never show: only the script is called.",
-  "The `line_warning` notification type is split into `line_issue` (a Caution) and `line_problem` (a Problem, a line without a path); new line issues include a specialised warehouse blocking a cargo.",
-  "The stop window (`cargofilter_window.tl`) is rebuilt: cards Cargo Load Configuration, Planned Vehicle Load at Departure, Departure Configuration and Advanced Options; the lowest fill level is 5 %.",
-  "The station window's Terminals card has a drag handle before each line stop (`StopDragHandle`); a drop calls `moveStopToTerminal`, which sets the stop's station and terminal and leaves `alternativeTerminals` alone.",
-  "A drag source's `grab` can return a drag preview as its third value; without one the game draws a default preview.",
-  "`ContentCard` takes `extraChildrenTitle` (widgets in the title row); text views take `useUnicodeCompatibilityFont` for player text.",
-  "`town_util.getTownState` and `getGrowthLevelMult` are deprecated shims: use `findTownState` and `getGrowthLevel`. Town ratings are cached.",
-  "Vehicle picture image views take `mouseTransparent` from their data (was always on), so the picture's new model-name tooltip can cover a tooltip set around it.",
-  "The statistics window is `movable`; once moved it gets the class `detached` and becomes `resizable` and `pinnable` (pinned at once), and its close fires the react event `closeStatisticsWindow`.",
-]
-
 # ------------------------------------------------------------------ 40444
 
 [[build]]
@@ -209,6 +211,14 @@ number = "40444"
 date = "2026-11-19"
 branch = "stable"
 summary = """The current Stable build: on the preview branch from 17 November, for everyone from 19 November. The Line Manager got filters and a quicker way to set a stop's passengers."""
+
+modding = [
+  "`gameCtx.notificationCache` replaces `gameCtx.accessNotificationCacheFn` (still there as a deprecated alias).",
+  "Statistics Problems cells read `userParam.persistingEntity2NotificationRef` (was `notificationState`).",
+  "`line_util.filterLine` is a deprecated shim of `api.engine.util.line.filterLineCarriers`.",
+  "The Line Manager's add-stop hover is `addStopHoveredStationRef` (was `addStopHoveredStationState`).",
+  "The Line Manager's `createCarrierCategoryFilter` takes a new `capacityFilter` param for the cargo / passenger filter.",
+]
 
 [[build.change]]
 kind = "replaced"
@@ -299,14 +309,6 @@ mod = "tuatara_bugfix_game_speed"
 mod_name = "Bug Fix - Game Speed Drop"
 state = "still"
 text = "Seen on this build: the game sat at 3× for 90 of 133 minutes."
-
-modding = [
-  "`gameCtx.notificationCache` replaces `gameCtx.accessNotificationCacheFn` (still there as a deprecated alias).",
-  "Statistics Problems cells read `userParam.persistingEntity2NotificationRef` (was `notificationState`).",
-  "`line_util.filterLine` is a deprecated shim of `api.engine.util.line.filterLineCarriers`.",
-  "The Line Manager's add-stop hover is `addStopHoveredStationRef` (was `addStopHoveredStationState`).",
-  "The Line Manager's `createCarrierCategoryFilter` takes a new `capacityFilter` param for the cargo / passenger filter.",
-]
 
 # ------------------------------------------------------------------ before 40444
 
