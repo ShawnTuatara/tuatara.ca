@@ -783,7 +783,7 @@ alt = "The bulldozer's tooltip naming the town building it points at: Residentia
 caption = "The bulldozer's cost tooltip names the building."
 legend = "below"
 pins = [
-  { n = 1, x = 63, y = 46.2, mod = "town-enhancements", feature = "bulldozerBuildingType", text = "The building's kind, right under Costs." },
+  { n = 1, x = 40.5, y = 50, mod = "town-enhancements", feature = "bulldozerBuildingType", text = "The building's kind, right under Costs." },
 ]
 
 [[window]]
@@ -822,9 +822,9 @@ alt = "A bus stop being placed in a town: blue pins on the homes it reaches, red
 caption = "Placing a bus stop in a town."
 legend = "below"
 pins = [
-  { n = 1, x = 43.5, y = 30, mod = "town-enhancements", feature = "unreachedHomes", text = "Blue pins on the homes the new stop reaches." },
-  { n = 2, x = 24.5, y = 52.5, mod = "town-enhancements", feature = "unreachedHomes", text = "A red ? on homes no passenger stop reaches." },
-  { n = 3, x = 61.8, y = 47.3, mod = "town-enhancements", feature = "unreachedHomes", text = "The tooltip: homes in reach, how many are new and how many nearby no stop reaches." },
+  { n = 1, x = 54.7, y = 27.8, mod = "town-enhancements", feature = "unreachedHomes", text = "Blue pins on the homes the new stop reaches." },
+  { n = 2, x = 58, y = 15.5, mod = "town-enhancements", feature = "unreachedHomes", text = "A red ? on homes no passenger stop reaches." },
+  { n = 3, x = 62, y = 40, mod = "town-enhancements", feature = "unreachedHomes", text = "The tooltip: homes in reach, how many are new and how many nearby no stop reaches." },
 ]
 
 [[window.view]]
@@ -834,7 +834,7 @@ alt = "A bus stop being placed in a town: every existing stop's catchment circle
 caption = "Every stop's catchment circle, drawn alike while you place a stop."
 legend = "below"
 pins = [
-  { n = 1, x = 72, y = 49, mod = "station-enhancements", feature = "catchmentCircles", text = "Every stop's circle, drawn strong and alike." },
+  { n = 1, x = 62.5, y = 51, mod = "station-enhancements", feature = "catchmentCircles", text = "Every stop's circle, drawn strong and alike." },
 ]
 
 [[window]]

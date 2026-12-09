@@ -91,11 +91,11 @@ what = "Pointing the bulldozer at a town building names it in the cost tooltip, 
 
 [[feature.bulldozerBuildingType.figure]]
 shot = "TE-02"
-alt = "The bulldozer's tooltip: Costs $300,000, Residential Building, Reputation -1%, with the building highlighted beside it."
+alt = "The bulldozer's tooltip: Costs $150,000, Residential Building, Reputation -4%, with the building highlighted beside it."
 caption = "The bulldozer pointed at a home."
 pins = [
-  { n = 1, x = 63, y = 46.2, text = "The building's kind, as the game's town windows name it." },
-  { n = 2, x = 36.5, y = 48, text = "The building the bulldozer is pointing at." },
+  { n = 1, x = 40.5, y = 50, text = "The building's kind, as the game's town windows name it." },
+  { n = 2, x = 33.2, y = 60.6, text = "The building the bulldozer is pointing at." },
 ]
 
 [feature.bulldozerDistrictColors]
@@ -135,19 +135,19 @@ good = [
 
 [[feature.unreachedHomes.figure]]
 shot = "TE-06"
-alt = "A bus stop being placed in Winterton: blue pins on the homes in its circle, red question marks on homes at the western edge that no stop reaches, and a tooltip: Homes in reach: 73, none new, 302 not reached nearby."
-caption = "A bus stop being placed in Winterton."
+alt = "A bus stop being placed in Surat: blue pins on the homes in its circle, red question marks on homes at the northern edge that no stop reaches, and a tooltip: Homes in reach: 52, none new, 14 not reached nearby."
+caption = "A bus stop being placed in Surat."
 pins = [
-  { n = 1, x = 43.5, y = 30, text = "Blue pins on the homes the new stop reaches." },
-  { n = 2, x = 24.5, y = 52.5, text = "A red ? on homes no passenger stop reaches." },
-  { n = 3, x = 61.8, y = 47.3, text = "73 homes in reach, none of them new, and 302 nearby that no stop reaches." },
+  { n = 1, x = 54.7, y = 27.8, text = "Blue pins on the homes the new stop reaches." },
+  { n = 2, x = 58, y = 15.5, text = "A red ? on homes no passenger stop reaches." },
+  { n = 3, x = 62, y = 40, text = "52 homes in reach, none of them new, and 14 nearby that no stop reaches." },
 ]
 
 [[feature.unreachedHomes.figure]]
 shot = "TE-06b"
-alt = "The same placement with Coverage picked: yellow marks on reached homes that use lines for under half their trips, and a tooltip: Homes in reach: 51, none new, 302 not reached nearby."
+alt = "The same placement with Coverage picked: yellow marks on reached homes that use lines for under half their trips, and a tooltip: Homes in reach: 52, none new, 14 not reached nearby."
 caption = "The same, with Coverage picked in the settings."
 pins = [
-  { n = 1, x = 37.5, y = 20.5, text = "A yellow ! on reached homes that use lines for under half their trips." },
-  { n = 2, x = 64.5, y = 45.5, text = "The tooltip counts only the homes in the circle." },
+  { n = 1, x = 49.1, y = 21.9, text = "A yellow ! on reached homes that use lines for under half their trips." },
+  { n = 2, x = 62, y = 40, text = "The tooltip counts only the homes in the circle." },
 ]

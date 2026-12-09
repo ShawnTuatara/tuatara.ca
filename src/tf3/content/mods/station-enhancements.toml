@@ -65,14 +65,14 @@ what = "While you place a station or stop, every station's catchment circle is d
 caption = "Placing a bus stop in a town with several stops, in the game and with the mod."
 [feature.catchmentCircles.figure.before]
 shot = "STE-03-stock"
-alt = "A bus stop being placed in Winterton: the catchment circles of the existing stops show only as faint outlines."
+alt = "A bus stop being placed in Surat: the catchment circles of the existing stops show only as faint outlines."
 pins = [
-  { n = 1, x = 76.5, y = 50.7, text = "The game draws existing stops' circles as barely visible outlines." },
+  { n = 1, x = 42.8, y = 67.7, text = "The game draws existing stops' circles as barely visible outlines." },
 ]
 [feature.catchmentCircles.figure.after]
 shot = "STE-03"
 alt = "The same placement with the mod: every stop's circle has a strong outline and a light fill."
 pins = [
-  { n = 1, x = 72, y = 49, text = "Every stop's circle, drawn strong and alike." },
-  { n = 2, x = 75, y = 70, text = "The circles overlap where stops cover the same homes." },
+  { n = 1, x = 42.8, y = 67.7, text = "Every stop's circle, drawn strong and alike." },
+  { n = 2, x = 62.5, y = 51, text = "The circles overlap where stops cover the same homes." },
 ]
