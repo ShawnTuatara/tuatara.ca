@@ -11,7 +11,7 @@ title = "Game builds and the mods"
 lead = """Every build of Transport Fever 3 that Urban Games released, newest first, and what it did to the mods: game features that replaced a mod's feature or overlap it, changes that need a mod update, and whether the game bugs the bug-fix mods work around are fixed yet."""
 description = "Transport Fever 3 game builds and the tuatara mods: which game features replaced or overlap a mod feature, and which game bugs are fixed."
 updated = "2026-12-08"
-publish = false
+publish = true
 after = """Found by comparing the game's own scripts from one build to the next, and by playing on it. Where a build hasn't been played with the mods yet, the page says so."""
 
 # ------------------------------------------------------------------ 40454 / 40456

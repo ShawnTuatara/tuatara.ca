@@ -254,6 +254,9 @@ def figure(fig: dict, folder: str, drafts: bool, where: str, height_share: float
     if not img:
         if drafts:
             return pending(fig)
+        # a figure marked pending (its shot not taken yet) is left out of the public page until it is
+        if fig.get("pending"):
+            return ""
         err(f"{where}: screenshot {folder}/{fig['shot']} is missing")
         return ""
     pins = fig.get("pins", [])
