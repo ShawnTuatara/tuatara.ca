@@ -1,7 +1,7 @@
 # Developer guide: how a mod hands its settings to Mod Settings (tuatara_mod_settings), so a player can switch them
 # while the game runs. Written 2026-12-09 from the hub API (tf3-mods mods/tuatara_mod_settings/.../hub.script.tl) and
 # the 20 integrations; rewritten the same day around the shared client every one of them now uses
-# (mods/tuatara_mod_settings/content/gui/tuatara_mod_settings/mod_settings_client.script.tl, version 1).
+# (mods/tuatara_mod_settings/content/gui/tuatara_mod_settings/mod_settings_client.script.tl, version 2).
 # Draft until Mod Settings is on mod.io and the integrations are tried in the game.
 title = "Mod Settings for mod authors"
 lead = """A mod's Settings are fixed once a save is loaded: the game reads them at the start and offers no way to change them in a running game. Mod Settings is one window where a player switches any mod's features off and on while playing. This page is how to hand it your mod's settings: copy one file into your mod, list your settings, and gate each feature where it acts. All 20 of my mods that do it work this way."""
@@ -63,7 +63,7 @@ return client.new({
   switches = SWITCHES,
 })'''
 points = [
-  "**A switch:** `key` (the param's key), `name()`, `description()` (or a `tooltip()` with short lines, joined into one), `kind` `toggle` (default) or `choice` with `choices` `{ label() }` in `values` order, `defaultIndex`, `logOnly` for Logging, `relayed` for a game script (below), `reload` when a change only shows after a reload, `available()` with `unavailableReason()` to grey it out for a reason of your own.",
+  "**A switch:** `key` (the param's key), `name()`, `description()` (or a `tooltip()` with short lines, joined into one), `kind` `toggle` (default) or `choice` with `choices` `{ label() }` in `values` order, `defaultIndex`, `logOnly` for Logging, `relayed` for a game script (below), `reload` when a change only shows after a reload, `available()` with `unavailableReason()` to grey it out for a reason of your own, and `installed()` when the feature is installed by another rule than \"past its first value in the Settings\" (say, an interval whose first value is no \"Off\" and that another setting installs; read `settingsValue` in it, never `installed`).",
   "**Texts are functions**, so `_()` translates them when the window draws. A `\\n` breaks a line; long lines wrap.",
   "**The page:** `name()`, optional `description()` (shown on hover over the mod's name) and `order` (default 1000, then by name).",
   "**Same names in both places.** One switch per param, in the Settings order, with the param's name: a player finds the same settings in the Settings and in the window.",
@@ -152,7 +152,7 @@ guiHandleEvent = function(id, name, param)
   return nil
 end'''
 points = [
-  "**`simulation`** sends `api.cmd.makeScriptingSendEventCmd` to the game script's `handleEventScript`. Keep the values in the game script's state, not a module local: `update` runs in a pool of Lua states.",
+  "**`simulation`** sends `api.cmd.makeScriptingSendEventCmd` to the game script's `handleEventScript`. Keep the values in the game script's state, not a module local: `update` runs in a pool of Lua states. The client reads the Settings once per Lua state; call `options.refreshSettings()` now and then (every few seconds of game time, and when game time goes back) in case a state outlives a save load.",
   "**`guiScript`** sends `api.gui.fireGuiScriptEvent` to the game script's `guiHandleEventScript`, a Lua state of its own; `receive` switches the options there and answers, and the client sends again until it does.",
   "**Once per session.** When Mod Settings runs, the first set waits for the save's switches; without it, the client sends the Settings values. So a game script never keeps a switch from a session that had Mod Settings: that's why `step` must also run from your own always-mounted part.",
   "**Only while a relayed feature is installed**, and when `relayWhen()` (optional) says so: with the feature Off in the Settings the game script does nothing and listens to nothing.",
@@ -192,7 +192,7 @@ steps = [
 [[section]]
 title = "Coming in Mod Settings"
 id = "planned"
-text = """Wishes from the mods hooked in so far, not in the client's version 1 yet:"""
+text = """Wishes from the mods hooked in so far, not in the client's version 2 yet:"""
 points = [
   "A way to ask stock windows to redraw, or for a setting to say when its change shows (four mods asked).",
   "A waiting state while a game script hasn't confirmed a switch yet, and a mark for a setting whose Off brings a known problem back (one each).",
