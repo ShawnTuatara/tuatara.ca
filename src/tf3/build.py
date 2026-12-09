@@ -884,7 +884,7 @@ def research_page(slug: str, pg: dict, drafts: bool, built: str) -> str:
             f'{paras(meta, "muted") if meta else ""}</section>')
     toc = "".join(f'<li><a href="#{esc(s.get("id") or slugify(s["title"]))}">{esc(s["title"])}</a></li>' for s in pg["section"])
     body = (f'<div class="wrap">{head}<section class="window"><h2>On this page</h2><ul class="link-list">{toc}</ul></section>'
-            f'<div class="prose wide">{secs}</div></div>')
+            f'<div class="prose">{secs}</div></div>')
     return page(title=f"{pg['title']} · TF3 research by tuatara", description=pg.get("description") or clean(pg["lead"]),
                 crumbs=[("TF3", "../../"), ("Research", "../../#research"), (pg["title"], None)], body=body,
                 canonical=f"{TF3_URL}research/{slug}/", current="research", draft=not pg.get("publish"), built=built)
