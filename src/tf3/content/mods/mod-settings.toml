@@ -1,0 +1,104 @@
+modid = "tuatara_mod_settings"
+group = "tools"
+order = 4
+status = "soon"
+publish = false
+card = "Change your mods' settings while you play, without loading the save again."
+card_image = "SET-02"
+lead = "A mod's Settings are fixed once a save is loaded: to switch a feature off, you go back to the main menu and load the game again. This mod puts the settings of the mods that hand them over in one window: pick a mod, pick a setting, read what it does and switch it while you play."
+description = "Mod Settings for Transport Fever 3: one window to change your mods' settings while the game runs, with tags and a search to find a mod or a setting."
+compat = "Works with any map. The window lists the mods that hand it their settings: all of mine so far. Other mods keep their settings in the game's mod list only. Without this mod, or with it removed, every mod follows its Settings again."
+intro = """
+**For mod authors:** a mod can hand its settings to this window, or draw its own part of it, without depending on this mod: [Mod Settings for mod authors](page:research/mod-settings-for-mod-authors/) shows how.
+"""
+features = ["settingsButton", "tags", "search"]
+
+[feature.settingsButton]
+title = "Settings While You Play"
+where = ["mod-buttons"]
+why = """
+The game reads a mod's Settings when a save loads and offers no way to change them in a running game. Trying a feature without it, or switching off one that gets in the way, means saving, going back to the main menu, changing the mod's Settings and loading the game again.
+"""
+what = """
+A gear button beside Data Layers opens the Mod Settings window. At the left are the mods that hand it their settings. Pick one, and its settings show in the middle with their values now. Pick a setting, and its switch or choices show at the right with what it does. A change takes effect at once, with no reload.
+"""
+how = [
+  "Click the gear button beside Data Layers.",
+  "Pick a mod at the left, then one of its settings in the middle.",
+  "Switch it at the right: Off / On, or one of its choices.",
+]
+good = [
+  "Your changes are kept with the save when you save the game. A new game starts from each mod's Settings.",
+  "A feature that is Off in the mod's Settings is greyed here, with the reason: switch it on in the Settings for that save first.",
+  "A Logging switch isn't kept with the save.",
+  "Some changes show the next time a window or tool is opened, such as a tooltip while placing a station.",
+]
+
+[[feature.settingsButton.figure]]
+shot = "SET-02"
+alt = "The Mod Settings window: a Tags button and a list of mods at the left with Statistics Enhancements picked, its eleven settings with their values in the middle, Problem Buttons picked, and at the right its Off / On switch and description."
+caption = "Statistics Enhancements picked, and its Problem Buttons setting."
+pins = [
+  { n = 1, x = 19, y = 82.6, text = "The mods that hand over their settings: pick one." },
+  { n = 2, x = 40, y = 15.1, text = "Its settings, each with its value now." },
+  { n = 3, x = 72.6, y = 13.3, text = "Switch the picked setting: it takes effect at once." },
+  { n = 4, x = 62.7, y = 27.8, text = "What the setting does." },
+]
+
+[[feature.settingsButton.figure]]
+shot = "SET-01"
+alt = "The buttons at the top left of the screen, the gear last, with its tooltip Mod Settings."
+caption = "The gear button beside Data Layers opens the window."
+pins = [
+  { n = 1, x = 53.6, y = 12, text = "Mod Settings' gear: a click opens or closes the window." },
+]
+
+[feature.tags]
+setting = "settingsButton"
+title = "Filter by Tag"
+where = ["mod-buttons"]
+why = """
+With many mods in the list, finding the one that changes, say, the industry window means reading every name.
+"""
+what = """
+Every mod in the list has up to three tags, such as Enhancement, Bug Fix or Tool, and the part of the game it touches: Industry, Line, Station. The Tags button at the top of the mod list opens them, each with how many mods have it. Tick tags, and only the mods with every ticked tag stay in the list.
+"""
+good = [
+  "The button shows how many tags are ticked, and Clear at the bottom of the list unticks them all.",
+]
+
+[[feature.tags.figure]]
+shot = "SET-04"
+alt = "The Tags list open beside the mod list, Enhancement and Industry ticked, the button reading Tags (2), and only Industry Enhancements left in the mod list."
+caption = "Enhancement and Industry ticked: Industry Enhancements is the one mod with both."
+pins = [
+  { n = 1, x = 39.1, y = 30.5, text = "Tick tags; each shows how many mods have it." },
+  { n = 2, x = 12.6, y = 10.7, text = "How many tags are ticked." },
+  { n = 3, x = 18.4, y = 15.3, text = "The mods with every ticked tag." },
+  { n = 4, x = 31, y = 87.1, text = "Clear unticks them all." },
+]
+
+[feature.search]
+setting = "settingsButton"
+title = "Search"
+where = ["mod-buttons"]
+why = """
+You may remember what a setting does but not its name, or which mod has it.
+"""
+what = """
+The search field in the window's title row looks through mod names, setting names and setting descriptions as you type. Only the mods and settings that match stay, the matching text marked: yellow in a name, bold in a description. A setting found only by its description gets a filter mark after its name.
+"""
+good = [
+  "The x at the field's end clears the search.",
+]
+
+[[feature.search.figure]]
+shot = "SET-05"
+alt = "The Mod Settings window searched for line: the mod list narrowed to nine mods with Line Enhancements picked, Line marked yellow in names, filter marks on settings found by their description, and the description of Assign Lines with Line in bold."
+caption = "A search for \"line\", Line Enhancements picked."
+pins = [
+  { n = 1, x = 74.7, y = 4.8, text = "Type to search names and descriptions." },
+  { n = 2, x = 16.7, y = 25.7, text = "The match marked in yellow in a name." },
+  { n = 3, x = 41.4, y = 20.3, text = "A filter mark: this setting was found by its description." },
+  { n = 4, x = 74.7, y = 28.9, text = "The match in bold in the description." },
+]

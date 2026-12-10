@@ -1,0 +1,30 @@
+{
+  "modid": "tuatara_mod_settings",
+  "name": "Mod Settings",
+  "summary": "Change your mods' settings while you play, no reload",
+  "description": "Change your mods' settings while you play. One gear button, one window: pick a mod, pick a setting, read what it does and switch it, no reload.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/mod-settings/",
+  "params": [
+    {
+      "key": "settingsButton",
+      "name": "Mod Settings",
+      "tooltip": "A gear button at the top left opens the Mod Settings window: the settings mods share with it, changed while you play.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
+      "key": "logging",
+      "name": "Logging",
+      "tooltip": "Writes the mod's messages to the game log (stdout.txt), for bug reports.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "Off"
+    }
+  ],
+  "releases": [],
+  "upcoming": []
+}

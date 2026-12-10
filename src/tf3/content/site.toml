@@ -737,6 +737,28 @@ pins = [
   { n = 3, x = 73, y = 77, mod = "bug-watch-stuck-passengers", feature = "stuckPassengers", text = "The stop where they are stuck, and how many wait there." },
 ]
 
+[[window.view]]
+tab = "Mod Settings"
+
+[[window.view.figure]]
+shot = "mod-settings/SET-01"
+alt = "The buttons at the top left of the screen, Mod Settings' gear last, with its tooltip"
+caption = "Mod Settings' gear, last among the mods' buttons."
+pins = [
+  { n = 1, x = 53.6, y = 12, mod = "mod-settings", feature = "settingsButton", text = "Gear button: opens the Mod Settings window." },
+]
+
+[[window.view.figure]]
+shot = "mod-settings/SET-02"
+alt = "The Mod Settings window: the mod list with a Tags button, Statistics Enhancements' settings with their values, and Problem Buttons' Off / On switch and description"
+caption = "The Mod Settings window: pick a mod, pick a setting, switch it while you play."
+pins = [
+  { n = 1, x = 17, y = 10.7, mod = "mod-settings", feature = "tags", text = "Tags: only the mods with every ticked tag." },
+  { n = 2, x = 72, y = 4.8, mod = "mod-settings", feature = "search", text = "Search mod names, setting names and descriptions." },
+  { n = 3, x = 40, y = 76, mod = "mod-settings", feature = "settingsButton", text = "The picked mod's settings, each with its value now." },
+  { n = 4, x = 78, y = 13, mod = "mod-settings", feature = "settingsButton", text = "Switch the picked setting: it takes effect at once, with no reload." },
+]
+
 [[window]]
 key = "laying-track"
 name = "Laying Track"
