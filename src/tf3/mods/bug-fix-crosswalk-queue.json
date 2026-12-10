@@ -32,15 +32,15 @@
       "items": [
         {
           "tag": "New",
-          "text": "Unstick Crosswalks: with the Mod Settings mod in the game, switch the fix off and on while you play, no reload; Off stops the checks and nudges, and the switch is saved with the game (Off in this mod's Settings stays off)."
+          "text": "Unstick Crosswalks: with the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) mod in the game, switch the fix off and on while you play, no reload; Off stops the checks and nudges, and the switch is saved with the game (Off in this mod's Settings stays off)."
         },
         {
           "tag": "New",
-          "text": "Logging: switch it in the Mod Settings window while you play; it lasts until the save is loaded again."
+          "text": "Logging: switch it in the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) window while you play; it lasts until the save is loaded again."
         },
         {
           "tag": "Fixed",
-          "text": "Unstick Crosswalks: switched off in the Mod Settings window, the fix comes back on as this mod's Settings say once Mod Settings is taken out of the game (it stayed off for good)."
+          "text": "Unstick Crosswalks: switched off in the [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) window, the fix comes back on as this mod's Settings say once that mod is taken out of the game (it stayed off for good)."
         }
       ]
     },
