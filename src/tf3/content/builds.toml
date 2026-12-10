@@ -10,9 +10,133 @@
 title = "Game builds and the mods"
 lead = """Every build of Transport Fever 3 that Urban Games released, newest first, and what it did to the mods: game features that replaced a mod's feature or overlap it, changes that need a mod update, and whether the game bugs the bug-fix mods work around are fixed yet."""
 description = "Transport Fever 3 game builds and the tuatara mods: which game features replaced or overlap a mod feature, and which game bugs are fixed."
-updated = "2026-12-08"
+updated = "2026-12-10"
 publish = true
 after = """Found by comparing the game's own scripts from one build to the next, and by playing on it. Where a build hasn't been played with the mods yet, the page says so."""
+
+# ------------------------------------------------------------------ 40459
+
+[[build]]
+id = "b40459"
+number = "40459"
+date = "2026-12-10"
+branch = "preview"
+summary = """On Steam's preview branch (Transport Fever 3 → Properties → Betas → **preview**). Industries now move to newer-era models as the years pass and the game opens new industries on its own; notifications have sounds; the comfort bar bug is fixed.
+
+Checked against the game's scripts only: not yet played with the mods."""
+
+modding = [
+  "**Tooltip lines from a function again.** Construction tools take `getProposalStringsFn` again beside 40454's `getProposalStringsScript`. The function runs in the UI after the script, as `(proposal, proposalData, proposalStringsInput, strings, params)`: it gets the script's lines and returns lines to add (`params.override = true` replaces them). The game's default, `construction_react_util.defaultGetProposalStringsFn`, is there for mods to wrap, so mods can chain each other's lines again. `proposalStringsInput.terrainPos` is the terrain point under the pointer. [Research](page:research/tooltip-lines-40454/).",
+  "Mod parameters: the Settings window draws a divider between parameters of different `group` and shows a parameter's `tooltip` on its row. New keys: `displayMode` (Compact, Horizontal, Vertical, Sparse), `numbers`, `tooltips`, `images`.",
+  "Mod Hub's upload check reports mods that call privileged or deprecated APIs, listed in `base/mod_validator_apis.lua` (deprecated: `town_util.GetRatings`, `getTownState`, `getGrowthLevelMult`, `line_util.filterLine`, …).",
+  "Windows can be modal: `addWindow` and `addSingletonWindow` take `modal`; `DialogWindow` no longer has `setBlockedForModal`.",
+  "Map hover tooltips list an entity's notifications when given `persistingEntity2NotificationRef`.",
+  "New cursors `HandOpen` (drag grips) and `Move`. New modules `construction_util` (`isConstructionModifiable`; `entity_window_util.isConstructionModifiableEngine` is a deprecated shim) and `industry_spawn_util`; the industries game script upgrades industries by era and opens new ones (`industries_config`).",
+  "The statistics window is 1536 / 1728 / 1843 UI units wide by text size, with no 1800 cap. The lowest stop fill level is 1 % (was 5 %).",
+]
+
+[[build.change]]
+kind = "related"
+links = [
+  { mod = "town-enhancements", feature = "bulldozerBuildingType" },
+  { mod = "town-enhancements", feature = "unreachedHomes" },
+  { mod = "station-enhancements", feature = "passengerWalkingDistance" },
+]
+game = "Construction tools: mods can add tooltip lines from the UI again, next to each other's."
+text = """These three features were moved to 40454's script way (below). On 40459 they still take that way, which should keep working; not yet tried. The function's return would let them draw their markers and walk lines from the UI directly and add their lines beside other tooltip mods' instead of one replacing the other."""
+answer = "To decide: move them to the function on 40459 and later, keeping 40444 and 40454 working."
+
+[[build.change]]
+kind = "related"
+links = [
+  { mod = "statistics-enhancements", feature = "largestFirst" },
+  { mod = "statistics-enhancements", feature = "townGrowthColumn" },
+]
+game = "Mod Hub: the upload check names deprecated game functions a mod calls."
+text = """Sorting the Towns tab's rating gauges worst first and the Town Growth Column read the town ratings and growth through three game functions the check lists as deprecated. They still work on 40459. Whether the check only warns or refuses an upload isn't known yet."""
+answer = "Switch to the new functions where the game has them, keep the old ones on 40444."
+
+[[build.change]]
+kind = "related"
+links = [
+  { mod = "todo-list", feature = "elementLinks" },
+  { mod = "cargo-enhancements", feature = "supplyChainPlanner" },
+  { mod = "industry-enhancements", feature = "workerStatus" },
+]
+game = "Industries: an industry moves to its newer-era model once its era comes, and the game opens new industries on its own."
+text = """To-Do List's links, the Supply Chain Planner's picks and Industry Enhancements' figures follow an industry by its place in the game. If an era change replaces the industry rather than updating it, a link or pick to it reads as gone (the mods cope with that, they don't break). Still to see across an era change."""
+answer = "Check in play."
+
+[[build.change]]
+kind = "related"
+mod = "line-enhancements"
+feature = "assignLines"
+game = "Trains: no longer stuck when their terminal is changed while they stand at the old one."
+text = """Assign Lines changes a line's terminals, also while its vehicles stand at the station. The game fix makes that safe for trains standing at the old terminal."""
+answer = "No change needed."
+
+[[build.change]]
+kind = "overlap"
+mod = "warehouse-enhancements"
+feature = "stocksCard"
+game = "Lines: a new line's first cargo settings leave out warehouse cargos that would fight over too few free slots."
+text = """Warehouse Enhancements marks a cargo with no slot and two cargos waiting for one free slot. New lines now make fewer of those; lines already set up, and changes made by hand, can still make them."""
+answer = "Stays."
+
+[[build.change]]
+kind = "related"
+links = [
+  { mod = "statistics-enhancements", feature = "townCargoColumns" },
+  { mod = "industry-enhancements", feature = "industryColumns" },
+]
+game = "Statistics window: a new width per text size, and no 1800 cap."
+text = """Columns that fit themselves to the table measure its width, so they should follow. Still to try."""
+answer = "No change expected; to check in play."
+
+[[build.bug]]
+bug = "Comfort bar shows a locomotive-hauled train as badly worn"
+mod = "bug-fix-comfort-bar"
+state = "fixed"
+text = "The game now takes the comfort after wear from the seated part with the lowest, the fix's own rule. On this build the fix gets the same figure as the game and changes nothing."
+
+[[build.bug]]
+bug = "A production row repeats another recipe's figures (canning factory)"
+mod = "industry-enhancements"
+feature = "recipeFigures"
+state = "still"
+text = "The game's code for the Production card is unchanged."
+
+[[build.bug]]
+bug = "Walkers stuck at a traffic light whose walk phase never comes"
+mod = "bug-fix-crosswalk-queue"
+state = "unchecked"
+text = "Not in the release notes. This build fixes a rare crash when adjusting traffic lights, another bug."
+
+[[build.bug]]
+bug = "Helicopters freeze on a one-pad helipad"
+mod = "bug-fix-helicopter-pad-freeze"
+state = "unchecked"
+text = "Not in the release notes."
+
+[[build.bug]]
+bug = "Passengers who queue at an overcrowded stop never board"
+mod = "bug-watch-stuck-passengers"
+state = "unchecked"
+text = "Not in the release notes."
+
+[[build.bug]]
+bug = "Game speed lowered to 3× never goes back to 4×"
+mod = "tuatara_bugfix_game_speed"
+mod_name = "Bug Fix - Game Speed Drop"
+state = "still"
+text = "The game's speed code is unchanged."
+
+[[build.bug]]
+bug = "Maintenance station window crashes on a vehicle that no longer exists"
+mod = "tuatara_bugfix_maintenance_window"
+mod_name = "Bug Fix - Maintenance Window"
+state = "unchecked"
+text = "The window's code is unchanged. This build fixes a crash with script mods that give one vehicle several carriers, which may be what put a non-vehicle in the list."
 
 # ------------------------------------------------------------------ 40454 / 40456
 

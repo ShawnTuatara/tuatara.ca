@@ -5,8 +5,8 @@
 title = "Construction tooltip lines on build 40454"
 lead = """On build 40454 the lines my mods add to the construction tooltip, and the markers they draw while you bulldoze or place a stop or station, were simply gone. No error in the log. The way a mod adds those lines had changed under it. This page is what changed, what porting took, and the open problem it leaves: mods can no longer chain each other's lines."""
 description = "Transport Fever 3 modding research: build 40454 replaced getProposalStringsFn with getProposalStringsScript, run in the engine's own Lua state. What changed, how to port a mod, and the chaining problem between mods."
-status = "Reported"
-updated = "2026-12-08"
+status = "Answered in preview 40459"
+updated = "2026-12-10"
 publish = true
 
 [[section]]
@@ -64,6 +64,17 @@ id = "chaining"
 text = """On 40444 any number of mods composed by wrapping the function, without knowing each other. A script name carries no closure, so on 40454 a mod can't hand the script it replaced to its own script. It can only call the ones before it that it knows by name.
 
 My two mods chain each other with one entry per known predecessor. hummer98's [Construction Altitude Tooltip](https://github.com/hummer98/tpf3-construction-altitude-tooltip) and its related mods encode the chain in the function name (`getProposalStringsAfterHpsRtr`) across their own list. Neither scheme knows the other: with Station Enhancements and Construction Altitude Tooltip both active, whichever installs second on station placement finds an unknown script, leaves it in place and drops its own line. Every new tooltip mod makes this worse."""
+
+[[section]]
+title = "Preview 40459: the function is back"
+id = "40459"
+text = """On preview build 40459 (10 December 2026) construction tools take `getProposalStringsFn` again, beside the script. It answers most of the open questions below. Read in the game's scripts; not yet tried with my mods."""
+points = [
+  "The function runs in the UI after the script, once per proposal, as `(proposal, proposalData, proposalStringsInput, strings, params) : {string}`. `strings` are the script's lines; the lines it returns are added (`params.override = true` replaces them).",
+  "The game's default, `construction_react_util.defaultGetProposalStringsFn`, is meant to be wrapped by mods, so tooltip mods chain again by wrapping, as on 40444. `construction.tl` doesn't call it while it is still the default.",
+  "`proposalStringsInput.terrainPos` is the terrain point under the pointer, so a street stop's place no longer has to be worked out from the cursor. The script gets the same input as its third argument, and the game's notes say the script may run on a worker thread.",
+  "Town and Station Enhancements still take the script way on 40459 (their check sees the script key). Moving them to the function would end the game-script relay and the chaining by name.",
+]
 
 [[section]]
 title = "Open questions"
