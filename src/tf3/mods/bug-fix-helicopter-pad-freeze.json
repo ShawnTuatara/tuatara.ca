@@ -65,5 +65,10 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "With the Mod Settings mod in the game, switch the fix, its pop-up and Logging off and on while you play, no reload; a setting Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
+    }
+  ]
 }

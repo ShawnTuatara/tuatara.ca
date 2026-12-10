@@ -57,5 +57,10 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "With the Mod Settings mod in the game, switch the To-Do List and its To-Do cards off and on while you play, no reload; the list stays in the save. A feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
+    }
+  ]
 }

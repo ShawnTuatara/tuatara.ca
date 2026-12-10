@@ -89,5 +89,10 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "With the Mod Settings mod in the game, switch each feature off and on while you play; a feature Off in this mod's Settings stays off, and Hitch Log and Logging switched here last until the save is loaded again."
+    }
+  ]
 }

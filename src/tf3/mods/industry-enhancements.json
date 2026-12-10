@@ -99,6 +99,10 @@
   ],
   "upcoming": [
     {
+      "tag": "New",
+      "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
+    },
+    {
       "tag": "Fixed",
       "text": "Worker Sources: opening an industry's Boosters card could crash the game while it looked through the map's towns."
     },

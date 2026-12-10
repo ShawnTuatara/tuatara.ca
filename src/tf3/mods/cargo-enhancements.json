@@ -87,6 +87,14 @@
       "text": "Supply Chain Planner: a Keep on Map pin beside Show on Map keeps the plan's arrows on the map after you close the planner, also in the Line Manager and while building, so the chain stays in view while you lay its stations and lines."
     },
     {
+      "tag": "New",
+      "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; an open Supply Chain Planner closes when it is switched off, a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
+    },
+    {
+      "tag": "Changed",
+      "text": "Table Sorting: renamed from Supplier Table Sort, as it sorts the consumer tables too."
+    },
+    {
       "tag": "Fixed",
       "text": "Cargo Flow Filters: the Producing filter could crash the game while it looked through the map's industries."
     },

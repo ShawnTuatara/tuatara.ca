@@ -47,5 +47,10 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "With the Mod Settings mod in the game, switch each counter off and on while you play, no reload; Population Change keeps recording while off, so its weekly figure stays right; a counter Off in this mod's Settings stays off, and Logging switched here lasts until the save is loaded again."
+    }
+  ]
 }

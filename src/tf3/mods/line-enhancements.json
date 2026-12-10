@@ -293,6 +293,14 @@
   ],
   "upcoming": [
     {
+      "tag": "New",
+      "text": "Stop Fill Levels: in the Line Manager's stop list, each stop's cargo button shows how full vehicles leave with each cargo as a blue bar, as the stop window does, with the level on the cargo's tooltip."
+    },
+    {
+      "tag": "New",
+      "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched there lasts until the save is loaded again."
+    },
+    {
       "tag": "Fixed",
       "text": "Statistics - Cost Views: opening the statistics window could crash the game, most often soon after a new industry appeared on the map."
     },
@@ -303,6 +311,10 @@
     {
       "tag": "Fixed",
       "text": "Vehicle Load and Status: pointing at a vehicle's picture shows its details again on game build 40454 and later."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Distribute Delivery: the button is back on game build 40454 and later, as an icon at the right end of the stop window's Planned Vehicle Load at Departure title; the fill levels it sets never go below 5 %, the game's lowest."
     }
   ]
 }
