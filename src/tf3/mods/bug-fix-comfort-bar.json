@@ -27,6 +27,20 @@
   ],
   "releases": [
     {
+      "version": "1.2",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "tag": "New",
+          "text": "Fix Comfort Bar: with the Mod Settings mod in the game, switch the fix off and on while you play, no reload; Off in this mod's Settings it stays off (turn it On there first), and Logging switched there lasts until the save is loaded again."
+        },
+        {
+          "tag": "Changed",
+          "text": "Fix Comfort Bar: stands down on game build 40459 and later, where the game draws the bar right itself; its switch in Mod Settings is greyed there with the reason."
+        }
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-11-28",
       "items": [
@@ -47,14 +61,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "Fix Comfort Bar: with the Mod Settings mod in the game, switch the fix off and on while you play, no reload; Off in this mod's Settings it stays off (turn it On there first), and Logging switched there lasts until the save is loaded again."
-    },
-    {
-      "tag": "Changed",
-      "text": "Fix Comfort Bar: stands down on game build 40459 and later, where the game draws the bar right itself; its switch in Mod Settings is greyed there with the reason."
-    }
-  ]
+  "upcoming": []
 }
