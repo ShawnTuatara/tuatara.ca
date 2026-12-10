@@ -2,13 +2,13 @@
 # while the game runs. Written 2026-12-09 from the hub API (tf3-mods mods/tuatara_mod_settings/.../hub.script.tl) and
 # the 20 integrations; rewritten the same day around the shared client every one of them now uses
 # (mods/tuatara_mod_settings/content/gui/tuatara_mod_settings/mod_settings_client.script.tl, version 3).
-# Draft until Mod Settings is on mod.io and the integrations are tried in the game.
+# Published 2026-12-10, once Mod Settings was on mod.io.
 title = "Mod Settings for mod authors"
 lead = """A mod's Settings are fixed once a save is loaded: the game reads them at the start and offers no way to change them in a running game. Mod Settings is one window where a player switches any mod's features off and on while playing. This page is how to hand it your mod's settings: copy one file into your mod, list your settings, and gate each feature where it acts. All 20 of my mods that do it work this way."""
 description = "Transport Fever 3 modding: how to integrate a mod with Mod Settings, so players can switch its features off and on while the game runs. The shared client file, listing settings, gating features, saving switches with the save, game script relays and pitfalls."
-status = "Draft"
-updated = "2026-12-09"
-publish = false
+status = "Current"
+updated = "2026-12-10"
+publish = true
 
 [[section]]
 title = "How it works"
