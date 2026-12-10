@@ -1,8 +1,9 @@
 modid = "tuatara_station_enhancements"
 group = "enhancements"
 order = 10
-status = "soon"
-publish = false
+status = "live"
+publish = true
+modio = "https://mod.io/g/transportfever3/m/station-enhancements"
 card = "The walk from a station you place to nearby industries, and every catchment circle drawn alike."
 lead = "When an industry gets no workers, the game only hints \"Connect this location with public transport\" and names no cause. This mod shows what a new station or stop reaches while you place it: the walk to each nearby industry's gate, and every station's catchment circle drawn strong and alike."
 description = "Station Enhancements for Transport Fever 3: shows the walk from a station or stop you place to nearby industries' gates, and draws every station's catchment circle with the same strong outline."

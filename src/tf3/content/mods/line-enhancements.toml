@@ -23,7 +23,7 @@ features = ["assignLines"]
 
 [[section]]
 title = "Line Manager: stops and loading"
-features = ["distributeDelivery", "stopWaiting", "passengerToggle", "cargoRemoval"]
+features = ["distributeDelivery", "stopFillLevels", "stopWaiting", "passengerToggle", "cargoRemoval"]
 
 [[section]]
 title = "Line Manager: vehicles"

@@ -47,6 +47,16 @@
   ],
   "releases": [
     {
+      "version": "1.1",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "tag": "New",
+          "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-11-28",
       "items": [
@@ -57,10 +67,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
-    }
-  ]
+  "upcoming": []
 }

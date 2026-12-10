@@ -1,8 +1,9 @@
 modid = "tuatara_mod_settings"
 group = "tools"
 order = 4
-status = "soon"
-publish = false
+status = "live"
+publish = true
+modio = "https://mod.io/g/transportfever3/m/mod-settings"
 card = "Change your mods' settings while you play, without loading the save again."
 card_image = "SET-02"
 lead = "A mod's Settings are fixed once a save is loaded: to switch a feature off, you go back to the main menu and load the game again. This mod puts the settings of the mods that hand them over in one window: pick a mod, pick a setting, read what it does and switch it while you play."

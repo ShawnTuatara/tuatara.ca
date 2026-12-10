@@ -17,7 +17,7 @@
     {
       "key": "distributeDelivery",
       "name": "Distribute Delivery",
-      "tooltip": "A Distribute Delivery button in a stop's Load card shares a delivery out over the following stops that take the cargo, with decreasing fill levels.",
+      "tooltip": "A Distribute Delivery button in a stop's window (on the Planned Vehicle Load at Departure line; the Load card before game build 40454) shares a delivery out over the following stops that take the cargo, with decreasing fill levels.",
       "values": [
         "Off",
         "On"
@@ -38,6 +38,16 @@
       "key": "cargoRemoval",
       "name": "Remove Cargo from All Stops",
       "tooltip": "A cargo button after the passenger button in the Line Manager removes all cargo from every stop of the selected lines.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
+      "key": "stopFillLevels",
+      "name": "Stop Fill Levels",
+      "tooltip": "In the Line Manager's stop list, each stop's cargo button shows how full vehicles leave with each cargo as a blue bar, as the stop window does.",
       "values": [
         "Off",
         "On"
@@ -207,6 +217,36 @@
   ],
   "releases": [
     {
+      "version": "1.4",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "tag": "New",
+          "text": "Stop Fill Levels: in the Line Manager's stop list, each stop's cargo button shows how full vehicles leave with each cargo as a blue bar, as the stop window does, with the level on the cargo's tooltip."
+        },
+        {
+          "tag": "New",
+          "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched there lasts until the save is loaded again."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Statistics - Cost Views: opening the statistics window could crash the game, most often soon after a new industry appeared on the map."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Destination - Cargo Names: Auto-Rename could crash the game in the same way while it looked up a stop's industries, warehouses and towns."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Vehicle Load and Status: pointing at a vehicle's picture shows its details again on game build 40454 and later."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Distribute Delivery: the button is back on game build 40454 and later, as an icon at the right end of the stop window's Planned Vehicle Load at Departure title; the fill levels it sets never go below 5 %, the game's lowest."
+        }
+      ]
+    },
+    {
       "version": "1.3",
       "date": "2026-12-02",
       "items": [
@@ -291,30 +331,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "Stop Fill Levels: in the Line Manager's stop list, each stop's cargo button shows how full vehicles leave with each cargo as a blue bar, as the stop window does, with the level on the cargo's tooltip."
-    },
-    {
-      "tag": "New",
-      "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched there lasts until the save is loaded again."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Statistics - Cost Views: opening the statistics window could crash the game, most often soon after a new industry appeared on the map."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Destination - Cargo Names: Auto-Rename could crash the game in the same way while it looked up a stop's industries, warehouses and towns."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Vehicle Load and Status: pointing at a vehicle's picture shows its details again on game build 40454 and later."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Distribute Delivery: the button is back on game build 40454 and later, as an icon at the right end of the stop window's Planned Vehicle Load at Departure title; the fill levels it sets never go below 5 %, the game's lowest."
-    }
-  ]
+  "upcoming": []
 }

@@ -27,6 +27,16 @@
   ],
   "releases": [
     {
+      "version": "1.3",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "tag": "New",
+          "text": "With the Mod Settings mod in the game, switch the alert and Logging off and on while you play, no reload; switched off, the icon and its window go, and on again it counts afresh; an alert Off in this mod's Settings stays off, and Logging switched here lasts until the save is loaded again."
+        }
+      ]
+    },
+    {
       "version": "1.2",
       "date": "2026-12-01",
       "items": [
@@ -57,10 +67,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "With the Mod Settings mod in the game, switch the alert and Logging off and on while you play, no reload; switched off, the icon and its window go, and on again it counts afresh; an alert Off in this mod's Settings stays off, and Logging switched here lasts until the save is loaded again."
-    }
-  ]
+  "upcoming": []
 }

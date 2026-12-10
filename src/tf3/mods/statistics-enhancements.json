@@ -97,7 +97,7 @@
     {
       "key": "problemButtons",
       "name": "Problem Buttons",
-      "tooltip": "The game bar's statistics buttons turn red while their table has a problem: a problem notification, a line whose vehicle left a stop with cargo still aboard it couldn't unload there (no room where it goes), a vehicle in very bad condition, a full maintenance pool while vehicles in its maintenance area go unmaintained and wear down, an overcrowded station, more passengers waiting for a line than all its vehicles seat, or many unhappy passengers at a station, a warehouse cargo at 85% of the room it has, an industry blocked from expanding, an industry destroying cargo it ships too slowly, or an industry whose input stock has under 5% room left. Point at a red button for a box listing them in columns, a tab per kind; click a name to open its window, its pin to look at it.",
+      "tooltip": "The game bar's statistics buttons turn red while their table has a problem: a problem notification, a line whose vehicle left a stop with cargo still aboard it couldn't unload there (no room where it goes), a vehicle in very bad condition, a full maintenance pool while vehicles in its maintenance area go unmaintained and wear down, an overcrowded station or many unhappy passengers at a station, a warehouse cargo at 85% of the room it has, an industry blocked from expanding, an industry destroying cargo it ships too slowly, or an industry whose input stock has under 5% room left. They turn yellow for a warning, something that becomes a problem if it keeps up: more passengers waiting for a line at a station than all its vehicles seat. Point at a red or yellow button for a box listing them in columns, a tab per kind marked in its colour; click a name to open its window, its pin to look at it.",
       "values": [
         "Off",
         "On"
@@ -116,6 +116,32 @@
     }
   ],
   "releases": [
+    {
+      "version": "1.3",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "tag": "New",
+          "text": "Industry - Problem Marks: industries whose input stock has under 5% room left get a mark in the Industries tab's Problems column, the cargo's fill, deliveries, use and why it is full on hover (not used, nothing delivered, or delivered as fast as it's used)."
+        },
+        {
+          "tag": "New",
+          "text": "Problem Buttons: the Industries button also turns red for them, with an Input Full tab in its box."
+        },
+        {
+          "tag": "New",
+          "text": "Problem Buttons: the Lines button turns red within seconds of a vehicle leaving a stop with cargo it couldn't unload there (no room at the warehouse, industry or town it goes to), long before the game's own Cargo Not Unloaded warning; the box's Not Unloaded tab lists the stop, the cargo and how much stayed aboard."
+        },
+        {
+          "tag": "New",
+          "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
+        },
+        {
+          "tag": "Changed",
+          "text": "Problem Buttons: a station where more passengers wait for a line than all its vehicles seat is now a warning, not a problem: the Stations button turns yellow while it has only such warnings, red as before for any problem; in the box the Waiting tab comes last, each tab marked red or yellow."
+        }
+      ]
+    },
     {
       "version": "1.2",
       "date": "2026-12-02",
@@ -175,26 +201,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "Industry - Problem Marks: industries whose input stock has under 5% room left get a mark in the Industries tab's Problems column, the cargo's fill, deliveries, use and why it is full on hover (not used, nothing delivered, or delivered as fast as it's used)."
-    },
-    {
-      "tag": "New",
-      "text": "Problem Buttons: the Industries button also turns red for them, with an Input Full tab in its box."
-    },
-    {
-      "tag": "New",
-      "text": "Problem Buttons: the Lines button turns red within seconds of a vehicle leaving a stop with cargo it couldn't unload there (no room at the warehouse, industry or town it goes to), long before the game's own Cargo Not Unloaded warning; the box's Not Unloaded tab lists the stop, the cargo and how much stayed aboard."
-    },
-    {
-      "tag": "New",
-      "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
-    },
-    {
-      "tag": "Changed",
-      "text": "Problem Buttons: a station where more passengers wait for a line than all its vehicles seat is now a warning, not a problem: the Stations button turns yellow while it has only such warnings, red as before for any problem; in the box the Waiting tab comes last, each tab marked red or yellow."
-    }
-  ]
+  "upcoming": []
 }

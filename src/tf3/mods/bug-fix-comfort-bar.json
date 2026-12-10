@@ -2,12 +2,12 @@
   "modid": "tuatara_bugfix_comfort_bar",
   "name": "Bug Fix - Comfort Bar",
   "summary": "New trains no longer show false wear on their Comfort bar",
-  "description": "New trains no longer look worn out. The game counted locomotives as zero comfort, painting brand-new trains' Comfort bars red; now only parts with seats count. Display only.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/bug-fix-comfort-bar/",
+  "description": "New trains no longer look worn out. The game counted locomotives as zero comfort, painting brand-new trains' Comfort bars red; now only parts with seats count. Display only; game build 40459 fixes it itself, and the fix then stands down.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/bug-fix-comfort-bar/",
   "params": [
     {
       "key": "comfortBar",
       "name": "Fix Comfort Bar",
-      "tooltip": "The vehicle window's Comfort bar no longer counts locomotives\nand other parts without seats as zero comfort.",
+      "tooltip": "The vehicle window's Comfort bar no longer counts locomotives\nand other parts without seats as zero comfort.\nGame build 40459 fixes this itself; the fix then stands down.",
       "values": [
         "Off",
         "On"

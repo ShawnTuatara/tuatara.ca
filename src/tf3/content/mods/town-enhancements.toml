@@ -1,8 +1,9 @@
 modid = "tuatara_town_enhancements"
 group = "enhancements"
 order = 11
-status = "soon"
-publish = false
+status = "live"
+publish = true
+modio = "https://mod.io/g/transportfever3/m/town-enhancements"
 card = "Where a building's people go, how a town's trips split by line, and which homes no stop reaches."
 lead = "The game lists a town's buildings and residents, but not where those people go, how many of them use your lines, or which homes no stop reaches. This mod adds those views to the town windows, the bulldozer and the stop tools."
 description = "Town Enhancements for Transport Fever 3: see where a building's people work and shop, how a town's trips split between lines, cars and walking, which homes no stop reaches, and what the bulldozer is about to remove."

@@ -16,7 +16,7 @@
     },
     {
       "key": "tableSort",
-      "name": "Supplier Table Sort",
+      "name": "Table Sorting",
       "tooltip": "Supplier / consumer tables (industry, town and warehouse windows): the first click on a header sorts amounts largest first, names A to Z and distances nearest first, and every sort shows the table from its first row.",
       "values": [
         "Off",
@@ -57,6 +57,40 @@
   ],
   "releases": [
     {
+      "version": "1.2",
+      "date": "2026-12-10",
+      "items": [
+        {
+          "tag": "New",
+          "text": "Supply Chain Planner: a Keep on Map pin beside Show on Map keeps the plan's arrows on the map after you close the planner, also in the Line Manager and while building, so the chain stays in view while you lay its stations and lines."
+        },
+        {
+          "tag": "New",
+          "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; an open Supply Chain Planner closes when it is switched off, a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
+        },
+        {
+          "tag": "Changed",
+          "text": "Table Sorting: renamed from Supplier Table Sort, as it sorts the consumer tables too."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Cargo Flow Filters: the Producing filter could crash the game while it looked through the map's industries."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Warehouse Consumers and Suppliers: the card could crash the game while it looked through the map's industries, towns and warehouses."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Supply Chain Planner: the planner could crash the game while it looked through the map's towns and industries."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Cargo Flow Filters: no longer stops [Industry UI Enhanced](https://mod.io/g/transportfever3/m/industry-ui-enhanced) from drawing an industry's max footprint on the map (Warehouse Consumers and Suppliers and the Supply Chain Planner's Keep on Map neither)."
+        }
+      ]
+    },
+    {
       "version": "1.1",
       "date": "2026-12-01",
       "items": [
@@ -81,34 +115,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "Supply Chain Planner: a Keep on Map pin beside Show on Map keeps the plan's arrows on the map after you close the planner, also in the Line Manager and while building, so the chain stays in view while you lay its stations and lines."
-    },
-    {
-      "tag": "New",
-      "text": "With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; an open Supply Chain Planner closes when it is switched off, a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again."
-    },
-    {
-      "tag": "Changed",
-      "text": "Table Sorting: renamed from Supplier Table Sort, as it sorts the consumer tables too."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Cargo Flow Filters: the Producing filter could crash the game while it looked through the map's industries."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Warehouse Consumers and Suppliers: the card could crash the game while it looked through the map's industries, towns and warehouses."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Supply Chain Planner: the planner could crash the game while it looked through the map's towns and industries."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Cargo Flow Filters: no longer stops [Industry UI Enhanced](https://mod.io/g/transportfever3/m/industry-ui-enhanced) from drawing an industry's max footprint on the map (Warehouse Consumers and Suppliers and the Supply Chain Planner's Keep on Map neither)."
-    }
-  ]
+  "upcoming": []
 }
