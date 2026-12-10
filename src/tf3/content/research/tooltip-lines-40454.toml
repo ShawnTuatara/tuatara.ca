@@ -73,7 +73,7 @@ points = [
   "The function runs in the UI after the script, once per proposal, as `(proposal, proposalData, proposalStringsInput, strings, params) : {string}`. `strings` are the script's lines; the lines it returns are added (`params.override = true` replaces them).",
   "The game's default, `construction_react_util.defaultGetProposalStringsFn`, is meant to be wrapped by mods, so tooltip mods chain again by wrapping, as on 40444. `construction.tl` doesn't call it while it is still the default.",
   "`proposalStringsInput.terrainPos` is the terrain point under the pointer, so a street stop's place no longer has to be worked out from the cursor. The script gets the same input as its third argument, and the game's notes say the script may run on a worker thread.",
-  "Town and Station Enhancements still take the script way on 40459 (their check sees the script key). Moving them to the function would end the game-script relay and the chaining by name.",
+  "Town and Station Enhancements moved to the function on 40459 and later (next update; not yet tried in the game): a small wrapper calls the function before it, then adds its own lines after the others (or before every line with `params.override`, for the bulldozer's building kinds). The tooltip script, the game-script relay and the chaining by name stay only for 40454 to 40458.",
 ]
 
 [[section]]

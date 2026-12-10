@@ -47,5 +47,10 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "Changed",
+      "text": "Passenger Walking Distance: on game build 40459 and later its tooltip lines sit beside other mods' tooltip lines while placing a station or stop instead of one mod's replacing the other's, and switching it off in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) takes effect at once."
+    }
+  ]
 }

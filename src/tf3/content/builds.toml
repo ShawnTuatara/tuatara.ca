@@ -43,8 +43,8 @@ links = [
   { mod = "station-enhancements", feature = "passengerWalkingDistance" },
 ]
 game = "Construction tools: mods can add tooltip lines from the UI again, next to each other's."
-text = """These three features were moved to 40454's script way (below). On 40459 they still take that way, which should keep working; not yet tried. The function's return would let them draw their markers and walk lines from the UI directly and add their lines beside other tooltip mods' instead of one replacing the other."""
-answer = "To decide: move them to the function on 40459 and later, keeping 40444 and 40454 working."
+text = """These three features were moved to 40454's script way (below). On 40459 they now use the restored function instead: they work their lines out and draw their markers and walk lines in the UI, and their lines sit beside other tooltip mods' instead of one replacing the other. Not yet tried in the game."""
+answer = "Moved to the function on 40459 and later, in the next update (the mod pages' Upcoming); 40444 and 40454 keep their ways."
 
 [[build.change]]
 kind = "related"
