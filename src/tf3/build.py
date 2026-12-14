@@ -5,7 +5,8 @@
 
 Inputs (all in src/tf3/):
     content/site.toml          landing page, research cards, "find it" windows, install and troubleshooting pages
-    content/research/<slug>.toml   a research page each, built at research/<slug>/ (figures from shots/research-<slug>/)
+    content/research/<slug>.toml   a research page each, built at research/<slug>/ (figures from shots/research-<slug>/);
+                                   its `aliases` (old slugs) each get a page at research/<alias>/ that redirects there
     content/builds.toml        game builds and what each did to the mods, built at builds/ (figures from shots/builds/)
     content/mods/<slug>.toml   one page per mod (texts, figures, pins)
     mods/<slug>.json           each mod's settings, from sync_mods.py
@@ -890,6 +891,17 @@ def research_page(slug: str, pg: dict, drafts: bool, built: str) -> str:
                 canonical=f"{TF3_URL}research/{slug}/", current="research", draft=not pg.get("publish"), built=built)
 
 
+def redirect_page(target: str, title: str, canonical: str) -> str:
+    """A page left at an old address: sends the browser on to `target` (relative), keeping a #section; GitHub
+    Pages has no server-side redirects. Search engines are told the new address and not to index this one."""
+    t, h = esc(title), esc(target)
+    return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Moved: {t}</title>'
+            f'<link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={h}">'
+            f'<script>location.replace({json.dumps(target)} + location.hash)</script></head>'
+            f'<body><p>This page has moved to <a href="{h}">{t}</a>.</p></body></html>\n')
+
+
 # ---------------------------------------------------------------- game builds
 
 # What a game build did to a mod feature (content/builds.toml, [[build.change]] kind)
@@ -1063,6 +1075,11 @@ def main() -> int:
         pages[f"{key}/index.html"] = prose_page(SITE, key, built)
     for slug in sorted(Ctx.research_visible):
         pages[f"research/{slug}/index.html"] = research_page(slug, research[slug], args.drafts, built)
+        for alias in research[slug].get("aliases", []):
+            if alias in research:
+                err(f"research {slug}: alias {alias} is another page's slug")
+            pages[f"research/{alias}/index.html"] = redirect_page(f"../{slug}/", research[slug]["title"],
+                                                                  f"{TF3_URL}research/{slug}/")
     if Ctx.builds_visible:
         pages["builds/index.html"] = builds_page(builds, args.drafts, built)
 
