@@ -5,7 +5,7 @@
 # ww<n> = the user's Walk Watch screenshots of 2026-12-13).
 title = "Why a station brings an industry no workers"
 lead = """Wooler Oil Well had a passenger station right beside it and still 0 of 10 workers. The game only says "Connect this location with public transport". This page follows what actually decides whether a stop brings an industry its workers, how it was found, and what is still open."""
-description = "Transport Fever 3 research: what decides whether a passenger stop brings an industry its workers: the catchment circle, the walk to the industry's gate and how far it may go."
+description = "Transport Fever 3 research: what decides whether a passenger stop brings an industry its workers (the catchment circle, the walk to the industry's gate and how far it may go), and why town passengers can ride out from a home they can't ride back to."
 status = "Ongoing"
 updated = "2026-12-13"
 publish = true
@@ -159,13 +159,14 @@ after = "Along the way: the oil well's two passenger spots turned out to be dead
 [[section]]
 title = "Town passengers: where they get on and off"
 id = "town-walks"
-text = """The same two things, the circle and the walk, also decide where a town's passengers use a stop. A development tool followed every passenger on one town's lines ride by ride for 14 minutes of play (Shenyang, eight street stops with 160 m circles, 2026-12-13): 1,017 walks to a trip's first ride, 876 walks on from its last ride and 159 changes between rides, each checked against the game's two lists for the stop."""
+text = """The same two things, the circle and the walk, also decide where a town's passengers use a stop. A development tool followed every passenger on one town's lines ride by ride for 14 minutes of play (Shenyang, eight street stops with 160 m circles, 2026-12-13): 1,017 walks to a trip's first ride, 876 walks on from its last ride and 159 changes between rides, each checked against the game's two lists for the stop. A second, 40-minute watch of the same town (5,365 walks) gave the same picture and matched each passenger's trip away from a building with their trip back to it."""
 points = [
   "**The game keeps two lists per stop.** The buildings it counts as reached: a building is on the list when its footprint touches the circle (right for 99 % of 1,666 stop and building pairs; every building whose entrance is inside the circle is on it, none further out than 1.3 radii). And the stop's walking lanes, the white lanes of a selected station: paths within a walk of the radius (up to 164 m for a 160 m circle). The walk counts from the stop's own road, not the circle's centre, so the lanes reach building entrances up to 1.84 radii from the centre.",
   "**Passengers get on from the lanes.** 1,012 of the 1,017 walks to a first ride came from a building whose entrance is on the stop's lanes. 128 of them (13 %) came from a building the stop doesn't count as reached, 174–293 m from the circle's centre (1.1 to 1.8 radii).",
-  "**Passengers get off only for buildings on the list.** 872 of the 876 walks on from a last ride went to a building the stop counts as reached, and only one to a building on its lanes alone. With the lanes' rule about one in eight would have. The furthest of these walks was 195 m (1.2 radii).",
+  "**Passengers get off only for buildings on the list.** 872 of the 876 walks on from a last ride went to a building the stop counts as reached, and only one to a building on its lanes alone. With the lanes' rule about one in eight would have. The furthest of these walks was 195 m (1.2 radii). Over the 40-minute watch it was 3,016 of 3,057 (98.7 %); 35 of the other 41 were at one stop and mostly to buildings more than 2 radii away, off both lists, which looks like a gap in the tool's tracking at that stop rather than a rule (being checked).",
   "**So the circle decides where people can go, the lanes where they can come from.** It matches the industries above: the circle has to cover the industry the workers go to. A home just outside a stop's circle can still send its residents to that stop.",
-  "**The way back uses another stop, or no line.** Over 40 minutes, 355 walks in came from a building outside the boarding stop's list. Where another of the town's stops lists that building, 189 of 222 came back by line, and 184 of those 189 got off at that other stop. Where no stop lists it, 1 of 133 came back by line. A home on a stop's lanes but in no stop's circle sends its residents out by line and gets them back some other way.",
+  "**The way back uses another stop, or no line.** Over 40 minutes, 355 walks in came from a building outside the boarding stop's list. Where another of the town's stops lists that building, 189 of 222 came back by line, and 184 of those 189 got off at that other stop. Where no stop lists it, 1 of 133 came back by line. A home on a stop's lanes but in no stop's circle sends its residents out by line and gets them back some other way (on foot or by car; not counted yet).",
+  "**A likely reason: the route search.** The pattern fits a search that starts from every stop whose lanes reach the building a passenger leaves, follows the lines and changes from there, and at each stop on the way checks that stop's list of reached buildings for the destination. The start is tested against one list, the end against the other, so a home on the lanes but in no circle can be left by line and never arrived at. The game's code isn't readable, and a search from both ends would give the same result; but either way the two ends use different rules. Testing the destination against the lanes too would make them agree (the theory is the user's, 2026-12-13).",
   "**How far:** half the walks to a stop were under 106 m from the circle's centre and nine in ten under 189 m; walks on from a stop 95 m and 162 m.",
   "**Changes:** about two thirds of the changes between rides were at the same stop, the rest between the two stops of a pair on opposite sides of the street, 12 m apart.",
   "**Towns rebuild.** A town replaces buildings as it grows, and a new building is a new entity: the stops' lists gained 5 buildings and lost 2 during the watch, and the game updated them at once.",
@@ -179,6 +180,18 @@ pins = [
   { n = 1, x = 14, y = 41, text = "The passenger's home, about 1.8 radii from the stop: not on the stop's list of reached buildings (red ?)." },
   { n = 2, x = 70, y = 56, text = "The stop's 160 m catchment circle." },
   { n = 3, x = 77, y = 44, text = "Where the passenger is now (!)." },
+]
+
+[[section]]
+title = "What players see"
+id = "players"
+text = """This is easy to miss and hard to work out in the game, and it explains a lot of lines that seem to carry people one way only."""
+points = [
+  "**The circle you see when placing a stop is only half the picture.** It shows where passengers can get off. Where they get on from is wider and only shows as white lanes on the roads once the stop is built and selected; while placing, nothing shows it.",
+  "**A stop can be busy and still not serve a home.** Residents of a home just outside every circle walk to a nearby stop and ride to work or the shops, but no route brings them home by line, so they come back on foot or by car. The line carries them out and not back, and the home's trips count against the line in the town's figures.",
+  "**Covering the home with a circle fixes it.** Any stop on the network will do: the trip back can end at a different stop from the one the trip out started at (184 of 189 trips back to buildings outside the boarding stop's circle got off at another stop whose circle covered them). Moving a stop closer, adding a stop, or a bigger station hall (a bigger circle) all work.",
+  "**Shops and workplaces work the same way.** As destinations they need a circle; as the start of a trip home, the lanes are enough.",
+  "**Industries too.** A worker's destination is the industry: the circle has to cover it and the walk to its gate has to be short enough (above), while the trip home starts from the lanes.",
 ]
 
 [[section]]
@@ -207,7 +220,9 @@ points = [
   "**What \"covers the industry\" means.** The mod first tested the industry's yard paths. The game is a little more generous: circles 9 m and once 34 m short of the oil well's yard paths still turned it green (35 m short stayed grey). The game's area isn't readable from a mod (no lot data), so the mod now asks the game itself: for a built station its own list (`getStationCatchables`), for one being placed its spatial search for workplaces in the circle (`api.engine.util.findEntitiesInCircle(centre, radius, PERSON_CAPACITY)`). Whether that search is the catchment's own test hasn't been checked.",
   "**Where exactly the walk turns grey.** Counted from the station's edge, the game was still green at 1.8 to 1.85 times the radius; the first grey spot on that measure hasn't been found for any hall. The mod stays at 1.75.",
   "**How the game numbers the gate.** The gate appears in a station's list at about 150 although the road to it isn't in the list and the walk is about 267 m. The rule above doesn't need that number, but how the game gets it isn't known.",
-  "**Why getting on and getting off differ** for town passengers (the lanes for one, the circle for the other), and whether a stop's figures in the town window count from the list or the lanes.",
+  "**Why getting on and getting off differ** for town passengers (the lanes for one, the circle for the other): the route-search theory above fits every count so far but can't be read from the game; whether a stop's figures in the town window count from the list or the lanes.",
+  "**How passengers get home when no line can bring them**: on foot or by car, and how far they walk; not counted yet.",
+  "**One stop's exceptions.** 35 walks on from a ride, all at one stop, went to buildings off both its lists and mostly over 2 radii away: a tracking gap in the tool or a real case, not yet checked.",
   "**Very big maps.** On a giga map the walk took a few hundred milliseconds per placement and was cut short at harbours, where a long passenger dock starts it in a dense town. The latest version keeps much more between walks; it hasn't been timed in the game yet.",
 ]
 
@@ -220,6 +235,7 @@ points = [
   "The walk is measured from the station's edge, as the game does, and allowed 1.75 times the hall's radius: a little under the game's own limit of about 1.8, so the mod never calls a stop good where the game doesn't.",
   "While changing a built station's modules (its Configure), a hovered hall's walk shows on the map for a few seconds and in the tooltip, then the map goes back to the station as it stands: the game sends no word when a module leaves the station.",
   "A cargo-only station shows what it would reach if it took passengers later.",
+  "**Town Enhancements' Unreached Buildings** (next update): while you place a passenger stop, a home that some stop's lanes reach but no stop's circle covers gets a white ? instead of a red one, a one-way home, and the tooltip counts them.",
   "**Catchment Circles**, the mod's second feature: while you place a station or stop, every station's catchment circle is drawn alike, with a strong outline and a light fill, so you can see what the stops already there cover and where the new one adds to it.",
 ]
 after = "On very big maps the first versions made placing a station stutter, worst at harbours; the walk has been made several times quicker since and is still being tuned. On the 40456 preview build the walk doesn't show yet (the game changed how a build tool's tooltip is made, above); the mod is being updated for it."
