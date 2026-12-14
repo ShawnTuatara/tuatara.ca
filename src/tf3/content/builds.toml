@@ -10,9 +10,80 @@
 title = "Game builds and the mods"
 lead = """Every build of Transport Fever 3 that Urban Games released, newest first, and what it did to the mods: game features that replaced a mod's feature or overlap it, changes that need a mod update, and whether the game bugs the bug-fix mods work around are fixed yet."""
 description = "Transport Fever 3 game builds and the tuatara mods: which game features replaced or overlap a mod feature, and which game bugs are fixed."
-updated = "2026-12-10"
+updated = "2026-12-14"
 publish = true
 after = """Found by comparing the game's own scripts from one build to the next, and by playing on it. Where a build hasn't been played with the mods yet, the page says so."""
+
+# ------------------------------------------------------------------ 40460 / 40461
+
+[[build]]
+id = "b40461"
+number = "40460 / 40461"
+date = "2026-12-14"
+branch = "preview"
+summary = """Two small updates on Steam's preview branch after 40459. 40460 fixed two game crashes with mods. 40461 fixes early-game content, adds a window about the game update, keeps older saves on their old balancing and fixes some display problems.
+
+40460 was played with the mods and every mod loaded. 40461 is checked against the game's scripts only. Nothing in it changes what the mods use."""
+
+modding = [
+  "Older saves keep the old balancing. The base mod's `preRunFn` and `postRunFn` now also get the save's `initVersion` and `isNewGameFromMap`. A save started before savegame version 613 keeps a terminal comfort bonus multiplier of 1.0 (`simPersonTerminalComfortBonusMultiplier`) and the old ticket price inflation. A new game on an old map gets the new balancing.",
+  "Window title rows: the close button now sits in a `CloseButtonWrapper` (34 × 34, at the right end). CSS that placed `Window::TitleLayout Button!close` should target the wrapper.",
+  "Children tables: four stock recipes that gave a child a name (`item = …`, `content = …`, `lineViewer = …`) now list it by position.",
+  "40460: no crash when a mod changes construction repository resources, or when a save loads after a particle system was removed from a model. 40461: no more error log for vehicles with several carriers.",
+]
+
+[[build.change]]
+kind = "related"
+mod = "mod-settings"
+feature = "search"
+game = "Windows: the close button in a window's title row sits in a frame of its own now."
+text = """Mod Settings puts its search field in its window's title row, just before the close button. The search field should stay in place. Still to see in the game."""
+answer = "No change expected; to check in play."
+
+[[build.bug]]
+bug = "Comfort bar shows a locomotive-hauled train as badly worn"
+mod = "bug-fix-comfort-bar"
+state = "fixed"
+text = "Fixed since 40459. The game's code is unchanged since then."
+
+[[build.bug]]
+bug = "A production row repeats another recipe's figures (canning factory)"
+mod = "industry-enhancements"
+feature = "recipeFigures"
+state = "still"
+text = "The game's code for the Production card is unchanged."
+
+[[build.bug]]
+bug = "Walkers stuck at a traffic light whose walk phase never comes"
+mod = "bug-fix-crosswalk-queue"
+state = "unchecked"
+text = "Not in the release notes."
+
+[[build.bug]]
+bug = "Helicopters freeze on a one-pad helipad"
+mod = "bug-fix-helicopter-pad-freeze"
+state = "unchecked"
+text = "Not in the release notes."
+
+[[build.bug]]
+bug = "Passengers who queue at an overcrowded stop never board"
+mod = "bug-watch-stuck-passengers"
+state = "unchecked"
+text = "Not in the release notes."
+
+[[build.bug]]
+bug = "Game speed lowered to 3× never goes back to 4×"
+mod = "tuatara_bugfix_game_speed"
+mod_name = "Bug Fix - Game Speed Drop"
+state = "still"
+text = "The game's speed code is unchanged."
+
+[[build.bug]]
+bug = "Maintenance station window crashes on a vehicle that no longer exists"
+mod = "tuatara_bugfix_maintenance_window"
+mod_name = "Bug Fix - Maintenance Window"
+state = "unchecked"
+text = "The window's code is unchanged. 40461 stops logging an error for vehicles with several carriers."
 
 # ------------------------------------------------------------------ 40459
 
