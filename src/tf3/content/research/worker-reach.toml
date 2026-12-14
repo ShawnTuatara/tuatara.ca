@@ -1,7 +1,8 @@
 # Research page: why a station brings an industry no workers (Passenger Walking Distance, Station Enhancements;
 # first built as Industry Enhancements' Worker Reach). Kept current as the investigation goes on: each new
 # finding, test or correction lands here in the same turn, `updated` moved with it (user, 2026-11-30).
-# Shots are in shots/research-worker-reach/ (u<n> = the user's screenshot n of the 2026-11-30 / 12-01 session).
+# Shots are in shots/research-worker-reach/ (u<n> = the user's screenshot n of the 2026-11-30 / 12-01 session;
+# ww<n> = the user's Walk Watch screenshots of 2026-12-13).
 title = "Why a station brings an industry no workers"
 lead = """Wooler Oil Well had a passenger station right beside it and still 0 of 10 workers. The game only says "Connect this location with public transport". This page follows what actually decides whether a stop brings an industry its workers, how it was found, and what is still open."""
 description = "Transport Fever 3 research: what decides whether a passenger stop brings an industry its workers: the catchment circle, the walk to the industry's gate and how far it may go."
@@ -167,6 +168,16 @@ points = [
   "**How far:** half the walks to a stop were under 106 m from the circle's centre and nine in ten under 189 m; walks on from a stop 95 m and 162 m.",
   "**Changes:** about two thirds of the changes between rides were at the same stop, the rest between the two stops of a pair on opposite sides of the street, 12 m apart.",
   "**Towns rebuild.** A town replaces buildings as it grows, and a new building is a new entity: the stops' lists gained 5 buildings and lost 2 during the watch, and the game updated them at once.",
+]
+
+[[section.figure]]
+shot = "ww1"
+alt = "A street stop's catchment circle in Shenyang, a red question mark on a home well outside it and a yellow exclamation mark on the passenger who came from there."
+caption = "A passenger who boarded at the stop in the middle of the circle came from a home far outside it: the stop doesn't count the home as reached, but its walking lanes take in the home's front path. Marked by the development tool used for these counts."
+pins = [
+  { n = 1, x = 14, y = 41, text = "The passenger's home, about 1.8 radii from the stop: not on the stop's list of reached buildings (red ?)." },
+  { n = 2, x = 70, y = 56, text = "The stop's 160 m catchment circle." },
+  { n = 3, x = 77, y = 44, text = "Where the passenger is now (!)." },
 ]
 
 [[section]]
