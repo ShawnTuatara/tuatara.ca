@@ -6,7 +6,7 @@ title = "Why a station brings an industry no workers"
 lead = """Wooler Oil Well had a passenger station right beside it and still 0 of 10 workers. The game only says "Connect this location with public transport". This page follows what actually decides whether a stop brings an industry its workers, how it was found, and what is still open."""
 description = "Transport Fever 3 research: what decides whether a passenger stop brings an industry its workers: the catchment circle, the walk to the industry's gate and how far it may go."
 status = "Ongoing"
-updated = "2026-12-07"
+updated = "2026-12-13"
 publish = true
 
 [[section]]
@@ -156,11 +156,26 @@ points = [
 after = "Along the way: the oil well's two passenger spots turned out to be dead ends (no path leads to them; the game never counts them), and the industry's paths that stations do reach belong to its yard, behind the gate at the top-left corner. An industry's plots (an oil well's outlying wells, a farm's fields) aren't part of its yard: their own ways onto the road are no gate for workers."
 
 [[section]]
+title = "Town passengers: where they get on and off"
+id = "town-walks"
+text = """The same two things, the circle and the walk, also decide where a town's passengers use a stop. A development tool followed every passenger on one town's lines ride by ride for 14 minutes of play (Shenyang, eight street stops with 160 m circles, 2026-12-13): 1,017 walks to a trip's first ride, 876 walks on from its last ride and 159 changes between rides, each checked against the game's two lists for the stop."""
+points = [
+  "**The game keeps two lists per stop.** The buildings it counts as reached: a building is on the list when its footprint touches the circle (right for 99 % of 1,666 stop and building pairs; every building whose entrance is inside the circle is on it, none further out than 1.3 radii). And the stop's walking lanes, the white lanes of a selected station: paths within a walk of the radius (up to 164 m for a 160 m circle). The walk counts from the stop's own road, not the circle's centre, so the lanes reach building entrances up to 1.84 radii from the centre.",
+  "**Passengers get on from the lanes.** 1,012 of the 1,017 walks to a first ride came from a building whose entrance is on the stop's lanes. 128 of them (13 %) came from a building the stop doesn't count as reached, 174–293 m from the circle's centre (1.1 to 1.8 radii).",
+  "**Passengers get off only for buildings on the list.** 872 of the 876 walks on from a last ride went to a building the stop counts as reached, and only one to a building on its lanes alone. With the lanes' rule about one in eight would have. The furthest of these walks was 195 m (1.2 radii).",
+  "**So the circle decides where people can go, the lanes where they can come from.** It matches the industries above: the circle has to cover the industry the workers go to. A home just outside a stop's circle can still send its residents to that stop.",
+  "**How far:** half the walks to a stop were under 106 m from the circle's centre and nine in ten under 189 m; walks on from a stop 95 m and 162 m.",
+  "**Changes:** about two thirds of the changes between rides were at the same stop, the rest between the two stops of a pair on opposite sides of the street, 12 m apart.",
+  "**Towns rebuild.** A town replaces buildings as it grows, and a new building is a new entity: the stops' lists gained 5 buildings and lost 2 during the watch, and the game updated them at once.",
+]
+
+[[section]]
 title = "For modders: the game's data"
 id = "data"
 points = [
   "`api.engine.system.catchmentAreaSystem.getStation2edgesMap()[station]` lists what a station catches: entries `{EdgeId, distance}`, the walking inside its circle. The distance runs up to about the radius and isn't a worker's walk to an industry's gate, which can go on past the circle: an oil well's gate was listed at 149–156 for a 175 m station whose passengers walk about 267 m to it. Reading the whole map takes 50–900 ms in a large world.",
   "`getStationCatchables(station, false)` listed the oil well for every nearby station, also for the one that brought no workers for years: it doesn't tell whether workers come.",
+  "For town buildings the two lists part ways (Town passengers, above): `getStationCatchables` holds the buildings whose footprint touches the circle, the ones passengers can get off for; `getStation2edgesMap` holds the lanes, and passengers get on from any building whose entrance edge (`PERSON_CAPACITY.personNodes`) is among them. The entrance edge itself is in the lanes with its walking distance, so `lanes[entranceEdge] ~= nil` tells whether a building's residents can board there.",
   "An industry's own road station has terminal passenger paths with no node ports and no links. They're isolated, and never in any station's list.",
   "The yard paths a station reaches are road junctions (`BASE_NODE`) of the industry's own streets, not listed in its `CONSTRUCTION` (frozen edges / nodes, stations, subconstructions). Found by an octree search over the construction's bounding box (`octreeSystem.findIntersectingEntities` with `api.type.Box3.new(min, max)`; `api.type.Box3f` doesn't exist in the game), keeping junctions whose road pieces (`streetSystem.getNodeSegments`) all belong to the industry. Public junctions carry their own crosswalk lanes, so they have to be left out.",
   "Construction paths join road pavements through pedestrian links (`TpNetLink`), not shared nodes. No component type names a link, so one link's ends can't be read on their own: read the whole `tpNetLinkSystem.getEdgeId2linkEntities()` map once (36,000 links in 180–860 ms in one test world, 12,600–15,100 links in 47–107 ms on a giga map) and keep it while the build tool is open. Where a link touches each path isn't stored either: finding it by comparing points along both paths through engine vectors cost about 1 ms per path walked on a big map. Keeping each path's sample points as plain Lua numbers between walks cut the engine calls about five-fold in an offline test; not yet timed in the game.",
@@ -180,6 +195,7 @@ points = [
   "**What \"covers the industry\" means.** The mod first tested the industry's yard paths. The game is a little more generous: circles 9 m and once 34 m short of the oil well's yard paths still turned it green (35 m short stayed grey). The game's area isn't readable from a mod (no lot data), so the mod now asks the game itself: for a built station its own list (`getStationCatchables`), for one being placed its spatial search for workplaces in the circle (`api.engine.util.findEntitiesInCircle(centre, radius, PERSON_CAPACITY)`). Whether that search is the catchment's own test hasn't been checked.",
   "**Where exactly the walk turns grey.** Counted from the station's edge, the game was still green at 1.8 to 1.85 times the radius; the first grey spot on that measure hasn't been found for any hall. The mod stays at 1.75.",
   "**How the game numbers the gate.** The gate appears in a station's list at about 150 although the road to it isn't in the list and the walk is about 267 m. The rule above doesn't need that number, but how the game gets it isn't known.",
+  "**Why getting on and getting off differ** for town passengers (the lanes for one, the circle for the other), and whether a stop's figures in the town window count from the list or the lanes.",
   "**Very big maps.** On a giga map the walk took a few hundred milliseconds per placement and was cut short at harbours, where a long passenger dock starts it in a dense town. The latest version keeps much more between walks; it hasn't been timed in the game yet.",
 ]
 
