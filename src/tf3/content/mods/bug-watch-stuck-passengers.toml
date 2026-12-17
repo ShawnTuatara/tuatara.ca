@@ -9,7 +9,7 @@ lead = "Passengers who queue at an overcrowded stop can stop boarding altogether
 description = "Bug Watch - Stuck Passengers for Transport Fever 3: finds stops where vehicles leave with free seats while the same passengers keep waiting, and lists them."
 hero = "BW-SP-00"
 hero_alt = "A crowd waiting at a bus stop, the mod's window listing the stop, and its red icon."
-compat = "Works with any map and any other mod. Tested on game build 40444, where the game bug is still there."
+compat = "Works with any map and any other mod. Loads and runs on game build 40464 without errors; the game bug itself was last seen on build 40444."
 
 [feature.stuckPassengers]
 where = ["mod-buttons"]

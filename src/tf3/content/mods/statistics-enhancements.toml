@@ -408,11 +408,11 @@ pins = [
 
 [[feature.industryProblemMarks.figure]]
 shot = "SE-09b"
-alt = "The Industries tab with the pointer on the red problem mark of Petworth Steel Mill: a tooltip reads Input stock nearly full (under 5% room left) and names the coal stock."
-caption = "A steel mill whose coal stock is almost full: hover the mark."
+alt = "The Industries tab with the pointer on the red problem mark of Foshan Oil Refinery: a tooltip reads Input stock nearly full (under 5% room left), names the crude oil stock, what was delivered and used, and why the stock is full."
+caption = "An oil refinery whose crude oil stock is almost full: hover the mark."
 pins = [
-  { n = 1, x = 29.8, y = 45.2, text = "The mark: this mill's coal stock is nearly full." },
-  { n = 2, x = 57.5, y = 52, text = "Its tooltip names the cargo and how full the stock is: 794 of 800 here." },
+  { n = 1, x = 20.5, y = 36, text = "The mark: this refinery's crude oil stock is nearly full." },
+  { n = 2, x = 36.5, y = 42, text = "Its tooltip names the cargo and how full the stock is (792 of 800 here), what was delivered a year against what the refinery uses, and the cause: nothing came last year, the stock is left over and used up slowly." },
 ]
 
 [[feature.industryProblemMarks.figure]]

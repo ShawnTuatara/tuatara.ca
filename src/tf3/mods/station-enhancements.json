@@ -51,6 +51,14 @@
     {
       "tag": "Changed",
       "text": "Passenger Walking Distance: on game build 40459 and later its tooltip lines sit beside other mods' tooltip lines while placing a station or stop instead of one mod's replacing the other's, and switching it off in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) takes effect at once."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Passenger Walking Distance: placing a station or stop lags much less on big maps: the walking strips are drawn with points only at bends and cover the nearest roads only, and while the stop moves its walk is worked out again at most four times a second; once it rests, its exact walk is drawn."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Passenger Walking Distance: moving a stop you are placing off the street, or to a spot where it can't be built, takes its walking strips and gate pins away instead of leaving the last ones on the map."
     }
   ]
 }

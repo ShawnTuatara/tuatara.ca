@@ -9,7 +9,7 @@ lead = "Pedestrians stuck at traffic lights for months, while the light never sh
 description = "Bug Fix - Crosswalk Queue for Transport Fever 3: finds traffic lights whose walk phase never comes on while pedestrians wait, and nudges them so the crowd crosses."
 hero = "BF-CQ-00"
 hero_alt = "The same crossing before and after: a crowd waiting at the kerb, then the crowd crossing."
-compat = "Works with any map and any other mod. Tested on game build 40444, where the game bug is still there."
+compat = "Works with any map and any other mod. Loads and runs on game build 40464 without errors; the game bug itself was last seen on build 40444."
 
 [feature.crosswalkFix]
 where = ["background"]

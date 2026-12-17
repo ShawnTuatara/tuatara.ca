@@ -10,7 +10,7 @@ description = "Bug Fix - Helicopter Pad Freeze for Transport Fever 3: frees heli
 hero = "BF-HP-00"
 hero_alt = "Before: a helicopter frozen on an oil platform's pad. After: it lands normally."
 features = ["goAround"]
-compat = "Works with any map and any other mod. The bug was found and the fix tested on game build 40425."
+compat = "Works with any map and any other mod. The bug was found and the fix tested on game build 40425; it loads and runs on build 40464 without errors."
 
 [feature.goAround]
 where = ["background"]

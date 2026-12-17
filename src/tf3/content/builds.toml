@@ -23,7 +23,7 @@ date = "2026-12-17"
 branch = "stable"
 summary = """The current Stable build, for everyone. It brings every change the preview branch had since 40444 (builds 40454 to 40462, listed below) to all players. Against 40462 only a few things changed: notification sounds, how an industry's size counts toward its noise and pollution, and two arguments of the game's own base mod.
 
-Checked against the game's scripts only, not played yet. Nothing in it stops a mod: the game's window and line scripts are the same as in 40462, which the mods' current releases already handle."""
+Played with every mod loaded on 2026-12-17: no mod logged an error, the windows they change (statistics, Line Manager, line, station, industry, town, warehouse, depot) opened as before, and Bug Fix - Comfort Bar stood down by itself. Nothing in it stops a mod: the game's window and line scripts are the same as in 40462, which the mods' current releases already handle."""
 
 modding = [
   "Base mod's `preRunFn` / `postRunFn`: the two arguments 40461 added (`initVersion`, `isNewGameFromMap`) are now one, `startGameVersion`. Games started before savegame version 613 keep the old balancing.",

@@ -9,7 +9,7 @@ lead = "The vehicle window shows false wear on a locomotive-hauled train's Comfo
 hero = "BF-CB-00"
 hero_alt = "A train's Condition section before and after: a false red part and Mediocre on the Comfort bar, then full comfort, Very Good, no red."
 description = "Bug Fix - Comfort Bar for Transport Fever 3: the vehicle window's Comfort bar no longer counts a train's locomotive as zero comfort."
-compat = "Works with any map and any other mod. Seen on game build 40444, where the game bug is still there."
+compat = "Works with any map and any other mod. The game fixes this bug itself from build 40464 (Stable; the preview had it from 40459), and the mod stands down by itself there."
 
 [feature.comfortBar]
 where = ["vehicle-window"]

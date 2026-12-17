@@ -67,5 +67,10 @@
       ]
     }
   ],
-  "upcoming": []
+  "upcoming": [
+    {
+      "tag": "New",
+      "text": "Unmaintained Vehicles: a depot's window lists, under Vehicles, the vehicles its maintenance area left out of every pool in the last 30 days, with their condition, and shows them red on the map; [Statistics Enhancements](https://mod.io/g/transportfever3/m/statistics-enhancements)' Depots and Vehicles buttons read the same history."
+    }
+  ]
 }
