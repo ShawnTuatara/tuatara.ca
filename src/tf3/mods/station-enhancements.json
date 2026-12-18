@@ -62,7 +62,7 @@
     },
     {
       "tag": "Fixed",
-      "text": "Passenger Walking Distance: while placing a station or stop, an industry counts as inside the catchment circle once the circle touches its grounds (the ground the game paints green, its plots left out), so the walking strips turn green and its gate pin blue where the game reaches it; the mod had measured to the industry's inner paths and could say the circle missed an industry the game reaches."
+      "text": "Passenger Walking Distance: while placing a station or stop, an industry counts as inside the circle once the circle touches its grounds (plots left out), as the game decides, so strips turn green and gate pins blue where the game reaches it; before, the mod could say the circle missed it."
     }
   ]
 }
