@@ -204,7 +204,7 @@
   "upcoming": [
     {
       "tag": "Changed",
-      "text": "Problem Buttons: the Depots button's full maintenance pools and the Vehicles button's vehicles in very bad condition now come from [Vehicle Enhancements](https://mod.io/g/transportfever3/m/vehicle-enhancements) with Unmaintained Vehicles on, which keeps that maintenance history; without it those two buttons show only problem notifications."
+      "text": "Problem Buttons: the Depots button's full maintenance pools and the Vehicles button's vehicles in very bad condition now come from [Vehicle Enhancements](https://mod.io/g/transportfever3/m/vehicle-enhancements) with Unmaintained Vehicles on, which keeps that maintenance history; without it the Depots button stays off and the Vehicles button shows only problem notifications."
     },
     {
       "tag": "Changed",

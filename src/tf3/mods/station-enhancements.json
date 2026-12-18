@@ -59,6 +59,10 @@
     {
       "tag": "Fixed",
       "text": "Passenger Walking Distance: moving a stop you are placing off the street, or to a spot where it can't be built, takes its walking strips and gate pins away instead of leaving the last ones on the map."
+    },
+    {
+      "tag": "Fixed",
+      "text": "Passenger Walking Distance: while placing a station or stop, an industry counts as inside the catchment circle once the circle touches its grounds (the ground the game paints green, its plots left out), so the walking strips turn green and its gate pin blue where the game reaches it; the mod had measured to the industry's inner paths and could say the circle missed an industry the game reaches."
     }
   ]
 }
