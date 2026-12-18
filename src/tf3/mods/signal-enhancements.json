@@ -2,7 +2,7 @@
   "modid": "tuatara_signal_enhancements",
   "name": "Signal Enhancements",
   "summary": "Signal a whole stretch in one click, and clear it again with Shift + bulldoze",
-  "description": "Signal a whole stretch in one click: one-way signals repeat at your spacing up to the next switch. Shift + bulldoze clears the stretch again.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/signal-enhancements/",
+  "description": "Signal a whole stretch in one click: one-way signals repeat at your spacing up to the next switch. Shift + bulldoze clears the stretch again.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/signal-enhancements/\n\nVersion 1.1 changes:\n- [New] With the Mod Settings mod in the game, switch each feature off and on while you play, no reload; a feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)",
   "params": [
     {
       "key": "spacing",

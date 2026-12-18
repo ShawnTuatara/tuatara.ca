@@ -2,7 +2,7 @@
   "modid": "tuatara_mod_settings",
   "name": "Mod Settings",
   "summary": "Change your mods' settings while you play, no reload",
-  "description": "Change your mods' settings while you play. One gear button, one window: pick a mod, pick a setting, read what it does and switch it, no reload.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/mod-settings/",
+  "description": "Change your mods' settings while you play. One gear button, one window: pick a mod, pick a setting, read what it does and switch it, no reload.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/mod-settings/\n\nVersion 1.0 changes:\n- First release.",
   "params": [
     {
       "key": "settingsButton",

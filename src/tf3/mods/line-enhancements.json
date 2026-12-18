@@ -2,7 +2,7 @@
   "modid": "tuatara_line_enhancements",
   "name": "Line Enhancements",
   "summary": "See every load, queue and true cost on your lines, and fix them in a click",
-  "description": "Run tighter lines. See every vehicle's load, every stop's queue and every line's true cost, then fix it in a click: assign terminals, spread deliveries, set cargo on all stops at once. Know how many vehicles you need, why a line runs late and where your planes will skip waypoints.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/line-enhancements/",
+  "description": "Run tighter lines. See every vehicle's load, every stop's queue and every line's true cost, then fix it in a click: assign terminals, spread deliveries, set cargo on all stops at once. Know how many vehicles you need, why a line runs late and where your planes will skip waypoints.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/line-enhancements/\n\nVersion 1.5 changes:\n- [Changed] Vehicles Needed: a stop that vehicles leave full gets only the seats freed there, so a queue that keeps growing there asks for more vehicles even when the line's seats a year look plenty; the card names that stop with what boards and what arrives a year.\n- [Changed] Manage Line Buttons: the Line Manager icon in the statistics Lines tab keeps the statistics window to come back to when the Line Manager closes, as clicking the line's name beside it does from game build 40462.\n- [Fixed] Vehicle Load and Status: the Load column in the line window's Vehicles card is wide enough for vehicles that carry 100 or more, such as a long train's \"100/160\", and grows with longer figures.\n- [Fixed] Vehicles Needed: after a line's stops change, the card counts arrivals from that moment (\"Measuring arrivals\" for a quarter of a year) instead of reading almost none a year, which made a line with long queues and full vehicles say \"Enough vehicles\" and that fewer would do.\n- [Fixed] Stop Figures: arrivals a year at a stop are counted from when the stop began loading for the line, so they no longer read 0 after a change of stops, low at busy stops, or lower after loading a save.\n- [Fixed] Manage Line Buttons: the Line Manager icon beside a line's name in the vehicle window and in the station window's Terminals card is back when Line Cargo Icons is in the game too (that mod's newer version hid it). (Line Cargo Icons: https://mod.io/g/transportfever3/m/line-cargo-icons)\n- [Fixed] Statistics - Cost Views: switching it Off in Mod Settings while the statistics window is open crashed the game; the view buttons now go at once and the window carries on. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)",
   "params": [
     {
       "key": "assignLines",
@@ -217,6 +217,40 @@
   ],
   "releases": [
     {
+      "version": "1.5",
+      "date": "2026-12-17",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Vehicles Needed: a stop that vehicles leave full gets only the seats freed there, so a queue that keeps growing there asks for more vehicles even when the line's seats a year look plenty; the card names that stop with what boards and what arrives a year."
+        },
+        {
+          "tag": "Changed",
+          "text": "Manage Line Buttons: the Line Manager icon in the statistics Lines tab keeps the statistics window to come back to when the Line Manager closes, as clicking the line's name beside it does from game build 40462."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Vehicle Load and Status: the Load column in the line window's Vehicles card is wide enough for vehicles that carry 100 or more, such as a long train's \"100/160\", and grows with longer figures."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Vehicles Needed: after a line's stops change, the card counts arrivals from that moment (\"Measuring arrivals\" for a quarter of a year) instead of reading almost none a year, which made a line with long queues and full vehicles say \"Enough vehicles\" and that fewer would do."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Stop Figures: arrivals a year at a stop are counted from when the stop began loading for the line, so they no longer read 0 after a change of stops, low at busy stops, or lower after loading a save."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Manage Line Buttons: the Line Manager icon beside a line's name in the vehicle window and in the station window's Terminals card is back when [Line Cargo Icons](https://mod.io/g/transportfever3/m/line-cargo-icons) is in the game too (that mod's newer version hid it)."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Statistics - Cost Views: switching it Off in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) while the statistics window is open crashed the game; the view buttons now go at once and the window carries on."
+        }
+      ]
+    },
+    {
       "version": "1.4",
       "date": "2026-12-10",
       "items": [
@@ -331,34 +365,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "Changed",
-      "text": "Vehicles Needed: a stop that vehicles leave full gets only the seats freed there, so a queue that keeps growing there asks for more vehicles even when the line's seats a year look plenty; the card names that stop with what boards and what arrives a year."
-    },
-    {
-      "tag": "Changed",
-      "text": "Manage Line Buttons: the Line Manager icon in the statistics Lines tab keeps the statistics window to come back to when the Line Manager closes, as clicking the line's name beside it does from game build 40462."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Vehicle Load and Status: the Load column in the line window's Vehicles card is wide enough for vehicles that carry 100 or more, such as a long train's \"100/160\", and grows with longer figures."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Vehicles Needed: after a line's stops change, the card counts arrivals from that moment (\"Measuring arrivals\" for a quarter of a year) instead of reading almost none a year, which made a line with long queues and full vehicles say \"Enough vehicles\" and that fewer would do."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Stop Figures: arrivals a year at a stop are counted from when the stop began loading for the line, so they no longer read 0 after a change of stops, low at busy stops, or lower after loading a save."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Manage Line Buttons: the Line Manager icon beside a line's name in the vehicle window and in the station window's Terminals card is back when [Line Cargo Icons](https://mod.io/g/transportfever3/m/line-cargo-icons) is in the game too (that mod's newer version hid it)."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Statistics - Cost Views: switching it Off in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) while the statistics window is open crashed the game; the view buttons now go at once and the window carries on."
-    }
-  ]
+  "upcoming": []
 }

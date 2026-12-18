@@ -2,7 +2,7 @@
   "modid": "tuatara_company_enhancements",
   "name": "Company Enhancements",
   "summary": "Watch your next rank get closer: population reached, needed and trending, always on screen",
-  "description": "Watch your next rank get closer. Population reached vs needed, and how fast it's growing, always on screen.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/company-enhancements/",
+  "description": "Watch your next rank get closer. Population reached vs needed, and how fast it's growing, always on screen.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/company-enhancements/\n\nVersion 1.1 changes:\n- [New] With the Mod Settings mod in the game, switch each counter off and on while you play, no reload; Population Change keeps recording while off, so its weekly figure stays right; a counter Off in this mod's Settings stays off, and Logging switched here lasts until the save is loaded again. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)",
   "params": [
     {
       "key": "populationCounter",

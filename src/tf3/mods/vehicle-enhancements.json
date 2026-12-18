@@ -2,7 +2,7 @@
   "modid": "tuatara_vehicle_enhancements",
   "name": "Vehicle Enhancements",
   "summary": "Buy smarter: running costs by the price, green or red against the vehicle you replace",
-  "description": "Buy smarter. Running costs next to the price, wagon weight and length, and every figure green or red against the vehicle you're replacing.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/vehicle-enhancements/",
+  "description": "Buy smarter. Running costs next to the price, wagon weight and length, and every figure green or red against the vehicle you're replacing.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/vehicle-enhancements/\n\nVersion 1.2 changes:\n- [New] Unmaintained Vehicles: a depot's window lists, under Vehicles, the vehicles its maintenance area left out of every pool in the last 30 days, with their condition, and shows them red on the map; Statistics Enhancements' Depots and Vehicles buttons read the same history. (Statistics Enhancements: https://mod.io/g/transportfever3/m/statistics-enhancements)",
   "params": [
     {
       "key": "runningCostColumn",
@@ -35,6 +35,16 @@
       "default": "On"
     },
     {
+      "key": "unmaintainedVehicles",
+      "name": "Unmaintained Vehicles",
+      "tooltip": "A depot's or maintenance building's window lists, under its Vehicles, the vehicles seen in its\nmaintenance area in the last 30 days that no maintenance pool holds, with their condition, and\nshows them red on the map while the window is open, where the pool's own vehicles show green.\nThe history starts when the save is loaded.",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "default": "On"
+    },
+    {
       "key": "logging",
       "name": "Logging",
       "tooltip": "Writes the mod's messages to the game log (stdout.txt), for bug reports.",
@@ -46,6 +56,16 @@
     }
   ],
   "releases": [
+    {
+      "version": "1.2",
+      "date": "2026-12-17",
+      "items": [
+        {
+          "tag": "New",
+          "text": "Unmaintained Vehicles: a depot's window lists, under Vehicles, the vehicles its maintenance area left out of every pool in the last 30 days, with their condition, and shows them red on the map; [Statistics Enhancements](https://mod.io/g/transportfever3/m/statistics-enhancements)' Depots and Vehicles buttons read the same history."
+        }
+      ]
+    },
     {
       "version": "1.1",
       "date": "2026-12-10",
@@ -67,10 +87,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "New",
-      "text": "Unmaintained Vehicles: a depot's window lists, under Vehicles, the vehicles its maintenance area left out of every pool in the last 30 days, with their condition, and shows them red on the map; [Statistics Enhancements](https://mod.io/g/transportfever3/m/statistics-enhancements)' Depots and Vehicles buttons read the same history."
-    }
-  ]
+  "upcoming": []
 }

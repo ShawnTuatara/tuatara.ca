@@ -2,7 +2,7 @@
   "modid": "tuatara_cargo_enhancements",
   "name": "Cargo Enhancements",
   "summary": "Find every supplier and customer for a cargo, then plan the whole supply chain",
-  "description": "Find every supplier and customer for a cargo, filtered by cargo and distance, nearest first. Then plan the whole chain, raw producer to town, in one window.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/cargo-enhancements/",
+  "description": "Find every supplier and customer for a cargo, filtered by cargo and distance, nearest first. Then plan the whole chain, raw producer to town, in one window.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/cargo-enhancements/\n\nVersion 1.3 changes:\n- Small fixes under the hood.",
   "params": [
     {
       "key": "cargoFilter",
@@ -56,6 +56,16 @@
     }
   ],
   "releases": [
+    {
+      "version": "1.3",
+      "date": "2026-12-17",
+      "items": [
+        {
+          "tag": "",
+          "text": "Small fixes under the hood."
+        }
+      ]
+    },
     {
       "version": "1.2",
       "date": "2026-12-10",

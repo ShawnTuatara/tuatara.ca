@@ -2,7 +2,7 @@
   "modid": "tuatara_todo_list",
   "name": "To-Do List",
   "summary": "Your plans, saved with your game: a to-do list linked to towns, industries, lines and more",
-  "description": "Your plans, saved with your game. Jot tasks, tick them off and link them to towns, industries, stations, lines and warehouses.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/todo-list/",
+  "description": "Your plans, saved with your game. Jot tasks, tick them off and link them to towns, industries, stations, lines and warehouses.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/todo-list/\n\nVersion 1.2 changes:\n- [New] With the Mod Settings mod in the game, switch the To-Do List and its To-Do cards off and on while you play, no reload; the list stays in the save. A feature Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)",
   "params": [
     {
       "key": "todoList",

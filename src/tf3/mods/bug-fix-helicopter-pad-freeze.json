@@ -2,7 +2,7 @@
   "modid": "tuatara_bugfix_heli_pad_freeze",
   "name": "Bug Fix - Helicopter Pad Freeze",
   "summary": "Frees helicopters frozen on busy one-pad helipads like oil platforms",
-  "description": "Frozen helicopters, freed. A helicopter stuck on a busy one-pad helipad, like an oil platform's, is backed off the pad and lands again, with a pop-up.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/bug-fix-helicopter-pad-freeze/",
+  "description": "Frozen helicopters, freed. A helicopter stuck on a busy one-pad helipad, like an oil platform's, is backed off the pad and lands again, with a pop-up.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/bug-fix-helicopter-pad-freeze/\n\nVersion 1.3 changes:\n- [New] With the Mod Settings mod in the game, switch the fix, its pop-up and Logging off and on while you play, no reload; a setting Off in this mod's Settings stays off (turn it On there first), and Logging switched here lasts until the save is loaded again. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)",
   "params": [
     {
       "key": "goAround",

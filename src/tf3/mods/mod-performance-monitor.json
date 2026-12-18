@@ -2,7 +2,7 @@
   "modid": "tuatara_mod_performance_monitor",
   "name": "Mod Performance Monitor",
   "summary": "Which mod is eating your frames? Live cost and hitches for every mod",
-  "description": "Which mod is eating your frames? See the live cost of every mod's UI and game scripts, and the hitches each one causes.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/mod-performance-monitor/",
+  "description": "Which mod is eating your frames? See the live cost of every mod's UI and game scripts, and the hitches each one causes.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/mod-performance-monitor/\n\nVersion 1.3 changes:\n- [New] With the Mod Settings mod in the game, switch each feature off and on while you play; a feature Off in this mod's Settings stays off, and Hitch Log and Logging switched here last until the save is loaded again. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)",
   "params": [
     {
       "key": "monitor",

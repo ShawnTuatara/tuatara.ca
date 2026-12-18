@@ -2,7 +2,7 @@
   "modid": "tuatara_bugfix_crosswalk_queue",
   "name": "Bug Fix - Crosswalk Queue",
   "summary": "Unsticks pedestrians stranded at traffic lights so commuters reach work again",
-  "description": "Pedestrians stuck at traffic lights for months? Not anymore. When a light stops showing its walk phase, this nudges it so the crowd crosses and commuters reach work. Its settings stay as they were.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/bug-fix-crosswalk-queue/",
+  "description": "Pedestrians stuck at traffic lights for months? Not anymore. When a light stops showing its walk phase, this nudges it so the crowd crosses and commuters reach work. Its settings stay as they were.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/bug-fix-crosswalk-queue/\n\nVersion 1.3 changes:\n- [New] Unstick Crosswalks: with the Mod Settings mod in the game, switch the fix off and on while you play, no reload; Off stops the checks and nudges, and the switch is saved with the game (Off in this mod's Settings stays off). (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)\n- [New] Logging: switch it in the Mod Settings window while you play; it lasts until the save is loaded again. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)\n- [Fixed] Unstick Crosswalks: switched off in the Mod Settings window, the fix comes back on as this mod's Settings say once that mod is taken out of the game (it stayed off for good). (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)",
   "params": [
     {
       "key": "crosswalkFix",

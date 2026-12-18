@@ -2,7 +2,7 @@
   "modid": "tuatara_statistics_enhancements",
   "name": "Statistics Enhancements",
   "summary": "Statistics that point at the problem: ranks, smarter sorting, richer columns, red alert buttons",
-  "description": "Statistics that point straight at the problem. Ranks, smarter sorting, cargo filters and richer town, vehicle, station and industry columns, plus game-bar buttons that turn red when something needs you.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/statistics-enhancements/",
+  "description": "Statistics that point straight at the problem. Ranks, smarter sorting, cargo filters and richer town, vehicle, station and industry columns, plus game-bar buttons that turn red when something needs you.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/statistics-enhancements/\n\nVersion 1.4 changes:\n- [Changed] Problem Buttons: the Depots button's full maintenance pools and the Vehicles button's vehicles in very bad condition now come from Vehicle Enhancements with Unmaintained Vehicles on, which keeps that maintenance history; without it the Depots button stays off and the Vehicles button shows only problem notifications. (Vehicle Enhancements: https://mod.io/g/transportfever3/m/vehicle-enhancements)\n- [Changed] Industry - Problem Marks: blocked expansion, cargo destroyed and input full now come from Industry Enhancements, which keeps those figures; without it the Industries tab shows no marks. (Industry Enhancements: https://mod.io/g/transportfever3/m/industry-enhancements)\n- [Changed] Problem Buttons: the Industries button's Expansion Blocked, Cargo Destroyed and Input Full come from Industry Enhancements too; without it that button shows only problem notifications. (Industry Enhancements: https://mod.io/g/transportfever3/m/industry-enhancements)\n- [Changed] Problem Buttons: the Lines button's Cargo Not Unloaded and the Stations button's Waiting warning come from Line Enhancements, whose fleet recorder watches lines, with one of Vehicle Load and Status, Stop Figures, Vehicles Needed or Line Timing on; without it neither shows. (Line Enhancements: https://mod.io/g/transportfever3/m/line-enhancements)\n- [Changed] Problem Buttons: the Warehouses button reads each cargo's room from Warehouse Enhancements, the room its Stocks card shows (slots kept free for a cargo a line brings count as that cargo's room only); without it, or with both its features off, that button shows only problem notifications. (Warehouse Enhancements: https://mod.io/g/transportfever3/m/warehouse-enhancements)",
   "params": [
     {
       "key": "rankColumn",
@@ -87,7 +87,7 @@
     {
       "key": "industryProblemMarks",
       "name": "Industry - Problem Marks",
-      "tooltip": "The statistics Industries tab's Problems column marks industries blocked from further expansion, industries destroying cargo they ship too slowly (some shipped and some destroyed in the last year, the output stock full in the last two months; a cargo nobody picks up doesn't count) and industries getting an input cargo faster than they use it (its input stock under 5% room left); click a mark to open the industry.",
+      "tooltip": "The statistics Industries tab's Problems column marks industries blocked from further expansion, industries destroying cargo they ship too slowly (some shipped and some destroyed in the last year, the output stock full in the last two months; a cargo nobody picks up doesn't count) and industries getting an input cargo faster than they use it (its input stock under 5% room left); click a mark to open the industry. Needs Industry Enhancements, which keeps these figures.",
       "values": [
         "Off",
         "On"
@@ -97,7 +97,7 @@
     {
       "key": "problemButtons",
       "name": "Problem Buttons",
-      "tooltip": "The game bar's statistics buttons turn red while their table has a problem: a problem notification, a line whose vehicle left a stop with cargo still aboard it couldn't unload there (no room where it goes), a vehicle in very bad condition, a full maintenance pool while vehicles in its maintenance area go unmaintained and wear down, an overcrowded station or many unhappy passengers at a station, a warehouse cargo at 85% of the room it has, an industry blocked from expanding, an industry destroying cargo it ships too slowly, or an industry whose input stock has under 5% room left. They turn yellow for a warning, something that becomes a problem if it keeps up: more passengers waiting for a line at a station than all its vehicles seat. Point at a red or yellow button for a box listing them in columns, a tab per kind marked in its colour; click a name to open its window, its pin to look at it.",
+      "tooltip": "The game bar's statistics buttons turn red while their table has a problem: a problem notification, a line whose vehicle left a stop with cargo still aboard it couldn't unload there (no room where it goes), a vehicle in very bad condition, a full maintenance pool while vehicles in its maintenance area go unmaintained and wear down, an overcrowded station or many unhappy passengers at a station, a warehouse cargo at 85% of the room it has, an industry blocked from expanding, an industry destroying cargo it ships too slowly, or an industry whose input stock has under 5% room left. They turn yellow for a warning, something that becomes a problem if it keeps up: more passengers waiting for a line at a station than all its vehicles seat. Point at a red or yellow button for a box listing them in columns, a tab per kind marked in its colour; click a name to open its window, its pin to look at it. Some kinds come from other mods that keep those figures: vehicle condition and maintenance pools from Vehicle Enhancements, the industry problems from Industry Enhancements, cargo not unloaded and waiting from Line Enhancements, warehouse room from Warehouse Enhancements; without one, its kinds don't show.",
       "values": [
         "Off",
         "On"
@@ -116,6 +116,32 @@
     }
   ],
   "releases": [
+    {
+      "version": "1.4",
+      "date": "2026-12-17",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Problem Buttons: the Depots button's full maintenance pools and the Vehicles button's vehicles in very bad condition now come from [Vehicle Enhancements](https://mod.io/g/transportfever3/m/vehicle-enhancements) with Unmaintained Vehicles on, which keeps that maintenance history; without it the Depots button stays off and the Vehicles button shows only problem notifications."
+        },
+        {
+          "tag": "Changed",
+          "text": "Industry - Problem Marks: blocked expansion, cargo destroyed and input full now come from [Industry Enhancements](https://mod.io/g/transportfever3/m/industry-enhancements), which keeps those figures; without it the Industries tab shows no marks."
+        },
+        {
+          "tag": "Changed",
+          "text": "Problem Buttons: the Industries button's Expansion Blocked, Cargo Destroyed and Input Full come from [Industry Enhancements](https://mod.io/g/transportfever3/m/industry-enhancements) too; without it that button shows only problem notifications."
+        },
+        {
+          "tag": "Changed",
+          "text": "Problem Buttons: the Lines button's Cargo Not Unloaded and the Stations button's Waiting warning come from [Line Enhancements](https://mod.io/g/transportfever3/m/line-enhancements), whose fleet recorder watches lines, with one of Vehicle Load and Status, Stop Figures, Vehicles Needed or Line Timing on; without it neither shows."
+        },
+        {
+          "tag": "Changed",
+          "text": "Problem Buttons: the Warehouses button reads each cargo's room from [Warehouse Enhancements](https://mod.io/g/transportfever3/m/warehouse-enhancements), the room its Stocks card shows (slots kept free for a cargo a line brings count as that cargo's room only); without it, or with both its features off, that button shows only problem notifications."
+        }
+      ]
+    },
     {
       "version": "1.3",
       "date": "2026-12-10",
@@ -201,26 +227,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "Changed",
-      "text": "Problem Buttons: the Depots button's full maintenance pools and the Vehicles button's vehicles in very bad condition now come from [Vehicle Enhancements](https://mod.io/g/transportfever3/m/vehicle-enhancements) with Unmaintained Vehicles on, which keeps that maintenance history; without it the Depots button stays off and the Vehicles button shows only problem notifications."
-    },
-    {
-      "tag": "Changed",
-      "text": "Industry - Problem Marks: blocked expansion, cargo destroyed and input full now come from [Industry Enhancements](https://mod.io/g/transportfever3/m/industry-enhancements), which keeps those figures; without it the Industries tab shows no marks."
-    },
-    {
-      "tag": "Changed",
-      "text": "Problem Buttons: the Industries button's Expansion Blocked, Cargo Destroyed and Input Full come from [Industry Enhancements](https://mod.io/g/transportfever3/m/industry-enhancements) too; without it that button shows only problem notifications."
-    },
-    {
-      "tag": "Changed",
-      "text": "Problem Buttons: the Lines button's Cargo Not Unloaded and the Stations button's Waiting warning come from [Line Enhancements](https://mod.io/g/transportfever3/m/line-enhancements), whose fleet recorder watches lines, with one of Vehicle Load and Status, Stop Figures, Vehicles Needed or Line Timing on; without it neither shows."
-    },
-    {
-      "tag": "Changed",
-      "text": "Problem Buttons: the Warehouses button reads each cargo's room from [Warehouse Enhancements](https://mod.io/g/transportfever3/m/warehouse-enhancements), the room its Stocks card shows (slots kept free for a cargo a line brings count as that cargo's room only); without it, or with both its features off, that button shows only problem notifications."
-    }
-  ]
+  "upcoming": []
 }

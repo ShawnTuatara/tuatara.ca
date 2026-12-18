@@ -1,8 +1,8 @@
 {
   "modid": "tuatara_town_enhancements",
   "name": "Town Enhancements",
-  "summary": "See where your townsfolk want to go, and which homes no stop reaches yet",
-  "description": "Plan bus lines from real trips. Shift over any town building shows arrows to where its people work and shop, coloured by line, car or foot; towns show their busiest trips; placing a stop marks the homes no passenger line reaches. The bulldozer paints districts and names the building under it.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/town-enhancements/",
+  "summary": "See where your townsfolk go, and which buildings no stop reaches yet",
+  "description": "Plan bus lines from real trips. Shift over any town building shows arrows to where its people work and shop, coloured by line, car or foot; towns show their busiest trips; placing a stop marks the buildings no passenger line reaches. The bulldozer paints districts and names the building under it.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/town-enhancements/\n\nVersion 1.1 changes:\n- [Changed] Bulldozer Building Type: on game build 40459 and later its lines sit beside other mods' bulldozer tooltip lines instead of one mod's replacing the other's, and switching it off in Mod Settings takes effect at once. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)\n- [Changed] Unreached Buildings: on game build 40459 and later its tooltip lines sit beside other mods' tooltip lines while placing a stop or station, and switching it in Mod Settings takes effect at once. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)\n- [Changed] Unreached Buildings: was Unreached Homes, now marks shops and workplaces too. Blue pins go only on buildings no stop reaches yet that the new stop would reach, and the tooltip has a line per building type: new, existing and unreached nearby.\n- [Changed] Unreached Buildings: homes that a stop's walking paths reach but no stop's circle covers get a white ? instead of a red one: their residents can take the line out from there, but no stop lets them off on the way home. The tooltip counts them as one way.\n- [Fixed] Unreached Buildings: moving a stop you are placing off the street, or anywhere it can't be built, takes its blue pins off the buildings again, back to their ? or no marker; picking another stop or station clears the last one's markers.",
   "params": [
     {
       "key": "buildingTrips",
@@ -46,8 +46,8 @@
     },
     {
       "key": "unreachedHomes",
-      "name": "Unreached Homes",
-      "tooltip": "While placing a passenger stop or station: blue pins on the homes it reaches\nand a red ? on homes no passenger stop reaches (Unreached); Coverage also puts\na yellow ! on homes whose residents use lines for under half their trips.",
+      "name": "Unreached Buildings",
+      "tooltip": "While placing a passenger stop or station: blue pins on the town buildings\nonly it would reach, a white ? on homes whose residents can take a line out\nbut not back, and a red ? on the other buildings no passenger stop reaches\n(Unreached); Coverage also puts a yellow ! on reached buildings whose trips\ngo under half by line. The tooltip counts each building type.",
       "values": [
         "Off",
         "Unreached",
@@ -68,6 +68,32 @@
   ],
   "releases": [
     {
+      "version": "1.1",
+      "date": "2026-12-17",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Bulldozer Building Type: on game build 40459 and later its lines sit beside other mods' bulldozer tooltip lines instead of one mod's replacing the other's, and switching it off in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) takes effect at once."
+        },
+        {
+          "tag": "Changed",
+          "text": "Unreached Buildings: on game build 40459 and later its tooltip lines sit beside other mods' tooltip lines while placing a stop or station, and switching it in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) takes effect at once."
+        },
+        {
+          "tag": "Changed",
+          "text": "Unreached Buildings: was Unreached Homes, now marks shops and workplaces too. Blue pins go only on buildings no stop reaches yet that the new stop would reach, and the tooltip has a line per building type: new, existing and unreached nearby."
+        },
+        {
+          "tag": "Changed",
+          "text": "Unreached Buildings: homes that a stop's walking paths reach but no stop's circle covers get a white ? instead of a red one: their residents can take the line out from there, but no stop lets them off on the way home. The tooltip counts them as one way."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Unreached Buildings: moving a stop you are placing off the street, or anywhere it can't be built, takes its blue pins off the buildings again, back to their ? or no marker; picking another stop or station clears the last one's markers."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-12-10",
       "items": [
@@ -78,26 +104,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "Changed",
-      "text": "Bulldozer Building Type: on game build 40459 and later its lines sit beside other mods' bulldozer tooltip lines instead of one mod's replacing the other's, and switching it off in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) takes effect at once."
-    },
-    {
-      "tag": "Changed",
-      "text": "Unreached Buildings: on game build 40459 and later its tooltip lines sit beside other mods' tooltip lines while placing a stop or station, and switching it in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) takes effect at once."
-    },
-    {
-      "tag": "Changed",
-      "text": "Unreached Buildings: was Unreached Homes, now marks shops and workplaces too. Blue pins go only on buildings no stop reaches yet that the new stop would reach, and the tooltip has a line per building type: new, existing and unreached nearby."
-    },
-    {
-      "tag": "Changed",
-      "text": "Unreached Buildings: homes that a stop's walking paths reach but no stop's circle covers get a white ? instead of a red one: their residents can take the line out from there, but no stop lets them off on the way home. The tooltip counts them as one way."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Unreached Buildings: moving a stop you are placing off the street, or anywhere it can't be built, takes its blue pins off the buildings again, back to their ? or no marker; picking another stop or station clears the last one's markers."
-    }
-  ]
+  "upcoming": []
 }

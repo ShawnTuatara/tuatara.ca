@@ -2,7 +2,7 @@
   "modid": "tuatara_station_enhancements",
   "name": "Station Enhancements",
   "summary": "See whether a station will bring an industry its workers before you build it",
-  "description": "Know before you build. While you place a station or change its hall, the walk from it is marked and every nearby industry's gate is pinned, so you see whether its workers will actually come.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/station-enhancements/",
+  "description": "Know before you build. While you place a station or change its hall, the walk from it is marked and every nearby industry's gate is pinned, so you see whether its workers will actually come.\n\nMore Info - https://tuatara.ca/personal/shawn/gaming/tf3/mods/station-enhancements/\n\nVersion 1.1 changes:\n- [Changed] Passenger Walking Distance: on game build 40459 and later its tooltip lines sit beside other mods' tooltip lines while placing a station or stop instead of one mod's replacing the other's, and switching it off in Mod Settings takes effect at once. (Mod Settings: https://mod.io/g/transportfever3/m/mod-settings)\n- [Fixed] Passenger Walking Distance: placing a station or stop lags much less on big maps: the walking strips are drawn with points only at bends and cover the nearest roads only, and while the stop moves its walk is worked out again at most four times a second; once it rests, its exact walk is drawn.\n- [Fixed] Passenger Walking Distance: moving a stop you are placing off the street, or to a spot where it can't be built, takes its walking strips and gate pins away instead of leaving the last ones on the map.\n- [Fixed] Passenger Walking Distance: while placing a station or stop, an industry counts as inside the circle once the circle touches its grounds (plots left out), as the game decides, so strips turn green and gate pins blue where the game reaches it; before, the mod could say the circle missed it.",
   "params": [
     {
       "key": "passengerWalkingDistance",
@@ -37,6 +37,28 @@
   ],
   "releases": [
     {
+      "version": "1.1",
+      "date": "2026-12-17",
+      "items": [
+        {
+          "tag": "Changed",
+          "text": "Passenger Walking Distance: on game build 40459 and later its tooltip lines sit beside other mods' tooltip lines while placing a station or stop instead of one mod's replacing the other's, and switching it off in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) takes effect at once."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Passenger Walking Distance: placing a station or stop lags much less on big maps: the walking strips are drawn with points only at bends and cover the nearest roads only, and while the stop moves its walk is worked out again at most four times a second; once it rests, its exact walk is drawn."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Passenger Walking Distance: moving a stop you are placing off the street, or to a spot where it can't be built, takes its walking strips and gate pins away instead of leaving the last ones on the map."
+        },
+        {
+          "tag": "Fixed",
+          "text": "Passenger Walking Distance: while placing a station or stop, an industry counts as inside the circle once the circle touches its grounds (plots left out), as the game decides, so strips turn green and gate pins blue where the game reaches it; before, the mod could say the circle missed it."
+        }
+      ]
+    },
+    {
       "version": "1.0",
       "date": "2026-12-10",
       "items": [
@@ -47,22 +69,5 @@
       ]
     }
   ],
-  "upcoming": [
-    {
-      "tag": "Changed",
-      "text": "Passenger Walking Distance: on game build 40459 and later its tooltip lines sit beside other mods' tooltip lines while placing a station or stop instead of one mod's replacing the other's, and switching it off in [Mod Settings](https://mod.io/g/transportfever3/m/mod-settings) takes effect at once."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Passenger Walking Distance: placing a station or stop lags much less on big maps: the walking strips are drawn with points only at bends and cover the nearest roads only, and while the stop moves its walk is worked out again at most four times a second; once it rests, its exact walk is drawn."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Passenger Walking Distance: moving a stop you are placing off the street, or to a spot where it can't be built, takes its walking strips and gate pins away instead of leaving the last ones on the map."
-    },
-    {
-      "tag": "Fixed",
-      "text": "Passenger Walking Distance: while placing a station or stop, an industry counts as inside the circle once the circle touches its grounds (plots left out), as the game decides, so strips turn green and gate pins blue where the game reaches it; before, the mod could say the circle missed it."
-    }
-  ]
+  "upcoming": []
 }
